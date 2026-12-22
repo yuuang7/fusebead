@@ -2,7 +2,7 @@
 
 拼豆图纸生成器：图片转拼豆施工图、逐格色号、辅助线与用量统计；浏览器本地算图 + 微信小程序完整产品。
 
-- **在线体验（GitHub Pages）**：[打开网页版 Demo](https://YOUR_GITHUB_USER.github.io/w-memes/)（推送并启用 Pages 后，将 `YOUR_GITHUB_USER` 换成你的 GitHub 用户名）
+- **在线体验（GitHub Pages）**：[打开网页版 Demo](https://yuuang7.github.io/w-memes/)
 - **小程序**：微信搜索「拼豆图纸吖」（图库、记录、积分等仅在小程序内）
 
 ## 在线 Demo 能做什么
