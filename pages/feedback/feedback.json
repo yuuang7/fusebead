@@ -1,6 +1,0 @@
-{
-  "navigationBarTitleText": "意见箱",
-  "usingComponents": {
-    "navigation-bar": "/components/navigation-bar/navigation-bar"
-  }
-}

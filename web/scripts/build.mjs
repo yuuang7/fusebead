@@ -2,17 +2,15 @@ import esbuild from 'esbuild'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { polyfillNode } from 'esbuild-plugin-polyfill-node'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const repoRoot = path.resolve(root, '..')
 const outDir = path.join(repoRoot, 'docs')
 const base = process.env.GITHUB_PAGES_BASE || '/w-memes/'
+const webModules = path.join(root, 'node_modules')
 
 fs.rmSync(outDir, { recursive: true, force: true })
 fs.mkdirSync(outDir, { recursive: true })
-
-const webModules = path.join(root, 'node_modules')
 
 await esbuild.build({
   entryPoints: [path.join(root, 'src/main.js')],
@@ -24,17 +22,22 @@ await esbuild.build({
   sourcemap: true,
   nodePaths: [webModules],
   alias: {
+    buffer: path.join(webModules, 'buffer'),
     pngjs: path.join(webModules, 'pngjs'),
-    'jpeg-js': path.join(webModules, 'jpeg-js')
+    'jpeg-js': path.join(webModules, 'jpeg-js'),
+    zlib: path.join(webModules, 'browserify-zlib'),
+    stream: path.join(webModules, 'stream-browserify'),
+    util: path.join(webModules, 'util'),
+    assert: path.join(webModules, 'assert'),
+    events: path.join(webModules, 'events')
   },
   define: {
     'process.env.NODE_DEBUG': '""',
-    'import.meta.env.BASE_URL': JSON.stringify(base)
+    global: 'globalThis'
   },
   loader: {
     '.json': 'json'
   },
-  plugins: [polyfillNode()],
   logLevel: 'info'
 })
 
@@ -55,7 +58,7 @@ fs.writeFileSync(
 </head>
 <body>
   <div id="app"></div>
-  <script src="${base}assets/app.js"></script>
+  <script src="${base}assets/app.js" defer></script>
 </body>
 </html>`
 )

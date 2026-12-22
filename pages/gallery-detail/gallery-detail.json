@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "拼豆图纸作品",
-  "enableShareAppMessage": true,
-  "enableShareTimeline": true,
-  "usingComponents": {
-    "navigation-bar": "/components/navigation-bar/navigation-bar"
-  }
-}

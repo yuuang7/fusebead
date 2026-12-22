@@ -3,22 +3,37 @@
 .env.*
 !.env.example
 
-# 本地环境与云开发 CLI（含 envId / appid / openid / 广告位等）
-config/env.js
-cloudbaserc.json
-
-# 云函数密钥与依赖
-functions/memes/secrets.js
-functions/**/node_modules/
 web/node_modules/
 
-# 微信开发者工具本地配置
-project.private.config.json
-
-# IDE / 工具
+# 以下为本地微信小程序/云开发（不进入公开仓库，可保留在磁盘）
+/.cloudbase/
+/app.js
+/app.json
+/app.wxss
+/assets/
+/cloudbaserc.json
+/cloudbaserc.example.json
+/components/
+/config/
+/custom-tab-bar/
+/functions/
+/fuse-bead-api.md
+/fuse-bead-parameters.txt
+/fuse-bead-technical.md
+/package-admin/
+/package-studio/
+/pages/
+/perler-prototypes-v2/
+/project.config.json
+/project.private.config.json
+/project.private.config.example.json
+/scripts/
+/utils/
+.code-reviewer.md
+/security-auditor.md
+.eslintrc.js
+.miniprogramignore
+*.tar.gz
+.ui-backup-before-redesign.tar.gz
 .idea/
 .cursor/
-
-# 本地备份包
-.ui-backup-before-redesign.tar.gz
-*.tar.gz

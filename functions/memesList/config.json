@@ -1,7 +1,0 @@
-{
-  "permissions": {},
-  "timeout": 60,
-  "memorySize": 512,
-  "runtime": "Nodejs18.15",
-  "envVariables": {}
-}

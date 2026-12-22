@@ -1,18 +1,21 @@
 {
   "name": "w-memes-web",
   "private": true,
-  "type": "module",
   "scripts": {
     "dev": "node scripts/build.mjs && npx --yes serve ../docs -p 5173",
     "build": "node scripts/build.mjs"
   },
   "dependencies": {
+    "assert": "^2.1.0",
+    "browserify-zlib": "^0.2.0",
     "buffer": "^6.0.3",
+    "events": "^3.3.0",
     "jpeg-js": "^0.4.4",
-    "pngjs": "^7.0.0"
+    "pngjs": "^7.0.0",
+    "stream-browserify": "^3.0.0",
+    "util": "^0.12.5"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0",
-    "esbuild-plugin-polyfill-node": "^0.3.0"
+    "esbuild": "^0.25.0"
   }
 }

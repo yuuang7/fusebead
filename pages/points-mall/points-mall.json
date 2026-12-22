@@ -1,6 +1,0 @@
-{
-  "navigationBarTitleText": "积分商城",
-  "usingComponents": {
-    "navigation-bar": "/components/navigation-bar/navigation-bar"
-  }
-}
