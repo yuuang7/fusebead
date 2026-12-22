@@ -2,7 +2,10 @@
 
 本地把图片转成拼豆施工图：逐格色号、辅助线、用量与采购清单。算法与 fishes 项目 `app/instruments/fuse_bead` 同源。
 
-本公开仓库**只包含 Python 算图代码**。微信小程序、云函数 JS、网页 Demo 留在开发者本机，不进入本仓库。
+在线使用：[https://yuuang7.github.io/w-memes/](https://yuuang7.github.io/w-memes/)  
+打开网页后，浏览器会加载同一套 Python 引擎生成施工图，图片不上传到服务器。
+
+微信小程序和云函数代码留在开发者本机，不进入本仓库。
 
 ## 安装
 
@@ -26,6 +29,7 @@ python3 convert.py path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard
 |------|------|
 | `convert.py` | 命令行入口 |
 | `app/instruments/fuse_bead/` | 算图、量化、渲染、色卡 |
+| `docs/` | 在线网页（浏览器内运行 Python） |
 | `requirements.txt` | NumPy、Pillow |
 
 ## 协议
