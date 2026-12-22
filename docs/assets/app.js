@@ -23763,9 +23763,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/chunkstream.js
+  // node_modules/pngjs/lib/chunkstream.js
   var require_chunkstream = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/chunkstream.js"(exports15, module) {
+    "node_modules/pngjs/lib/chunkstream.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -23904,9 +23904,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/interlace.js
+  // node_modules/pngjs/lib/interlace.js
   var require_interlace = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/interlace.js"(exports15) {
+    "node_modules/pngjs/lib/interlace.js"(exports15) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -23990,9 +23990,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/paeth-predictor.js
+  // node_modules/pngjs/lib/paeth-predictor.js
   var require_paeth_predictor = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/paeth-predictor.js"(exports15, module) {
+    "node_modules/pngjs/lib/paeth-predictor.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -24013,9 +24013,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/filter-parse.js
+  // node_modules/pngjs/lib/filter-parse.js
   var require_filter_parse = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/filter-parse.js"(exports15, module) {
+    "node_modules/pngjs/lib/filter-parse.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -24157,9 +24157,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/filter-parse-async.js
+  // node_modules/pngjs/lib/filter-parse-async.js
   var require_filter_parse_async = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/filter-parse-async.js"(exports15, module) {
+    "node_modules/pngjs/lib/filter-parse-async.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -24186,9 +24186,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/constants.js
+  // node_modules/pngjs/lib/constants.js
   var require_constants2 = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/constants.js"(exports15, module) {
+    "node_modules/pngjs/lib/constants.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -24224,9 +24224,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/crc.js
+  // node_modules/pngjs/lib/crc.js
   var require_crc = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/crc.js"(exports15, module) {
+    "node_modules/pngjs/lib/crc.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -24267,9 +24267,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/parser.js
+  // node_modules/pngjs/lib/parser.js
   var require_parser = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/parser.js"(exports15, module) {
+    "node_modules/pngjs/lib/parser.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -24491,9 +24491,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/bitmapper.js
+  // node_modules/pngjs/lib/bitmapper.js
   var require_bitmapper = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/bitmapper.js"(exports15) {
+    "node_modules/pngjs/lib/bitmapper.js"(exports15) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -24742,9 +24742,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/format-normaliser.js
+  // node_modules/pngjs/lib/format-normaliser.js
   var require_format_normaliser = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/format-normaliser.js"(exports15, module) {
+    "node_modules/pngjs/lib/format-normaliser.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -24826,9 +24826,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/parser-async.js
+  // node_modules/pngjs/lib/parser-async.js
   var require_parser_async = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/parser-async.js"(exports15, module) {
+    "node_modules/pngjs/lib/parser-async.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -24959,9 +24959,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/bitpacker.js
+  // node_modules/pngjs/lib/bitpacker.js
   var require_bitpacker = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/bitpacker.js"(exports15, module) {
+    "node_modules/pngjs/lib/bitpacker.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -25112,9 +25112,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/filter-pack.js
+  // node_modules/pngjs/lib/filter-pack.js
   var require_filter_pack = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/filter-pack.js"(exports15, module) {
+    "node_modules/pngjs/lib/filter-pack.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -25257,9 +25257,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/packer.js
+  // node_modules/pngjs/lib/packer.js
   var require_packer = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/packer.js"(exports15, module) {
+    "node_modules/pngjs/lib/packer.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -25360,9 +25360,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/packer-async.js
+  // node_modules/pngjs/lib/packer-async.js
   var require_packer_async = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/packer-async.js"(exports15, module) {
+    "node_modules/pngjs/lib/packer-async.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -27647,9 +27647,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/sync-inflate.js
+  // node_modules/pngjs/lib/sync-inflate.js
   var require_sync_inflate = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/sync-inflate.js"(exports15, module) {
+    "node_modules/pngjs/lib/sync-inflate.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -27787,9 +27787,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/sync-reader.js
+  // node_modules/pngjs/lib/sync-reader.js
   var require_sync_reader = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/sync-reader.js"(exports15, module) {
+    "node_modules/pngjs/lib/sync-reader.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -27828,9 +27828,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/filter-parse-sync.js
+  // node_modules/pngjs/lib/filter-parse-sync.js
   var require_filter_parse_sync = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/filter-parse-sync.js"(exports15) {
+    "node_modules/pngjs/lib/filter-parse-sync.js"(exports15) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -27855,9 +27855,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/parser-sync.js
+  // node_modules/pngjs/lib/parser-sync.js
   var require_parser_sync = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/parser-sync.js"(exports15, module) {
+    "node_modules/pngjs/lib/parser-sync.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -27953,9 +27953,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/packer-sync.js
+  // node_modules/pngjs/lib/packer-sync.js
   var require_packer_sync = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/packer-sync.js"(exports15, module) {
+    "node_modules/pngjs/lib/packer-sync.js"(exports15, module) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -28001,9 +28001,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/png-sync.js
+  // node_modules/pngjs/lib/png-sync.js
   var require_png_sync = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/png-sync.js"(exports15) {
+    "node_modules/pngjs/lib/png-sync.js"(exports15) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -28019,9 +28019,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/pngjs/lib/png.js
+  // node_modules/pngjs/lib/png.js
   var require_png = __commonJS({
-    "../functions/memes/node_modules/pngjs/lib/png.js"(exports15) {
+    "node_modules/pngjs/lib/png.js"(exports15) {
       "use strict";
       init_dirname();
       init_buffer2();
@@ -28159,9 +28159,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/jpeg-js/lib/encoder.js
+  // node_modules/jpeg-js/lib/encoder.js
   var require_encoder = __commonJS({
-    "../functions/memes/node_modules/jpeg-js/lib/encoder.js"(exports15, module) {
+    "node_modules/jpeg-js/lib/encoder.js"(exports15, module) {
       init_dirname();
       init_buffer2();
       init_process2();
@@ -29239,9 +29239,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/jpeg-js/lib/decoder.js
+  // node_modules/jpeg-js/lib/decoder.js
   var require_decoder = __commonJS({
-    "../functions/memes/node_modules/jpeg-js/lib/decoder.js"(exports15, module) {
+    "node_modules/jpeg-js/lib/decoder.js"(exports15, module) {
       init_dirname();
       init_buffer2();
       init_process2();
@@ -30304,9 +30304,9 @@
     }
   });
 
-  // ../functions/memes/node_modules/jpeg-js/index.js
+  // node_modules/jpeg-js/index.js
   var require_jpeg_js = __commonJS({
-    "../functions/memes/node_modules/jpeg-js/index.js"(exports15, module) {
+    "node_modules/jpeg-js/index.js"(exports15, module) {
       init_dirname();
       init_buffer2();
       init_process2();

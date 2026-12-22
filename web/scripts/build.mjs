@@ -12,6 +12,8 @@ const base = process.env.GITHUB_PAGES_BASE || '/w-memes/'
 fs.rmSync(outDir, { recursive: true, force: true })
 fs.mkdirSync(outDir, { recursive: true })
 
+const webModules = path.join(root, 'node_modules')
+
 await esbuild.build({
   entryPoints: [path.join(root, 'src/main.js')],
   bundle: true,
@@ -20,6 +22,11 @@ await esbuild.build({
   format: 'iife',
   target: ['es2020'],
   sourcemap: true,
+  nodePaths: [webModules],
+  alias: {
+    pngjs: path.join(webModules, 'pngjs'),
+    'jpeg-js': path.join(webModules, 'jpeg-js')
+  },
   define: {
     'process.env.NODE_DEBUG': '""',
     'import.meta.env.BASE_URL': JSON.stringify(base)
