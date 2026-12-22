@@ -35,8 +35,7 @@ function parseLab(lab) {
   return { L, a, b }
 }
 
-function loadFileColors(filePath) {
-  const raw = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+function loadFileColorsFromRaw(raw) {
   const colors = []
   const seen = new Set()
   for (const item of raw.colors || []) {
@@ -62,6 +61,17 @@ function loadFileColors(filePath) {
   return colors
 }
 
+function loadFileColors(filePath) {
+  return loadFileColorsFromRaw(JSON.parse(fs.readFileSync(filePath, 'utf8')))
+}
+
+/** 浏览器构建：按文件名返回已解析的色卡 JSON，未设置时仍走 fs */
+let catalogJsonResolver = null
+
+function setCatalogJsonResolver(fn) {
+  catalogJsonResolver = typeof fn === 'function' ? fn : null
+}
+
 const catalogCache = {}
 
 /** 色卡只读，云函数容器复用时直接命中缓存 */
@@ -75,11 +85,18 @@ function loadCatalog(catalogId) {
 function readCatalog(cid) {
   const entry = CATALOG_FILES[cid] || CATALOG_FILES['mard-221']
   const [filename, title, description] = entry
-  const filePath = path.join(DATA_DIR, filename)
-  if (!fs.existsSync(filePath)) {
-    throw new Error('本地色卡不存在: ' + filePath + '（请从 fishes 复制 data/*.json）')
+  let colors
+  if (catalogJsonResolver) {
+    const raw = catalogJsonResolver(filename)
+    if (!raw) throw new Error('色卡数据缺失: ' + filename)
+    colors = loadFileColorsFromRaw(raw)
+  } else {
+    const filePath = path.join(DATA_DIR, filename)
+    if (!fs.existsSync(filePath)) {
+      throw new Error('本地色卡不存在: ' + filePath + '（请从 fishes 复制 data/*.json）')
+    }
+    colors = loadFileColors(filePath)
   }
-  const colors = loadFileColors(filePath)
   if (colors.length < 80) {
     throw new Error('色卡 ' + cid + ' 加载异常，仅 ' + colors.length + ' 条色号')
   }
@@ -135,6 +152,7 @@ module.exports = {
   loadCatalog,
   catalogOptions,
   restrictCatalog,
+  setCatalogJsonResolver,
   DATA_DIR,
   CATALOG_FILES
 }

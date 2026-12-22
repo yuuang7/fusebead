@@ -1,0 +1,56 @@
+import esbuild from 'esbuild'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { polyfillNode } from 'esbuild-plugin-polyfill-node'
+
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+const repoRoot = path.resolve(root, '..')
+const outDir = path.join(repoRoot, 'docs')
+const base = process.env.GITHUB_PAGES_BASE || '/w-memes/'
+
+fs.rmSync(outDir, { recursive: true, force: true })
+fs.mkdirSync(outDir, { recursive: true })
+
+await esbuild.build({
+  entryPoints: [path.join(root, 'src/main.js')],
+  bundle: true,
+  outfile: path.join(outDir, 'assets/app.js'),
+  platform: 'browser',
+  format: 'iife',
+  target: ['es2020'],
+  sourcemap: true,
+  define: {
+    'process.env.NODE_DEBUG': '""',
+    'import.meta.env.BASE_URL': JSON.stringify(base)
+  },
+  loader: {
+    '.json': 'json'
+  },
+  plugins: [polyfillNode()],
+  logLevel: 'info'
+})
+
+const css = fs.readFileSync(path.join(root, 'src/style.css'), 'utf8')
+fs.mkdirSync(path.join(outDir, 'assets'), { recursive: true })
+fs.writeFileSync(path.join(outDir, 'assets/style.css'), css)
+fs.writeFileSync(path.join(outDir, '.nojekyll'), '')
+fs.writeFileSync(
+  path.join(outDir, 'index.html'),
+  `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="拼豆图纸生成器：图片转拼豆施工图，浏览器本地算图。" />
+  <title>拼豆图纸吖 · 在线生成</title>
+  <link rel="stylesheet" href="${base}assets/style.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <script src="${base}assets/app.js"></script>
+</body>
+</html>`
+)
+
+console.log('Built GitHub Pages site →', outDir)

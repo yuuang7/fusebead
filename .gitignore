@@ -10,6 +10,7 @@ cloudbaserc.json
 # 云函数密钥与依赖
 functions/memes/secrets.js
 functions/**/node_modules/
+web/node_modules/
 
 # 微信开发者工具本地配置
 project.private.config.json
