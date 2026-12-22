@@ -1,41 +1,31 @@
-# 拼豆图纸吖 · 在线版
+# 拼豆图纸 · Python 算图引擎
 
-浏览器本地算图的拼豆施工图生成器：上传图片 → 逐格色号、辅助线、用量统计。**图片不上传服务器。**
+本地把图片转成拼豆施工图：逐格色号、辅助线、用量与采购清单。算法与 fishes 项目 `app/instruments/fuse_bead` 同源。
 
-- **在线使用**：[https://yuuang7.github.io/w-memes/](https://yuuang7.github.io/w-memes/)
-- **协议**：[Apache-2.0](LICENSE)
+本公开仓库**只包含 Python 算图代码**。微信小程序、云函数 JS、网页 Demo 留在开发者本机，不进入本仓库。
 
-## 功能
-
-- PNG / JPEG 转拼豆施工图（PNG 下载）
-- 多种色卡（MARD、Artkal、COCO 等）
-- 与开源算图引擎同源（本仓库 `web/engine/`）
-
-## 本地开发
+## 安装
 
 ```bash
-cd web
-npm ci
-npm run build          # 输出到 ../docs/，供 GitHub Pages
-GITHUB_PAGES_BASE=/ npm run dev   # 本地预览（根路径）
+python3 -m pip install -r requirements.txt
 ```
 
-推送到 `main` 后，GitHub Actions 会自动构建并发布 Pages。
+## 用法
+
+```bash
+python3 convert.py path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard-221
+```
+
+输出目录里会有 `sheet.png`（施工图）、`grid.json`、`shopping_list.csv` 等。
 
 ## 目录
 
 | 路径 | 说明 |
 |------|------|
-| `web/src/` | 页面与交互 |
-| `web/engine/` | 浏览器算图引擎 |
-| `docs/` | 构建产物（Pages 站点） |
-| `.github/workflows/` | 自动部署 |
+| `convert.py` | 命令行入口 |
+| `app/instruments/fuse_bead/` | 算图、量化、渲染、色卡 |
+| `requirements.txt` | NumPy、Pillow |
 
-## 隐私
+## 协议
 
-- 算图在浏览器内完成
-- 本仓库**仅含网页版**，不含微信小程序、云函数或其它后端密钥
-
-## 微信完整版
-
-图库、记录、积分等仅在微信小程序「拼豆图纸吖」，不在本开源仓库内。
+[Apache-2.0](LICENSE)

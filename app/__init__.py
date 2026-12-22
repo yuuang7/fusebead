@@ -1,0 +1,1 @@
+"""Standalone fuse-bead pattern engine (vendored from fishes)."""
