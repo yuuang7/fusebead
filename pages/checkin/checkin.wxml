@@ -1,0 +1,68 @@
+<!-- 对齐原型 12-签到 -->
+<view class="page-root ck-root">
+  <navigation-bar title="签到" back="{{false}}" color="#2A2726" background="#FFFFFF"></navigation-bar>
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="page ck-page">
+      <view class="ck-head">
+        <view class="ck-title">今天也来领一颗积分</view>
+        <view class="ck-sub">每天签到 +1 积分</view>
+      </view>
+
+      <view class="card ck-status">
+        <view class="ck-status-line">连续签到 <text class="num">{{streakDays}}</text> 天</view>
+        <view class="ck-status-line ck-status-sub">
+          {{checkedIn ? '今日已领取 +1 积分' : '今日还未签到'}} · 当前 <text class="num">{{points}}</text> 分
+        </view>
+        <view
+          class="primary-btn ck-checkin {{checkedIn || busy ? 'disabled' : ''}}"
+          hover-class="is-pressed"
+          bindtap="onCheckIn"
+        >{{checkedIn ? '今日已签' : '签到 +1'}}</view>
+      </view>
+
+      <view class="card calendar">
+        <view class="month-bar">
+          <view class="month-nav" hover-class="is-pressed" bindtap="onPrevMonth">上个月</view>
+          <view class="month-title num">{{monthTitle}}</view>
+          <view class="month-nav {{canNext ? '' : 'month-nav-off'}}" hover-class="is-pressed" bindtap="onNextMonth">下个月</view>
+        </view>
+        <view class="week-row">
+          <text wx:for="{{weekdays}}" wx:key="*this" class="week-label">{{item}}</text>
+        </view>
+        <view class="day-grid">
+          <view
+            wx:for="{{cells}}"
+            wx:key="key"
+            class="day-cell {{item.empty ? 'is-empty' : ''}} {{item.signed ? 'is-signed' : ''}} {{item.today ? 'is-today' : ''}} {{item.future ? 'is-future' : ''}} {{item.missed ? 'is-missed' : ''}}"
+          >
+            <text wx:if="{{!item.empty}}" class="day-num">{{item.day}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card ck-task">
+        <view class="ck-task-copy">
+          <view class="ck-task-title">看一条广告</view>
+          <view class="ck-task-sub">再得 1 积分，每天次数有限</view>
+          <view wx:if="{{adEnvHint}}" class="ck-task-sub">{{adEnvHint}}</view>
+        </view>
+        <view class="ck-task-link {{grantingAd ? 'disabled' : ''}}" hover-class="is-pressed" bindtap="onWatchAd">去观看</view>
+      </view>
+      <view class="card ck-task">
+        <view class="ck-task-copy">
+          <view class="ck-task-title">邀请朋友</view>
+          <view class="ck-task-sub">每成功邀请 1 人 +2 积分</view>
+        </view>
+        <view class="ck-task-link" hover-class="is-pressed" bindtap="onGoInvite">去邀请</view>
+      </view>
+
+      <view class="footer-space"></view>
+    </view>
+  </scroll-view>
+  <tab-bar active="checkin" badge="{{activeCount}}"></tab-bar>
+  <privacy-consent
+    id="privacy-consent"
+    title="隐私保护指引"
+    detail="看广告前，先点右侧同意。"
+  />
+</view>

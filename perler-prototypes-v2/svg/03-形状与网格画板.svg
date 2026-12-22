@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="900" viewBox="0 0 390 900">
+<defs>
+<filter id="s1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2.00" stdDeviation="1.65" flood-color="#1F1C1B" flood-opacity="0.055"/></filter>
+<mask id="m1" maskUnits="userSpaceOnUse"><rect x="0" y="96" width="390" height="520" fill="white"/><circle cx="195" cy="340" r="132" fill="black"/></mask>
+</defs>
+<rect width="390" height="900" fill="#FFFFFF"/>
+<text x="22.00" y="16.00" font-family="Noto Sans CJK SC" font-size="15" font-weight="700" fill="#2A2726" text-anchor="start" dominant-baseline="hanging">9:41</text>
+<rect x="286.00" y="8.00" width="87.00" height="32.00" rx="16.00" ry="16.00" fill="#FFFFFF" stroke="#EEECEA" stroke-width="1"/>
+<circle cx="300.00" cy="24.00" r="1.60" fill="#2A2726" stroke="none"/>
+<circle cx="308.00" cy="24.00" r="1.60" fill="#5F5A58" stroke="none"/>
+<circle cx="316.00" cy="24.00" r="1.60" fill="#2A2726" stroke="none"/>
+<line x1="332.00" y1="16.00" x2="332.00" y2="32.00" stroke="#EEECEA" stroke-width="1" stroke-linecap="round"/>
+<circle cx="352.00" cy="24.00" r="8.00" fill="none" stroke="#5F5A58" stroke-width="1.2"/>
+<circle cx="352.00" cy="24.00" r="2.40" fill="none" stroke="#5F5A58" stroke-width="1.1"/>
+<line x1="20.00" y1="66.00" x2="28.00" y2="58.00" stroke="#2A2726" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="20.00" y1="66.00" x2="28.00" y2="74.00" stroke="#2A2726" stroke-width="1.8" stroke-linecap="round"/>
+<text x="195.00" y="66.00" font-family="Noto Sans CJK SC" font-size="17" font-weight="700" fill="#2A2726" text-anchor="middle" dominant-baseline="middle">形状与网格画板</text>
+<text x="370.00" y="66.00" font-family="Noto Sans CJK SC" font-size="13" font-weight="400" fill="#2FA394" text-anchor="end" dominant-baseline="middle">重置</text>
+<rect x="0.00" y="96.00" width="390.00" height="520.00" rx="0.00" ry="0.00" fill="#F7F8F8" stroke="none"/>
+<ellipse cx="156.30" cy="368.70" rx="32.25" ry="15.05" fill="#8ED08A" stroke="none" transform="rotate(-28.00 156.30 368.70)"/>
+<ellipse cx="229.40" cy="373.00" rx="30.10" ry="13.97" fill="#4EA05A" stroke="none" transform="rotate(32.00 229.40 373.00)"/>
+<line x1="195.00" y1="342.90" x2="197.15" y2="411.70" stroke="#6B9348" stroke-width="6.02" stroke-linecap="round"/>
+<ellipse cx="195.00" cy="340.75" rx="27.95" ry="17.20" fill="#F6C2CF" stroke="none" transform="rotate(90.00 195.00 340.75)"/>
+<ellipse cx="224.79" cy="326.78" rx="27.95" ry="17.20" fill="#EE8AA3" stroke="none" transform="rotate(30.00 224.79 326.78)"/>
+<ellipse cx="224.79" cy="298.82" rx="27.95" ry="17.20" fill="#E0567A" stroke="none" transform="rotate(-30.00 224.79 298.82)"/>
+<ellipse cx="165.21" cy="326.78" rx="27.95" ry="17.20" fill="#EE8AA3" stroke="none" transform="rotate(150.00 165.21 326.78)"/>
+<ellipse cx="165.21" cy="298.82" rx="27.95" ry="17.20" fill="#F6C2CF" stroke="none" transform="rotate(210.00 165.21 298.82)"/>
+<ellipse cx="195.00" cy="284.85" rx="27.95" ry="17.20" fill="#E0567A" stroke="none" transform="rotate(270.00 195.00 284.85)"/>
+<circle cx="195.00" cy="312.80" r="23.65" fill="#F2C94C" stroke="none"/>
+<circle cx="195.00" cy="312.80" r="13.97" fill="#E59A1C" stroke="none"/>
+<circle cx="188.55" cy="308.50" r="2.37" fill="#C47A10" fill-opacity="0.700" stroke="none"/>
+<circle cx="199.30" cy="314.95" r="2.37" fill="#C47A10" fill-opacity="0.700" stroke="none"/>
+<circle cx="195.00" cy="306.35" r="2.37" fill="#C47A10" fill-opacity="0.700" stroke="none"/>
+<circle cx="201.45" cy="310.65" r="2.37" fill="#C47A10" fill-opacity="0.700" stroke="none"/>
+<circle cx="190.70" cy="317.10" r="2.37" fill="#C47A10" fill-opacity="0.700" stroke="none"/>
+<rect x="0" y="96" width="390" height="520" fill="#1A1817" fill-opacity="0.2" mask="url(#m1)"/>
+<circle cx="195.00" cy="340.00" r="132.00" fill="none" stroke="#2FA394" stroke-width="2"/>
+<circle cx="327.00" cy="340.00" r="6.00" fill="#FFFFFF" stroke="#2FA394" stroke-width="1.5"/>
+<circle cx="195.00" cy="472.00" r="6.00" fill="#FFFFFF" stroke="#2FA394" stroke-width="1.5"/>
+<circle cx="63.00" cy="340.00" r="6.00" fill="#FFFFFF" stroke="#2FA394" stroke-width="1.5"/>
+<circle cx="195.00" cy="208.00" r="6.00" fill="#FFFFFF" stroke="#2FA394" stroke-width="1.5"/>
+<rect x="138.00" y="488.00" width="114.00" height="22.00" rx="11.00" ry="11.00" fill="#FFFFFF" stroke="#EEECEA" stroke-width="1"/>
+<text x="195.00" y="499.00" font-family="Noto Sans CJK SC" font-size="11" font-weight="400" fill="#5F5A58" text-anchor="middle" dominant-baseline="middle">保留圆形区域</text>
+<text x="20.00" y="628.00" font-family="Noto Sans CJK SC" font-size="12" font-weight="400" fill="#8B8582" text-anchor="start" dominant-baseline="hanging">框选方式</text>
+<rect x="20.00" y="650.00" width="62.00" height="54.00" rx="12.00" ry="12.00" fill="#EEF8F6" stroke="#2FA394" stroke-width="1"/>
+<circle cx="51.00" cy="668.00" r="8.00" fill="none" stroke="#2FA394" stroke-width="1.5"/>
+<text x="51.00" y="694.00" font-family="Noto Sans CJK SC" font-size="10" font-weight="400" fill="#1F7F74" text-anchor="middle" dominant-baseline="middle">圆形</text>
+<rect x="90.00" y="650.00" width="62.00" height="54.00" rx="12.00" ry="12.00" fill="#FFFFFF" stroke="#EEECEA" stroke-width="1"/>
+<rect x="113.00" y="661.00" width="16.00" height="14.00" rx="2.00" ry="2.00" fill="none" stroke="#5F5A58" stroke-width="1.5"/>
+<text x="121.00" y="694.00" font-family="Noto Sans CJK SC" font-size="10" font-weight="400" fill="#5F5A58" text-anchor="middle" dominant-baseline="middle">矩形</text>
+<rect x="160.00" y="650.00" width="62.00" height="54.00" rx="12.00" ry="12.00" fill="#FFFFFF" stroke="#EEECEA" stroke-width="1"/>
+<rect x="184.00" y="664.00" width="14.00" height="10.00" rx="2.00" ry="2.00" fill="none" stroke="#5F5A58" stroke-width="1.4"/>
+<line x1="184.00" y1="664.00" x2="198.00" y2="674.00" stroke="#5F5A58" stroke-width="1.3" stroke-linecap="round"/>
+<text x="191.00" y="694.00" font-family="Noto Sans CJK SC" font-size="10" font-weight="400" fill="#5F5A58" text-anchor="middle" dominant-baseline="middle">擦除</text>
+<rect x="230.00" y="650.00" width="62.00" height="54.00" rx="12.00" ry="12.00" fill="#FFFFFF" stroke="#EEECEA" stroke-width="1"/>
+<line x1="261.00" y1="660.00" x2="261.00" y2="676.00" stroke="#5F5A58" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="253.00" y1="668.00" x2="269.00" y2="668.00" stroke="#5F5A58" stroke-width="1.4" stroke-linecap="round"/>
+<text x="261.00" y="694.00" font-family="Noto Sans CJK SC" font-size="10" font-weight="400" fill="#5F5A58" text-anchor="middle" dominant-baseline="middle">移动</text>
+<rect x="300.00" y="650.00" width="62.00" height="54.00" rx="12.00" ry="12.00" fill="#FFFFFF" stroke="#EEECEA" stroke-width="1"/>
+<line x1="325.00" y1="668.00" x2="333.00" y2="662.00" stroke="#5F5A58" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="325.00" y1="668.00" x2="333.00" y2="674.00" stroke="#5F5A58" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="337.00" y1="662.00" x2="337.00" y2="674.00" stroke="#5F5A58" stroke-width="1.4" stroke-linecap="round"/>
+<text x="331.00" y="694.00" font-family="Noto Sans CJK SC" font-size="10" font-weight="400" fill="#5F5A58" text-anchor="middle" dominant-baseline="middle">撤销</text>
+<rect x="20.00" y="780.00" width="350.00" height="48.00" rx="16.00" ry="16.00" fill="#FFFFFF" fill-opacity="0" filter="url(#s1)"/>
+<rect x="20.00" y="782.00" width="350.00" height="46.00" rx="16.00" ry="16.00" fill="#1F7F74" stroke="none"/>
+<rect x="20.00" y="780.00" width="350.00" height="45.80" rx="16.00" ry="16.00" fill="#2FA394" stroke="none"/>
+<rect x="28.00" y="782.00" width="334.00" height="7.00" rx="4.00" ry="4.00" fill="#FFFFFF" fill-opacity="0.160" stroke="none"/>
+<text x="195.00" y="802.90" font-family="Noto Sans CJK SC" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">用这块区域去配置</text>
+<text x="195.00" y="842.00" font-family="Noto Sans CJK SC" font-size="11" font-weight="400" fill="#8B8582" text-anchor="middle" dominant-baseline="hanging">不合适的边可以再擦一擦</text>
+<rect x="146.00" y="888.00" width="98.00" height="4.50" rx="2.20" ry="2.20" fill="#D8D4D1" stroke="none"/>
+</svg>

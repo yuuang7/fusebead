@@ -1,0 +1,179 @@
+.fb-page {
+  padding-top: 4rpx;
+}
+
+.intro {
+  margin: 8rpx 0 24rpx;
+  font-size: 26rpx;
+  line-height: 1.55;
+  color: var(--ink-2, #5f5a58);
+}
+
+.fb-label {
+  margin: 16rpx 0 12rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink, #2a2726);
+}
+
+.fb-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.fb-type {
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: var(--ink-2, #5f5a58);
+  border: 1rpx solid var(--line, #eeecea);
+  background: #ffffff;
+}
+
+.fb-type-on {
+  color: #ffffff;
+  font-weight: 600;
+  background: var(--accent, #2fa394);
+  border-color: var(--accent, #2fa394);
+}
+
+.compose {
+  padding-bottom: 32rpx;
+}
+
+.compose-box {
+  padding: 28rpx 28rpx 16rpx;
+  border-radius: 24rpx;
+  background: var(--bg);
+}
+
+.compose-input {
+  width: 100%;
+  min-height: 180rpx;
+  font-size: 30rpx;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.compose-ph {
+  color: #b7c2c8;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.compose-count {
+  margin-top: 8rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: var(--faint);
+}
+
+.submit-btn {
+  margin-top: 28rpx;
+}
+
+.scope-switch {
+  margin-bottom: 16rpx;
+}
+
+.scope-note {
+  margin: 0 8rpx 20rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+.history-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 12rpx 8rpx 16rpx;
+}
+
+.history-count {
+  font-size: 24rpx;
+  color: var(--accent);
+}
+
+.error-text {
+  margin-bottom: 16rpx;
+  color: var(--rose);
+}
+
+.empty {
+  text-align: center;
+  padding: 56rpx 40rpx;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.empty-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.note {
+  padding: 28rpx 32rpx;
+}
+
+.note-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.note-top-split {
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.note-author {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+
+.note-avatar {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 22rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.note-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-time {
+  font-size: 22rpx;
+  color: var(--faint);
+  flex-shrink: 0;
+}
+
+.note-body {
+  font-size: 28rpx;
+  line-height: 1.75;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+}

@@ -1,0 +1,74 @@
+<!-- 对齐原型 09-素材 -->
+<view class="page-root mat-root">
+  <navigation-bar title="素材" back="{{false}}" color="#2A2726" background="#FFFFFF"></navigation-bar>
+  <scroll-view
+    class="scrollarea"
+    scroll-y
+    type="nested"
+    refresher-enabled
+    refresher-triggered="{{refreshing}}"
+    refresher-background="#FFFFFF"
+    bindrefresherrefresh="onRefresh"
+    bindscrolltolower="onLoadMore"
+  >
+    <view class="page mat-page">
+      <view class="mat-head">
+        <view class="mat-title">素材库</view>
+        <view class="mat-sub">这些是小程序里的示例素材</view>
+      </view>
+      <view class="toolbar">
+        <input
+          class="pix-search"
+          placeholder="搜英文名字"
+          placeholder-class="pix-search-placeholder"
+          value="{{query}}"
+          bindinput="onQuery"
+          confirm-type="search"
+        />
+        <scroll-view class="pix-genres" scroll-x show-scrollbar="{{false}}">
+          <view class="pix-genre-row">
+            <view
+              wx:for="{{genres}}"
+              wx:key="id"
+              class="pix-genre {{genre === item.id ? 'on' : ''}}"
+              data-id="{{item.id}}"
+              bindtap="onGenre"
+            >{{item.label}}</view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view wx:if="{{items.length}}" class="grid mat-grid">
+        <view
+          wx:for="{{items}}"
+          wx:key="id"
+          class="tile mat-tile"
+          hover-class="tile-pressed"
+          data-id="{{item.id}}"
+          data-category="{{item.category}}"
+          bind:tap="openItem"
+        >
+          <view class="tile-thumb mat-thumb">
+            <view class="tile-img tile-pixel">
+              <canvas type="2d" class="tile-canvas" data-id="{{item.id}}"></canvas>
+            </view>
+          </view>
+          <view class="mat-card-foot">
+            <text class="mat-card-title">{{item.nickname}}</text>
+          </view>
+        </view>
+      </view>
+      <view wx:elif="{{!loading}}" class="mat-empty">
+        <view class="mat-empty-dots" aria-hidden="true">
+          <view wx:for="{{emptyDots}}" wx:key="*this" class="mat-empty-dot"></view>
+        </view>
+        <view class="mat-empty-title">{{emptyTitle}}</view>
+        <view class="mat-empty-sub">{{emptySub}}</view>
+      </view>
+      <view wx:if="{{loading}}" class="hint center">加载中…</view>
+      <image class="pix-sheet-keep" src="/assets/pixnote/sheet.png" />
+      <view class="footer-space"></view>
+    </view>
+  </scroll-view>
+  <tab-bar active="sheets" badge="{{activeCount}}"></tab-bar>
+</view>

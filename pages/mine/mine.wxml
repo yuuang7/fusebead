@@ -1,0 +1,134 @@
+<!-- 对齐原型 13-我的 -->
+<view class="page-root mine-root">
+  <navigation-bar title="我的" back="{{false}}" color="#2A2726" background="#FFFFFF"></navigation-bar>
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="page mine-page">
+      <view class="profile mine-profile">
+        <button class="avatar-btn" hover-class="none" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image wx:if="{{user.avatarUrl}}" class="avatar-img" src="{{user.avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="avatar mine-avatar-fallback">
+            <view class="mine-bead mine-bead-r"></view>
+            <view class="mine-bead mine-bead-y"></view>
+            <view class="mine-bead mine-bead-g"></view>
+          </view>
+        </button>
+        <view class="profile-copy">
+          <input
+            class="nickname-input"
+            type="nickname"
+            value="{{nicknameInput}}"
+            placeholder="点击填写昵称"
+            placeholder-class="nickname-ph"
+            bindchange="onNicknameBlur"
+            bindblur="onNicknameBlur"
+          />
+          <view class="mine-member">{{memberLine}}</view>
+        </view>
+      </view>
+
+      <view class="mine-points card">
+        <view class="mine-points-copy">
+          <view class="mine-points-label">当前积分</view>
+          <view class="mine-points-val"><text class="num">{{points}}</text> 分</view>
+        </view>
+        <view class="mine-points-btn" hover-class="is-pressed" bindtap="onOpenPointsMall">去商城看看</view>
+      </view>
+
+      <view class="card menu mine-menu">
+        <view class="mine-menu-row" hover-class="menu-pressed" bind:tap="onOpenBeadLibrary">
+          <view class="mine-menu-text">
+            <text class="menu-text">豆子库</text>
+            <text class="mine-menu-sub" wx:if="{{ownedCount}}">已选 {{ownedCount}} 色</text>
+            <text class="mine-menu-sub" wx:else>勾选手里有的色号</text>
+          </view>
+          <image class="chevron" src="/assets/icons/chevron.svg" />
+        </view>
+        <view class="mine-menu-row" hover-class="menu-pressed" bind:tap="onOpenPointsMall">
+          <view class="mine-menu-text">
+            <text class="menu-text">积分商城</text>
+            <text class="mine-menu-sub">用积分兑换权益</text>
+          </view>
+          <image class="chevron" src="/assets/icons/chevron.svg" />
+        </view>
+        <view class="mine-menu-row" hover-class="menu-pressed" bind:tap="onToggleInvite">
+          <view class="mine-menu-text">
+            <text class="menu-text">邀请好友</text>
+            <text class="mine-menu-sub">已邀请 {{inviteUsed}} 人</text>
+          </view>
+          <image class="chevron" src="/assets/icons/chevron.svg" />
+        </view>
+        <view class="mine-menu-row" hover-class="menu-pressed" bind:tap="onOpenFeedback">
+          <view class="mine-menu-text">
+            <text class="menu-text">意见箱</text>
+            <text class="mine-menu-sub">写下使用中的问题</text>
+          </view>
+          <image class="chevron" src="/assets/icons/chevron.svg" />
+        </view>
+        <view class="mine-menu-row" hover-class="menu-pressed" bind:tap="onOpenHistory">
+          <view class="mine-menu-text">
+            <text class="menu-text">制作记录</text>
+            <text class="mine-menu-sub">历史 {{total}} 张 · 进行中 {{activeCount}}</text>
+          </view>
+          <image class="chevron" src="/assets/icons/chevron.svg" />
+        </view>
+        <view class="mine-menu-row" hover-class="menu-pressed" bind:tap="onAbout">
+          <view class="mine-menu-text">
+            <text class="menu-text">关于拼豆图纸吖</text>
+            <text class="mine-menu-sub">版本 {{versionText}}</text>
+          </view>
+          <image class="chevron" src="/assets/icons/chevron.svg" />
+        </view>
+      </view>
+
+      <view wx:if="{{showInvite}}" class="card invite-card">
+        <view class="card-title">邀请码</view>
+        <view class="invite-code num" bindtap="onCopyInvite">{{inviteCode || '生成中'}}</view>
+        <view class="invite-meta">每邀请 1 位新用户 +2 积分</view>
+        <view class="invite-actions">
+          <button class="invite-share" open-type="share" hover-class="is-pressed">发给朋友</button>
+          <view class="ghost-btn invite-regen {{inviteBusy ? 'disabled' : ''}}" hover-class="is-pressed" bindtap="onRegenerateInvite">重新生成</view>
+        </view>
+        <block wx:if="{{canFillInvite}}">
+          <input
+            class="invite-input"
+            value="{{inviteInput}}"
+            maxlength="8"
+            placeholder="输入邀请码"
+            placeholder-class="invite-ph"
+            bindinput="onInviteInput"
+          />
+          <view class="primary-btn {{inviteBusy ? 'disabled' : ''}}" hover-class="is-pressed" bindtap="onRedeemInvite">确认邀请码</view>
+        </block>
+      </view>
+
+      <view wx:if="{{mallAdmin}}" class="mine-admin-label">管理员入口</view>
+      <view wx:if="{{mallAdmin}}" class="card menu mine-admin">
+        <view class="mine-menu-row mine-admin-row" hover-class="menu-pressed" bind:tap="onOpenMallAdmin">
+          <view class="mine-menu-text">
+            <text class="menu-text">商品管理</text>
+            <text class="mine-menu-sub">上架、下架与库存</text>
+          </view>
+          <image class="chevron" src="/assets/icons/chevron.svg" />
+        </view>
+        <view class="mine-menu-row mine-admin-row" hover-class="menu-pressed" bind:tap="onOpenNoticeAdmin">
+          <view class="mine-menu-text">
+            <text class="menu-text">公告管理</text>
+            <text class="mine-menu-sub">发布与下线公告</text>
+          </view>
+          <image class="chevron" src="/assets/icons/chevron.svg" />
+        </view>
+      </view>
+
+      <view class="mine-relogin" hover-class="is-pressed" bind:tap="onRelogin">重新登录</view>
+      <view wx:if="{{!authorized}}" class="auth-link mine-auth" hover-class="is-pressed" bind:tap="onAuthorizeProfile">头像和昵称选填，不填也能使用</view>
+
+      <privacy-consent
+        id="privacy-consent"
+        title="隐私保护指引"
+        detail="选图、保存和看广告前，先点右侧同意。"
+      />
+      <view class="footer-space"></view>
+    </view>
+  </scroll-view>
+  <tab-bar active="mine" badge="{{activeCount}}"></tab-bar>
+</view>

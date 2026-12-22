@@ -1,0 +1,75 @@
+<view class="page-root">
+  <navigation-bar title="商品管理" back="{{true}}" color="#2A2726" background="#FFFFFF">
+    <view slot="right" wx:if="{{!form}}" class="nav-action" hover-class="is-pressed" bindtap="onCreate">新增</view>
+  </navigation-bar>
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="page admin-page">
+      <view class="admin-badge">管理员界面</view>
+      <view class="admin-section-title">商城商品</view>
+      <view class="admin-lead">
+        改完立即在积分商城生效，不用再改代码或重新部署。
+        <view wx:if="{{openidText}}" class="admin-lead-sub">当前登录编号 {{openidText}}</view>
+      </view>
+      <view wx:if="{{errorText}}" class="hint error-text">{{errorText}}</view>
+
+      <view class="admin-list">
+        <view
+          class="card admin-card goods"
+          wx:for="{{goods}}"
+          wx:key="_id"
+        >
+          <view class="admin-card-head">
+            <view class="admin-card-title">{{item.title}}</view>
+          </view>
+          <view class="admin-card-meta">{{item.kind === 'contact' ? '联系客服' : item.days + ' 天会员'}} · {{item.cost}} 积分 · 已兑换 {{item.redeemCount || 0}} 次</view>
+          <view class="admin-card-foot">
+            <text class="status-chip {{item.enabled ? 'status-chip-on' : 'status-chip-off'}}">{{item.enabled ? '上架中' : '已下架'}}</text>
+            <view class="admin-card-actions">
+              <text class="admin-link" data-id="{{item._id}}" catchtap="onEdit">编辑</text>
+              <text
+                class="admin-link-muted"
+                data-id="{{item._id}}"
+                catchtap="onToggleEnabled"
+              >{{item.enabled ? '下架' : '上架'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!form}}" class="add-outline-btn" hover-class="is-pressed" bindtap="onCreate">＋ 新增商品</view>
+
+      <view wx:if="{{form}}" class="card editor admin-editor">
+        <view class="admin-editor-title">{{form._id ? '编辑商品' : '新增商品'}}</view>
+        <view class="field-label">名称</view>
+        <input class="field" value="{{form.title}}" data-field="title" maxlength="20" bindinput="onField" />
+        <view class="field-label">积分</view>
+        <input class="field" type="number" value="{{form.cost}}" data-field="cost" bindinput="onField" />
+        <view class="field-label">类型</view>
+        <view class="segmented">
+          <view class="segmented-item {{form.kind === '' ? 'segmented-on' : ''}}" data-kind="" bindtap="onKind">会员天数</view>
+          <view class="segmented-item {{form.kind === 'contact' ? 'segmented-on' : ''}}" data-kind="contact" bindtap="onKind">联系客服</view>
+        </view>
+        <block wx:if="{{form.kind !== 'contact'}}">
+          <view class="field-label">天数</view>
+          <input class="field" type="number" value="{{form.days}}" data-field="days" bindinput="onField" />
+        </block>
+        <block wx:else>
+          <view class="field-label">发给客服的话</view>
+          <input class="field" value="{{form.contactMessage}}" data-field="contactMessage" maxlength="40" bindinput="onField" />
+        </block>
+        <view class="field-label">说明</view>
+        <input class="field" value="{{form.detail}}" data-field="detail" maxlength="80" bindinput="onField" />
+        <view class="field-label">排序</view>
+        <input class="field" type="number" value="{{form.sort}}" data-field="sort" bindinput="onField" />
+        <view class="switch-row">
+          <text>上架</text>
+          <switch checked="{{form.enabled}}" color="#2FA394" bindchange="onEnabled" />
+        </view>
+        <view class="primary-btn {{saving ? 'disabled' : ''}}" hover-class="is-pressed" bindtap="onSave">保存</view>
+        <view wx:if="{{form._id}}" class="ghost-btn remove-btn" hover-class="is-pressed" bindtap="onRemove">删除</view>
+        <view class="ghost-btn remove-btn" hover-class="is-pressed" bindtap="onCloseForm">取消</view>
+      </view>
+      <view class="footer-space"></view>
+    </view>
+  </scroll-view>
+</view>

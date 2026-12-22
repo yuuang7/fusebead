@@ -1,0 +1,22 @@
+{
+  "settings": {
+    "grid_width": 78,
+    "grid_height": 104,
+    "max_colors": 24,
+    "palette_catalog": "mard-221",
+    "render_style": "realistic",
+    "remove_background": false,
+    "merge_delta_e": 5
+  },
+  "colors": 24,
+  "cellDE": 4.91,
+  "patchDE": [
+    3.17,
+    2.1,
+    1.4
+  ],
+  "quietSwaps": 8.82,
+  "isolated": 262,
+  "retainedEdges": 96.56,
+  "quantizeMs": 649
+}

@@ -1,0 +1,84 @@
+.tab-bar {
+  display: flex;
+  background: #ffffff;
+  border-top: 1rpx solid #efedec;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+}
+
+.tab-item {
+  flex: 1;
+  height: 116rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 12rpx;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.tab-item.on::before {
+  content: '';
+  position: absolute;
+  top: 8rpx;
+  left: 50%;
+  width: 88rpx;
+  height: 72rpx;
+  margin-left: -44rpx;
+  border-radius: 24rpx;
+  background: #eef8f6;
+  z-index: 0;
+}
+
+.icon-wrap {
+  position: relative;
+  width: 44rpx;
+  height: 44rpx;
+  z-index: 1;
+}
+
+.icon {
+  width: 44rpx;
+  height: 44rpx;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.icon-wrap .icon {
+  margin-bottom: 0;
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  line-height: 1.2;
+  color: #8b8582;
+}
+
+.tab-item.on .label {
+  color: #2fa394;
+  font-weight: 600;
+}
+
+.badge {
+  position: absolute;
+  top: -8rpx;
+  right: -18rpx;
+  min-width: 30rpx;
+  height: 30rpx;
+  line-height: 30rpx;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+  border-radius: 999rpx;
+  background: #d25b5b;
+  border: 2rpx solid #ffffff;
+  color: #ffffff;
+  font-size: 18rpx;
+  font-family: 'DIN Alternate', 'Helvetica Neue', Arial, sans-serif;
+  text-align: center;
+  z-index: 2;
+}

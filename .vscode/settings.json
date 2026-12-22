@@ -1,0 +1,9 @@
+{
+  "files.associations": {
+    "*.wxml": "html",
+    "*.wxss": "css",
+    "*.wxs": "javascript"
+  },
+  "html.validate.styles": false,
+  "html.validate.scripts": false
+}

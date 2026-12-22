@@ -1,0 +1,41 @@
+@import '../admin-page.wxss';
+
+.error-text {
+  color: var(--rose);
+  margin-bottom: 16rpx;
+}
+
+.field-label {
+  margin-top: 24rpx;
+  margin-bottom: 12rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.field {
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 24rpx;
+  border-radius: 20rpx;
+  background: #ffffff;
+  border: 1rpx solid var(--line-strong);
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28rpx 0;
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.editor .primary-btn {
+  margin-top: 8rpx;
+}
+
+.remove-btn {
+  margin-top: 16rpx;
+}

@@ -1,0 +1,91 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/bead-config/bead-config",
+    "pages/bead-library/bead-library",
+    "pages/points-mall/points-mall",
+    "pages/feedback/feedback",
+    "pages/gallery/gallery",
+    "pages/sheets/sheets",
+    "pages/gallery-detail/gallery-detail",
+    "pages/history/history",
+    "pages/checkin/checkin",
+    "pages/mine/mine",
+    "pages/result/result",
+    "pages/bead-draw/bead-draw"
+  ],
+  "subPackages": [
+    {
+      "root": "package-admin",
+      "pages": [
+        "mall-admin/mall-admin",
+        "notice-admin/notice-admin"
+      ]
+    },
+    {
+      "root": "package-studio",
+      "pages": [
+        "pixnote/pixnote"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTitleText": "拼豆图纸吖",
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationStyle": "custom",
+    "backgroundColor": "#FBFBFB",
+    "backgroundColorTop": "#FFFFFF",
+    "backgroundColorBottom": "#FBFBFB",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8A949C",
+    "selectedColor": "#2FA394",
+    "backgroundColor": "#F4F7F9",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "创作"
+      },
+      {
+        "pagePath": "pages/gallery/gallery",
+        "text": "图库"
+      },
+      {
+        "pagePath": "pages/sheets/sheets",
+        "text": "素材"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "记录"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "__usePrivacyCheck__": true,
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar",
+    "tab-bar": "/components/tab-bar/tab-bar",
+    "privacy-consent": "/components/privacy-consent/privacy-consent"
+  },
+  "sitemapLocation": "sitemap.json",
+  "preloadRule": {
+    "pages/sheets/sheets": {
+      "network": "all",
+      "packages": ["package-studio"]
+    }
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "networkTimeout": {
+    "request": 60000,
+    "connectSocket": 60000,
+    "uploadFile": 60000,
+    "downloadFile": 60000
+  }
+}

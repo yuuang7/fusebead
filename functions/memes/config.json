@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "openapi": [
+      "security.msgSecCheck",
+      "security.imgSecCheck"
+    ]
+  },
+  "timeout": 600,
+  "memorySize": 2560,
+  "runtime": "Nodejs18.15",
+  "envVariables": {}
+}

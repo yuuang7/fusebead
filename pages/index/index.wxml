@@ -1,0 +1,163 @@
+<!--index.wxml · 对齐原型 01-创作 -->
+<view class="page-root">
+  <navigation-bar title="拼豆图纸吖" back="{{false}}" color="#2A2726" background="#FFFFFF"></navigation-bar>
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="page home-page">
+      <view class="home-hero">
+        <view class="home-beads" aria-hidden="true">
+          <view class="home-bead home-bead-r"></view>
+          <view class="home-bead home-bead-y"></view>
+          <view class="home-bead home-bead-g"></view>
+        </view>
+        <view class="home-title">把喜欢的图片</view>
+        <view class="home-title">变成拼豆图纸</view>
+        <view class="home-sub">{{fromShare ? '朋友分享了一张拼豆图。上传照片，你也能生成一张。' : '选一张照片，生成带色号的施工图'}}</view>
+
+        <view class="home-compare">
+          <view
+            class="home-compare-slot {{filePath ? 'home-compare-slot-tap' : ''}}"
+            hover-class="{{filePath ? 'is-pressed' : ''}}"
+            bindtap="{{filePath ? 'onReplacePhoto' : ''}}"
+          >
+            <image
+              wx:if="{{filePath}}"
+              class="home-compare-photo"
+              src="{{filePath}}"
+              mode="aspectFill"
+            />
+            <image
+              wx:else
+              class="home-compare-pic"
+              src="/assets/home/hero-source.png"
+              mode="aspectFit"
+            />
+            <view wx:if="{{filePath}}" class="home-photo-badge">换图</view>
+          </view>
+          <view class="home-arrow">
+            <view class="home-arrow-chev"></view>
+          </view>
+          <view class="home-compare-slot">
+            <image class="home-compare-pic" src="/assets/home/hero-pattern.png" mode="aspectFit" />
+          </view>
+        </view>
+      </view>
+
+      <privacy-consent
+        id="privacy-consent"
+        title="隐私保护指引"
+        detail="选图、保存和看广告前，先点右侧同意。"
+      />
+      <view class="home-modes">
+        <view class="home-mode">
+          <view class="home-mode-mark"></view>
+          <view class="home-mode-copy" hover-class="is-pressed" bindtap="onOpenPhoto">
+            <view class="home-mode-title">图片转图纸</view>
+            <view class="home-mode-sub">{{filePath ? summaryText : '相册或拍照，支持 jpg / png'}}</view>
+          </view>
+          <view wx:if="{{filePath}}" class="home-mode-actions">
+            <view class="home-mode-go" hover-class="is-pressed" catchtap="onReplacePhoto">换图</view>
+            <view class="home-mode-go home-mode-go-outline" hover-class="is-pressed" catchtap="onOpenPhoto">生成</view>
+          </view>
+          <view wx:else class="home-mode-go" hover-class="is-pressed" bindtap="onOpenPhoto">开始</view>
+        </view>
+        <view class="home-mode" hover-class="is-pressed" bindtap="onOpenBlank">
+          <view class="home-mode-mark home-mode-mark-trace"></view>
+          <view class="home-mode-copy">
+            <view class="home-mode-title">照图画</view>
+            <view class="home-mode-sub">垫一张照片，照着格子涂色</view>
+          </view>
+          <view class="home-mode-go">开始</view>
+        </view>
+      </view>
+      <view class="home-ad-link {{grantingAd ? 'disabled' : ''}}" hover-class="is-pressed" bindtap="onWatchAd">
+        看广告得 1 积分
+      </view>
+
+      <view wx:if="{{notices.length}}" class="card notice-card">
+        <view wx:for="{{notices}}" wx:key="id" class="notice-item">
+          <view class="notice-title">{{item.title}}</view>
+          <view wx:if="{{item.body}}" class="notice-body">{{item.body}}</view>
+          <view
+            wx:if="{{item.image}}"
+            class="notice-fold"
+            data-id="{{item.id}}"
+            hover-class="is-pressed"
+            bindtap="onToggleNoticeImage"
+          >{{noticeOpen[item.id] ? '收起图片' : '查看图片'}}</view>
+          <image
+            wx:if="{{item.image && noticeOpen[item.id]}}"
+            class="notice-image"
+            mode="widthFix"
+            src="{{item.image}}"
+            data-src="{{item.image}}"
+            bindtap="onPreviewNotice"
+          />
+        </view>
+      </view>
+
+      <view wx:if="{{statusText}}" class="status-line">{{statusText}}</view>
+      <view class="footer-space"></view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{blankOpen}}" class="blank-mask">
+    <view class="blank-backdrop" catchtouchmove="noop" catchtap="onCloseBlank"></view>
+    <scroll-view
+      class="blank-sheet"
+      scroll-y
+      enhanced
+      show-scrollbar="{{false}}"
+      enable-flex
+    >
+      <view class="blank-sheet-inner">
+        <view class="blank-grabber" aria-hidden="true"></view>
+        <view class="blank-title">照图画</view>
+        <view class="blank-sub">先选形状、格数和色卡。进入后可以垫上照片，照着涂。</view>
+        <view class="blank-label">画布形状</view>
+        <view class="blank-sizes">
+          <view
+            wx:for="{{blankShapes}}"
+            wx:key="id"
+            class="blank-size {{blankShape === item.id ? 'on' : ''}}"
+            data-shape="{{item.id}}"
+            bindtap="onBlankShape"
+          >{{item.label}}</view>
+        </view>
+        <view class="blank-label">最长边格数</view>
+        <view class="blank-sizes">
+          <view
+            wx:for="{{blankSizes}}"
+            wx:key="*this"
+            class="blank-size {{blankSize === item ? 'on' : ''}}"
+            data-size="{{item}}"
+            bindtap="onBlankSize"
+          >{{item}}</view>
+        </view>
+        <view class="blank-label">豆子色卡</view>
+        <view class="blank-sizes">
+          <view
+            wx:for="{{blankCatalogs}}"
+            wx:key="id"
+            class="blank-size blank-catalog {{blankCatalogId === item.id ? 'on' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onBlankCatalog"
+          >{{item.short || item.label}}</view>
+        </view>
+        <view class="blank-preview-label">格子预览 · {{blankGridText}}</view>
+        <view class="blank-preview">
+          <view
+            class="blank-board"
+            style="width: {{blankPreviewW}}rpx; height: {{blankPreviewH}}rpx; background-size: {{blankCellW}}% {{blankCellH}}%;"
+          ></view>
+        </view>
+        <view class="blank-preview-hint">实际是 {{blankGridText}} 格，进入后可以放大绘制</view>
+        <view class="primary-btn {{blankCreating ? 'disabled' : ''}}" hover-class="is-pressed" bindtap="onCreateBlank">开始画</view>
+        <view class="ghost-btn blank-cancel" hover-class="is-pressed" bindtap="onCloseBlank">取消</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="bottom-bar home-bottom">
+    <tab-bar active="index" badge="{{activeCount}}"></tab-bar>
+  </view>
+</view>

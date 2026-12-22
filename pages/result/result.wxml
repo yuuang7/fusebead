@@ -1,0 +1,228 @@
+<!--result.wxml · 对齐原型 05-图纸结果 -->
+<view class="page-root res-root">
+  <navigation-bar
+    title="{{ready ? '图纸结果' : '正在生成'}}"
+    back="{{true}}"
+    color="#2A2726"
+    background="#FFFFFF"
+  >
+    <view
+      wx:if="{{ready && (canEdit || canAdjust)}}"
+      slot="right"
+      class="res-nav-right"
+      hover-class="is-pressed"
+      bindtap="onNavAdjust"
+    >{{canEdit ? '调整' : 'ΔE'}}</view>
+  </navigation-bar>
+
+  <scroll-view
+    class="scrollarea"
+    scroll-y
+    scroll-into-view="{{scrollIntoView}}"
+    scroll-with-animation
+  >
+    <view class="page res-page">
+      <view wx:if="{{ready}}" class="res-head">
+        <view class="res-head-title">{{resultTitle}}</view>
+        <view wx:if="{{resultMeta}}" class="res-head-meta">{{resultMeta}}</view>
+        <view wx:elif="{{caption}}" class="res-head-meta">{{caption}}</view>
+      </view>
+
+      <view class="artwork res-artwork">
+        <view wx:if="{{showPreview}}" class="result-wrap">
+          <canvas type="2d" id="previewCanvas" class="preview-canvas" style="height: {{previewH}}px;"></canvas>
+          <view class="preview-scan"></view>
+          <view class="preview-badge">
+            <view class="preview-spin"></view>
+            <text>快速预览 · 精细施工图生成中</text>
+          </view>
+        </view>
+        <view wx:elif="{{imagePath}}" class="result-wrap">
+          <image
+            class="result-img"
+            src="{{imagePath}}"
+            mode="widthFix"
+            catchlongpress="noop"
+            bindload="onImageLoad"
+            binderror="onImageError"
+          />
+          <view wx:if="{{waiting || adjusting}}" class="wait-mask">
+            <bead-wait
+              variant="compact"
+              title="{{adjusting ? '正在按新的同色阈值铺格' : '正在把图片铺成格子'}}"
+              subtitle="{{adjusting ? '照片正在重新铺成拼豆格' : statusText}}"
+              hint="{{adjusting ? '' : '生成结束后会更新这张图'}}"
+            />
+          </view>
+        </view>
+        <view wx:else class="result-empty">
+          <bead-wait
+            wx:if="{{waiting}}"
+            variant="full"
+            title="正在把图片铺成格子"
+            subtitle="{{statusText}}"
+            hint="可以先把手机放到一边，生成结束后会停在结果页。"
+          />
+          <block wx:else>
+            <view class="empty-title">{{statusText}}</view>
+            <view class="empty-sub">{{hintText}}</view>
+          </block>
+        </view>
+      </view>
+
+      <view wx:if="{{timingText}}" class="artwork-caption">{{timingText}}</view>
+
+      <view wx:if="{{ready && colorChips.length}}" class="res-block">
+        <view class="res-block-title">颜色统计</view>
+        <view class="res-block-sub">按色号备豆{{colorChips[0].count ? '' : '（用量以保存施工图为准）'}}</view>
+        <view class="res-chip-list">
+          <view wx:for="{{colorChips}}" wx:key="code" class="res-color-chip">
+            <view class="res-chip-swatch" style="background: {{item.hex}};"></view>
+            <text class="res-chip-code">{{item.code}}</text>
+            <text wx:if="{{item.name}}" class="res-chip-name">{{item.name}}</text>
+            <text wx:if="{{item.count}}" class="res-chip-count num">{{item.count}} 颗</text>
+          </view>
+        </view>
+        <view wx:if="{{colorSummary}}" class="res-chip-summary">{{colorSummary}}</view>
+      </view>
+
+      <view wx:if="{{ready && canAdjust}}" class="card res-merge-card" id="res-merge">
+        <view class="res-merge-head">
+          <text class="res-merge-title">相近色合并 ΔE {{mergeDelta}}{{mergeAuto ? '（自动）' : ''}}</text>
+          <view
+            class="res-merge-redo {{adjusting ? 'disabled' : ''}}"
+            hover-class="is-pressed"
+            bindtap="onRedoMerge"
+          >重做</view>
+        </view>
+        <view class="res-merge-desc">觉得色块太碎，可以调高再生成；差得大的小色块会保留。</view>
+        <view class="merge-row">
+          <input
+            class="merge-input"
+            type="digit"
+            value="{{mergeInput}}"
+            disabled="{{adjusting}}"
+            placeholder="0–12"
+            maxlength="5"
+            bindinput="onMergeInput"
+            bindconfirm="onApplyMerge"
+          />
+          <view
+            class="primary-btn merge-apply {{adjusting ? 'disabled' : ''}}"
+            hover-class="is-pressed"
+            bind:tap="onApplyMerge"
+          >重新铺格</view>
+        </view>
+      </view>
+
+      <view wx:if="{{ready}}" class="retention-notice res-notice">
+        <view class="retention-notice-title">云端最多保留 {{retentionMax}} 张</view>
+        <view class="retention-notice-sub">超过后按时间从早到晚自动删除，需要长期留存请保存到相册</view>
+      </view>
+
+      <view wx:if="{{ready && substitutionText}}" class="substitution-note">{{substitutionText}}</view>
+      <view wx:if="{{ready && catalogAdviceText}}" class="substitution-note">{{catalogAdviceText}}</view>
+
+      <view wx:if="{{!ready}}" class="card info-card">
+        <view class="list-row">
+          <text class="list-row-sub">状态</text>
+          <view class="status-pill status-{{statusClass}}">
+            <view class="dot"></view>
+            <text>{{statusText}}</text>
+          </view>
+        </view>
+        <view wx:if="{{errorMessage}}" class="error-text">{{errorMessage}}</view>
+      </view>
+
+      <view wx:if="{{hintText && !ready && imagePath}}" class="hint page-hint">{{hintText}}</view>
+      <view class="footer-space"></view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-bar result-bar res-bar">
+    <privacy-consent
+      id="privacy-consent"
+      title="隐私保护指引"
+      detail="保存图纸或看广告前，先点右侧同意。"
+    />
+    <block wx:if="{{ready}}">
+      <view wx:if="{{member && !reviewAccess}}" class="res-foot-hint">会员保存不扣次数</view>
+      <view wx:else class="credit-row">
+        <text class="credit-count">积分可保存 {{saveCredits}} 次</text>
+        <view
+          class="credit-ad-btn {{grantingCredit ? 'disabled' : ''}}"
+          hover-class="is-pressed"
+          bind:tap="onGrantSaveCredit"
+        >看广告 +1</view>
+      </view>
+
+      <view class="share-tip res-share-tip">
+        {{inGallery ? '已入图库 · 可在图库查看点赞与下载' : '也可以分享到图库，让大家欣赏你的作品'}}
+      </view>
+
+      <view wx:if="{{blankCanvas}}" class="edit-entry" hover-class="is-pressed" bindtap="onContinueDraw">继续画</view>
+
+      <view
+        class="primary-btn res-save-main {{adjusting ? 'disabled' : ''}}"
+        hover-class="is-pressed"
+        bind:tap="onSave"
+      >保存到相册</view>
+
+      <view class="res-action-grid">
+        <button class="res-action-cell res-share-btn" open-type="share" hover-class="is-pressed">发给朋友</button>
+        <view
+          wx:if="{{canEdit}}"
+          class="res-action-cell"
+          hover-class="is-pressed"
+          bindtap="onOpenManualAdjust"
+        >手动调整</view>
+        <view wx:else class="res-action-cell res-action-muted">手动调整</view>
+        <view class="res-action-cell" hover-class="is-pressed" bind:tap="onSaveMirror">镜像保存</view>
+      </view>
+
+      <view class="res-secondary-row">
+        <view
+          class="res-ghost-btn {{inGallery ? 'is-done' : ''}} {{sharingGallery ? 'disabled' : ''}}"
+          hover-class="is-pressed"
+          bind:tap="onShareGallery"
+        >{{sharingGallery ? '分享中…' : (inGallery ? '查看图库' : '分享到图库')}}</view>
+        <view
+          wx:if="{{status === 'succeeded' || status === 'failed' || status === 'cancelled'}}"
+          class="res-ghost-btn res-ghost-danger"
+          hover-class="is-pressed"
+          bind:tap="onDelete"
+        >删除记录</view>
+      </view>
+    </block>
+
+    <view wx:elif="{{waiting}}" class="bar-row">
+      <view class="ghost-btn bar-btn" hover-class="is-pressed" bind:tap="onCancel">取消任务</view>
+      <view class="primary-btn bar-btn bar-btn-main disabled">生成中…</view>
+    </view>
+    <view wx:elif="{{status === 'failed' || status === 'cancelled'}}" class="bar-row">
+      <view class="primary-btn bar-btn bar-btn-main" hover-class="is-pressed" bind:tap="goCreate">重新创作</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showShareAuth}}" class="share-auth-mask" catchtap="onCloseShareAuth">
+    <view class="share-auth-sheet" catchtap="noop">
+      <view class="share-auth-title">授权后即可分享</view>
+      <view class="share-auth-sub">图库会展示你的微信昵称。点击下方输入框，用微信昵称授权，无需离开本页。</view>
+      <input
+        class="share-auth-input"
+        type="nickname"
+        placeholder="点击填写微信昵称"
+        placeholder-class="share-auth-ph"
+        value="{{shareNickname}}"
+        bindblur="onShareNickname"
+        bindchange="onShareNickname"
+      />
+      <view class="share-auth-actions">
+        <view class="ghost-btn share-auth-btn" hover-class="is-pressed" catchtap="onCloseShareAuth">取消</view>
+        <view class="primary-btn share-auth-btn {{sharingGallery ? 'disabled' : ''}}" hover-class="is-pressed" catchtap="onConfirmShareAuth">
+          {{sharingGallery ? '分享中…' : '授权并分享'}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

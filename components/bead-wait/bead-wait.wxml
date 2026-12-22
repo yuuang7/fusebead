@@ -1,0 +1,22 @@
+<!-- 对齐原型 20-生成等待 -->
+<view class="bead-wait {{variant === 'full' ? 'bead-wait-full' : ''}}">
+  <view class="bead-wait-preview">
+    <view class="bead-board">
+      <view
+        wx:for="{{cells}}"
+        wx:key="id"
+        class="bead"
+        style="animation-delay: {{item.delay}}s; background: {{item.color}};"
+      ></view>
+    </view>
+  </view>
+  <view class="bead-wait-title">{{title}}</view>
+  <view class="bead-wait-phase">{{displayPhase}}</view>
+  <block wx:if="{{variant === 'full'}}">
+    <view class="bead-wait-track">
+      <view class="bead-wait-bar" style="width: {{displayProgress}}%;"></view>
+    </view>
+    <view class="bead-wait-percent num">{{displayProgress}}%</view>
+  </block>
+  <view wx:if="{{hint}}" class="bead-wait-hint">{{hint}}</view>
+</view>

@@ -1,0 +1,6 @@
+node_modules/
+**/.DS_Store
+**/*.md
+secrets.js
+fuseBeadPy/
+node_modules/@typescript/

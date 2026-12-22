@@ -1,0 +1,78 @@
+<!-- 对齐原型 07-图库 -->
+<view class="page-root gal-root">
+  <navigation-bar title="图库" back="{{false}}" color="#2A2726" background="#FFFFFF"></navigation-bar>
+  <scroll-view
+    class="scrollarea"
+    scroll-y
+    type="nested"
+    refresher-enabled
+    refresher-triggered="{{refreshing}}"
+    refresher-background="#FFFFFF"
+    bindrefresherrefresh="onRefresh"
+    bindscrolltolower="onLoadMore"
+  >
+    <view class="page gal-page">
+      <view class="gal-head">
+        <view class="gal-title">图纸库</view>
+        <view class="gal-sub">可以点赞、下载，或打开详情后保存到相册</view>
+      </view>
+
+      <scroll-view class="gal-chips" scroll-x enable-flex show-scrollbar="{{false}}">
+        <view class="gal-chip-row">
+          <view class="gal-chip {{!mineOnly && sort === 'newest' ? 'gal-chip-on' : ''}}" data-sort="newest" bindtap="onSortChip">最新</view>
+          <view class="gal-chip {{!mineOnly && sort === 'likes' ? 'gal-chip-on' : ''}}" data-sort="likes" bindtap="onSortChip">最热</view>
+          <view class="gal-chip {{mineOnly ? 'gal-chip-on' : ''}}" bindtap="onMine">我上传的</view>
+        </view>
+      </scroll-view>
+
+      <view wx:if="{{errorText}}" class="error-hint">{{errorText}}</view>
+
+      <view wx:if="{{items.length}}" class="grid gal-grid">
+        <view
+          wx:for="{{items}}"
+          wx:key="id"
+          class="tile gal-tile"
+          hover-class="tile-pressed"
+          data-id="{{item.id}}"
+          bind:tap="openItem"
+        >
+          <view class="tile-thumb gal-thumb">
+            <image
+              wx:if="{{item.imagePath}}"
+              class="tile-img"
+              src="{{item.imagePath}}"
+              mode="aspectFill"
+              lazy-load
+              data-id="{{item.id}}"
+              binderror="onTileError"
+            />
+            <view wx:else class="tile-img tile-placeholder">施工图</view>
+            <view wx:if="{{item.mine}}" class="tile-badge">我的</view>
+          </view>
+          <view class="gal-card-foot">
+            <view class="gal-card-main">
+              <text class="gal-card-title">{{item.titleText}}</text>
+              <text class="gal-card-author">{{item.nickname}}</text>
+            </view>
+            <view class="tile-stat gal-like {{item.liked ? 'liked' : ''}}">
+              <image class="tile-icon" src="/assets/icons/{{item.liked ? 'heart-on' : 'heart'}}.svg" />
+              <text class="num">{{item.like_count}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:elif="{{!loading}}" class="gal-empty">
+        <view wx:if="{{!mineOnly}}" class="gal-empty-grid" aria-hidden="true">
+          <view wx:for="{{emptyDots}}" wx:key="*this" class="gal-empty-dot"></view>
+        </view>
+        <view class="gal-empty-title">{{mineOnly ? '你还没有分享到图库' : '图库还是空的'}}</view>
+        <view class="gal-empty-sub">{{mineOnly ? '生成完成后可在结果页分享' : '完成一张拼豆图后来分享吧'}}</view>
+        <view wx:if="{{!mineOnly}}" class="primary-btn gal-empty-btn" hover-class="is-pressed" bindtap="onGoCreate">去创作</view>
+      </view>
+      <view wx:if="{{loading || loadingMore}}" class="hint center">加载中…</view>
+      <view class="footer-space"></view>
+    </view>
+  </scroll-view>
+  <tab-bar active="gallery" badge="{{activeCount}}"></tab-bar>
+</view>

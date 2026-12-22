@@ -1,0 +1,71 @@
+<!-- 对齐原型 06-豆子库 -->
+<view class="page-root lib-root">
+  <navigation-bar title="豆子库" back="{{true}}" color="#2A2726" background="#FFFFFF">
+    <view slot="right" class="lib-nav-action" hover-class="is-pressed" bindtap="onOwnedAll">全选</view>
+  </navigation-bar>
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="page lib-page">
+      <view class="lib-lead">勾选手头已有的色号，生成时只在这些颜色里配。</view>
+
+      <picker mode="selector" range="{{beadMeta.paletteCatalogs}}" range-key="label" value="{{paletteIndex}}" bindchange="onPaletteChange">
+        <view class="lib-catalog">
+          <text class="lib-catalog-label">色卡</text>
+          <view class="lib-catalog-val">
+            <text>{{beadMeta.paletteCatalogs[paletteIndex].label || catalogId}}</text>
+            <image class="chevron" src="/assets/icons/chevron.svg" />
+          </view>
+        </view>
+      </picker>
+
+      <view class="lib-search-wrap">
+        <view class="lib-search-ico" aria-hidden="true"></view>
+        <input
+          class="lib-search"
+          type="text"
+          value="{{searchQuery}}"
+          placeholder="搜索色号，例如 R8"
+          placeholder-class="lib-search-ph"
+          bindinput="onSearchInput"
+          confirm-type="search"
+        />
+      </view>
+
+      <view class="lib-summary">
+        <text class="lib-summary-main">已勾选 {{ownedCount}} 色</text>
+        <text class="lib-summary-sub">色卡共 {{catalogTotal}} 色 · 下方为常用色号列表</text>
+      </view>
+      <view class="lib-summary-actions">
+        <text class="lib-text-btn" bindtap="onOwnedNone">清空勾选</text>
+        <switch class="lib-switch" checked="{{enabled}}" color="#2FA394" bindchange="onEnabled" />
+        <text class="lib-switch-label">生成时启用</text>
+      </view>
+
+      <view wx:for="{{displayGroups}}" wx:key="id" class="lib-group">
+        <view class="lib-group-title">{{item.title}}</view>
+        <view class="lib-grid">
+          <view
+            wx:for="{{item.colors}}"
+            wx:for-item="swatch"
+            wx:key="code"
+            class="lib-chip {{ownedOn[swatch.code] ? 'lib-chip-on' : ''}}"
+            data-code="{{swatch.code}}"
+            hover-class="is-pressed"
+            bindtap="onToggleOwned"
+          >
+            <view class="lib-chip-dot" style="background: {{swatch.hex}};"></view>
+            <text class="lib-chip-code">{{swatch.code}}</text>
+            <view wx:if="{{ownedOn[swatch.code]}}" class="lib-chip-check"></view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!displayGroups.length}}" class="lib-empty">没有匹配的色号</view>
+      <view class="footer-space"></view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-bar lib-bar">
+    <view class="primary-btn lib-primary" hover-class="is-pressed" bindtap="onGoGenerate">用已选颜色去生成</view>
+    <view class="lib-foot-note">在配置页可关闭「只用豆子库里的颜色」</view>
+  </view>
+</view>

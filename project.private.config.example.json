@@ -1,0 +1,4 @@
+{
+  "appid": "wxYOUR_MINIPROGRAM_APPID",
+  "description": "复制为 project.private.config.json（已 gitignore），微信开发者工具会合并进项目配置"
+}

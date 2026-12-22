@@ -1,0 +1,82 @@
+<view class="page-root">
+  <navigation-bar title="公告管理" back="{{true}}" color="#2A2726" background="#FFFFFF">
+    <view slot="right" wx:if="{{!form}}" class="nav-action" hover-class="is-pressed" bindtap="onCreate">发布</view>
+  </navigation-bar>
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="page admin-page">
+      <view class="admin-badge">管理员界面</view>
+      <view class="admin-section-title">公告列表</view>
+      <view class="admin-lead">只有管理员能编辑。打开发布后，所有用户会在创作页看到。</view>
+      <view wx:if="{{errorText}}" class="hint error-text">{{errorText}}</view>
+
+      <view class="admin-list">
+        <view class="card admin-card" wx:for="{{notices}}" wx:key="_id">
+          <view class="admin-card-head">
+            <view>
+              <view class="admin-card-title">{{item.title}}</view>
+              <view wx:if="{{item.dateText}}" class="admin-card-date">{{item.dateText}}</view>
+            </view>
+            <text class="status-chip {{item.published ? 'status-chip-on' : (item.body || item.image ? 'status-chip-draft' : 'status-chip-off')}}">{{item.published ? '已发布' : '草稿'}}</text>
+          </view>
+          <view class="admin-card-meta">{{item.body || (item.image ? '含图片' : '还没有内容')}}</view>
+          <view class="admin-card-foot">
+            <view class="admin-card-actions">
+              <text class="admin-link" data-id="{{item._id}}" catchtap="onEdit">编辑</text>
+              <text
+                class="admin-link-muted"
+                data-id="{{item._id}}"
+                catchtap="onTogglePublished"
+              >{{item.published ? '下线' : '发布'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!form}}" class="add-outline-btn" hover-class="is-pressed" bindtap="onCreate">＋ 新增公告</view>
+
+      <view wx:if="{{form}}" class="card editor admin-editor">
+        <view class="admin-editor-title">{{form._id ? '编辑公告' : '新公告'}}</view>
+        <view class="field-label">标题</view>
+        <input class="field" value="{{form.title}}" data-field="title" maxlength="40" bindinput="onField" placeholder="标题" placeholder-class="field-ph" />
+        <view class="field-label">内容</view>
+        <textarea
+          class="field body-field"
+          value="{{form.body}}"
+          data-field="body"
+          maxlength="800"
+          auto-height
+          placeholder="写给所有用户看的公告"
+          placeholder-class="field-ph"
+          bindinput="onField"
+        />
+        <view class="field-label">图片</view>
+        <view wx:if="{{form.imageLocal || form.image}}" class="notice-photo-wrap">
+          <image
+            class="notice-photo"
+            mode="widthFix"
+            src="{{form.imageLocal || form.image}}"
+            bindtap="onPreviewFormImage"
+          />
+          <view class="notice-photo-actions">
+            <text class="text-action" catchtap="onChooseImage">更换图片</text>
+            <text class="text-action" catchtap="onClearImage">去掉图片</text>
+          </view>
+        </view>
+        <view wx:else class="ghost-btn" hover-class="is-pressed" bindtap="onChooseImage">上传图片</view>
+        <view class="switch-row">
+          <text>发布</text>
+          <switch checked="{{form.published}}" color="#2FA394" bindchange="onPublished" />
+        </view>
+        <view class="primary-btn {{saving ? 'disabled' : ''}}" hover-class="is-pressed" bindtap="onSave">保存</view>
+        <view wx:if="{{form._id}}" class="ghost-btn remove-btn" hover-class="is-pressed" bindtap="onRemove">删除</view>
+        <view class="ghost-btn remove-btn" hover-class="is-pressed" bindtap="onCloseForm">取消</view>
+      </view>
+      <view class="footer-space"></view>
+    </view>
+  </scroll-view>
+  <privacy-consent
+    id="privacy-consent"
+    title="使用前先看一眼"
+    detail="图片只用于这条公告。未同意隐私保护指引时，不会打开相册。"
+  />
+</view>
