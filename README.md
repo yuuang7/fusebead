@@ -16,6 +16,8 @@ python3 -m pip install -r requirements.txt
 python3 convert.py path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard-221
 ```
 
+`--grid` 是最长边格子数，另一边按原图比例自适应。若同时给出 `--width` 和 `--height`，则按指定宽高出图。
+
 输出目录里会有 `sheet.png`（施工图）、`grid.json`、`shopping_list.csv` 等。
 
 ## 目录
