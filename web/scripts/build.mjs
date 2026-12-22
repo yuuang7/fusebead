@@ -7,6 +7,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const repoRoot = path.resolve(root, '..')
 const outDir = path.join(repoRoot, 'docs')
 const base = process.env.GITHUB_PAGES_BASE || '/w-memes/'
+const buildId = (process.env.GITHUB_SHA || '').slice(0, 7) || Date.now().toString(36)
 const webModules = path.join(root, 'node_modules')
 
 fs.rmSync(outDir, { recursive: true, force: true })
@@ -59,7 +60,7 @@ fs.writeFileSync(
 </head>
 <body>
   <div id="app"></div>
-  <script src="${base}assets/app.js" defer></script>
+  <script src="${base}assets/app.js?v=${buildId}" defer></script>
 </body>
 </html>`
 )
