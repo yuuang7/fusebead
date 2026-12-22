@@ -5,6 +5,9 @@
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __getProtoOf = Object.getPrototypeOf;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __esm = (fn, res) => function __init() {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  };
   var __commonJS = (cb, mod) => function __require() {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
   };
@@ -29,6 +32,7 @@
   var require_base64_js = __commonJS({
     "node_modules/base64-js/index.js"(exports) {
       "use strict";
+      init_inject();
       exports.byteLength = byteLength;
       exports.toByteArray = toByteArray;
       exports.fromByteArray = fromByteArray;
@@ -129,6 +133,7 @@
   // node_modules/ieee754/index.js
   var require_ieee754 = __commonJS({
     "node_modules/ieee754/index.js"(exports) {
+      init_inject();
       exports.read = function(buffer, offset, isLE, mLen, nBytes) {
         var e, m;
         var eLen = nBytes * 8 - mLen - 1;
@@ -213,16 +218,17 @@
   var require_buffer = __commonJS({
     "node_modules/buffer/index.js"(exports) {
       "use strict";
+      init_inject();
       var base64 = require_base64_js();
       var ieee754 = require_ieee754();
       var customInspectSymbol = typeof Symbol === "function" && typeof Symbol["for"] === "function" ? Symbol["for"]("nodejs.util.inspect.custom") : null;
-      exports.Buffer = Buffer3;
+      exports.Buffer = Buffer4;
       exports.SlowBuffer = SlowBuffer;
       exports.INSPECT_MAX_BYTES = 50;
       var K_MAX_LENGTH = 2147483647;
       exports.kMaxLength = K_MAX_LENGTH;
-      Buffer3.TYPED_ARRAY_SUPPORT = typedArraySupport();
-      if (!Buffer3.TYPED_ARRAY_SUPPORT && typeof console !== "undefined" && typeof console.error === "function") {
+      Buffer4.TYPED_ARRAY_SUPPORT = typedArraySupport();
+      if (!Buffer4.TYPED_ARRAY_SUPPORT && typeof console !== "undefined" && typeof console.error === "function") {
         console.error(
           "This browser lacks typed array (Uint8Array) support which is required by `buffer` v5.x. Use `buffer` v4.x if you require old browser support."
         );
@@ -240,17 +246,17 @@
           return false;
         }
       }
-      Object.defineProperty(Buffer3.prototype, "parent", {
+      Object.defineProperty(Buffer4.prototype, "parent", {
         enumerable: true,
         get: function() {
-          if (!Buffer3.isBuffer(this)) return void 0;
+          if (!Buffer4.isBuffer(this)) return void 0;
           return this.buffer;
         }
       });
-      Object.defineProperty(Buffer3.prototype, "offset", {
+      Object.defineProperty(Buffer4.prototype, "offset", {
         enumerable: true,
         get: function() {
-          if (!Buffer3.isBuffer(this)) return void 0;
+          if (!Buffer4.isBuffer(this)) return void 0;
           return this.byteOffset;
         }
       });
@@ -259,10 +265,10 @@
           throw new RangeError('The value "' + length + '" is invalid for option "size"');
         }
         const buf = new Uint8Array(length);
-        Object.setPrototypeOf(buf, Buffer3.prototype);
+        Object.setPrototypeOf(buf, Buffer4.prototype);
         return buf;
       }
-      function Buffer3(arg, encodingOrOffset, length) {
+      function Buffer4(arg, encodingOrOffset, length) {
         if (typeof arg === "number") {
           if (typeof encodingOrOffset === "string") {
             throw new TypeError(
@@ -273,7 +279,7 @@
         }
         return from(arg, encodingOrOffset, length);
       }
-      Buffer3.poolSize = 8192;
+      Buffer4.poolSize = 8192;
       function from(value, encodingOrOffset, length) {
         if (typeof value === "string") {
           return fromString(value, encodingOrOffset);
@@ -299,22 +305,22 @@
         }
         const valueOf = value.valueOf && value.valueOf();
         if (valueOf != null && valueOf !== value) {
-          return Buffer3.from(valueOf, encodingOrOffset, length);
+          return Buffer4.from(valueOf, encodingOrOffset, length);
         }
         const b = fromObject(value);
         if (b) return b;
         if (typeof Symbol !== "undefined" && Symbol.toPrimitive != null && typeof value[Symbol.toPrimitive] === "function") {
-          return Buffer3.from(value[Symbol.toPrimitive]("string"), encodingOrOffset, length);
+          return Buffer4.from(value[Symbol.toPrimitive]("string"), encodingOrOffset, length);
         }
         throw new TypeError(
           "The first argument must be one of type string, Buffer, ArrayBuffer, Array, or Array-like Object. Received type " + typeof value
         );
       }
-      Buffer3.from = function(value, encodingOrOffset, length) {
+      Buffer4.from = function(value, encodingOrOffset, length) {
         return from(value, encodingOrOffset, length);
       };
-      Object.setPrototypeOf(Buffer3.prototype, Uint8Array.prototype);
-      Object.setPrototypeOf(Buffer3, Uint8Array);
+      Object.setPrototypeOf(Buffer4.prototype, Uint8Array.prototype);
+      Object.setPrototypeOf(Buffer4, Uint8Array);
       function assertSize(size) {
         if (typeof size !== "number") {
           throw new TypeError('"size" argument must be of type number');
@@ -332,24 +338,24 @@
         }
         return createBuffer(size);
       }
-      Buffer3.alloc = function(size, fill, encoding) {
+      Buffer4.alloc = function(size, fill, encoding) {
         return alloc(size, fill, encoding);
       };
       function allocUnsafe(size) {
         assertSize(size);
         return createBuffer(size < 0 ? 0 : checked(size) | 0);
       }
-      Buffer3.allocUnsafe = function(size) {
+      Buffer4.allocUnsafe = function(size) {
         return allocUnsafe(size);
       };
-      Buffer3.allocUnsafeSlow = function(size) {
+      Buffer4.allocUnsafeSlow = function(size) {
         return allocUnsafe(size);
       };
       function fromString(string, encoding) {
         if (typeof encoding !== "string" || encoding === "") {
           encoding = "utf8";
         }
-        if (!Buffer3.isEncoding(encoding)) {
+        if (!Buffer4.isEncoding(encoding)) {
           throw new TypeError("Unknown encoding: " + encoding);
         }
         const length = byteLength(string, encoding) | 0;
@@ -390,11 +396,11 @@
         } else {
           buf = new Uint8Array(array, byteOffset, length);
         }
-        Object.setPrototypeOf(buf, Buffer3.prototype);
+        Object.setPrototypeOf(buf, Buffer4.prototype);
         return buf;
       }
       function fromObject(obj) {
-        if (Buffer3.isBuffer(obj)) {
+        if (Buffer4.isBuffer(obj)) {
           const len = checked(obj.length) | 0;
           const buf = createBuffer(len);
           if (buf.length === 0) {
@@ -423,15 +429,15 @@
         if (+length != length) {
           length = 0;
         }
-        return Buffer3.alloc(+length);
+        return Buffer4.alloc(+length);
       }
-      Buffer3.isBuffer = function isBuffer(b) {
-        return b != null && b._isBuffer === true && b !== Buffer3.prototype;
+      Buffer4.isBuffer = function isBuffer(b) {
+        return b != null && b._isBuffer === true && b !== Buffer4.prototype;
       };
-      Buffer3.compare = function compare(a, b) {
-        if (isInstance(a, Uint8Array)) a = Buffer3.from(a, a.offset, a.byteLength);
-        if (isInstance(b, Uint8Array)) b = Buffer3.from(b, b.offset, b.byteLength);
-        if (!Buffer3.isBuffer(a) || !Buffer3.isBuffer(b)) {
+      Buffer4.compare = function compare(a, b) {
+        if (isInstance(a, Uint8Array)) a = Buffer4.from(a, a.offset, a.byteLength);
+        if (isInstance(b, Uint8Array)) b = Buffer4.from(b, b.offset, b.byteLength);
+        if (!Buffer4.isBuffer(a) || !Buffer4.isBuffer(b)) {
           throw new TypeError(
             'The "buf1", "buf2" arguments must be one of type Buffer or Uint8Array'
           );
@@ -450,7 +456,7 @@
         if (y < x) return 1;
         return 0;
       };
-      Buffer3.isEncoding = function isEncoding(encoding) {
+      Buffer4.isEncoding = function isEncoding(encoding) {
         switch (String(encoding).toLowerCase()) {
           case "hex":
           case "utf8":
@@ -468,12 +474,12 @@
             return false;
         }
       };
-      Buffer3.concat = function concat(list, length) {
+      Buffer4.concat = function concat(list, length) {
         if (!Array.isArray(list)) {
           throw new TypeError('"list" argument must be an Array of Buffers');
         }
         if (list.length === 0) {
-          return Buffer3.alloc(0);
+          return Buffer4.alloc(0);
         }
         let i;
         if (length === void 0) {
@@ -482,13 +488,13 @@
             length += list[i].length;
           }
         }
-        const buffer = Buffer3.allocUnsafe(length);
+        const buffer = Buffer4.allocUnsafe(length);
         let pos = 0;
         for (i = 0; i < list.length; ++i) {
           let buf = list[i];
           if (isInstance(buf, Uint8Array)) {
             if (pos + buf.length > buffer.length) {
-              if (!Buffer3.isBuffer(buf)) buf = Buffer3.from(buf);
+              if (!Buffer4.isBuffer(buf)) buf = Buffer4.from(buf);
               buf.copy(buffer, pos);
             } else {
               Uint8Array.prototype.set.call(
@@ -497,7 +503,7 @@
                 pos
               );
             }
-          } else if (!Buffer3.isBuffer(buf)) {
+          } else if (!Buffer4.isBuffer(buf)) {
             throw new TypeError('"list" argument must be an Array of Buffers');
           } else {
             buf.copy(buffer, pos);
@@ -507,7 +513,7 @@
         return buffer;
       };
       function byteLength(string, encoding) {
-        if (Buffer3.isBuffer(string)) {
+        if (Buffer4.isBuffer(string)) {
           return string.length;
         }
         if (ArrayBuffer.isView(string) || isInstance(string, ArrayBuffer)) {
@@ -549,7 +555,7 @@
           }
         }
       }
-      Buffer3.byteLength = byteLength;
+      Buffer4.byteLength = byteLength;
       function slowToString(encoding, start, end) {
         let loweredCase = false;
         if (start === void 0 || start < 0) {
@@ -596,13 +602,13 @@
           }
         }
       }
-      Buffer3.prototype._isBuffer = true;
+      Buffer4.prototype._isBuffer = true;
       function swap(b, n, m) {
         const i = b[n];
         b[n] = b[m];
         b[m] = i;
       }
-      Buffer3.prototype.swap16 = function swap16() {
+      Buffer4.prototype.swap16 = function swap16() {
         const len = this.length;
         if (len % 2 !== 0) {
           throw new RangeError("Buffer size must be a multiple of 16-bits");
@@ -612,7 +618,7 @@
         }
         return this;
       };
-      Buffer3.prototype.swap32 = function swap32() {
+      Buffer4.prototype.swap32 = function swap32() {
         const len = this.length;
         if (len % 4 !== 0) {
           throw new RangeError("Buffer size must be a multiple of 32-bits");
@@ -623,7 +629,7 @@
         }
         return this;
       };
-      Buffer3.prototype.swap64 = function swap64() {
+      Buffer4.prototype.swap64 = function swap64() {
         const len = this.length;
         if (len % 8 !== 0) {
           throw new RangeError("Buffer size must be a multiple of 64-bits");
@@ -636,19 +642,19 @@
         }
         return this;
       };
-      Buffer3.prototype.toString = function toString() {
+      Buffer4.prototype.toString = function toString() {
         const length = this.length;
         if (length === 0) return "";
         if (arguments.length === 0) return utf8Slice(this, 0, length);
         return slowToString.apply(this, arguments);
       };
-      Buffer3.prototype.toLocaleString = Buffer3.prototype.toString;
-      Buffer3.prototype.equals = function equals(b) {
-        if (!Buffer3.isBuffer(b)) throw new TypeError("Argument must be a Buffer");
+      Buffer4.prototype.toLocaleString = Buffer4.prototype.toString;
+      Buffer4.prototype.equals = function equals(b) {
+        if (!Buffer4.isBuffer(b)) throw new TypeError("Argument must be a Buffer");
         if (this === b) return true;
-        return Buffer3.compare(this, b) === 0;
+        return Buffer4.compare(this, b) === 0;
       };
-      Buffer3.prototype.inspect = function inspect() {
+      Buffer4.prototype.inspect = function inspect() {
         let str = "";
         const max = exports.INSPECT_MAX_BYTES;
         str = this.toString("hex", 0, max).replace(/(.{2})/g, "$1 ").trim();
@@ -656,13 +662,13 @@
         return "<Buffer " + str + ">";
       };
       if (customInspectSymbol) {
-        Buffer3.prototype[customInspectSymbol] = Buffer3.prototype.inspect;
+        Buffer4.prototype[customInspectSymbol] = Buffer4.prototype.inspect;
       }
-      Buffer3.prototype.compare = function compare(target, start, end, thisStart, thisEnd) {
+      Buffer4.prototype.compare = function compare(target, start, end, thisStart, thisEnd) {
         if (isInstance(target, Uint8Array)) {
-          target = Buffer3.from(target, target.offset, target.byteLength);
+          target = Buffer4.from(target, target.offset, target.byteLength);
         }
-        if (!Buffer3.isBuffer(target)) {
+        if (!Buffer4.isBuffer(target)) {
           throw new TypeError(
             'The "target" argument must be one of type Buffer or Uint8Array. Received type ' + typeof target
           );
@@ -735,9 +741,9 @@
           else return -1;
         }
         if (typeof val === "string") {
-          val = Buffer3.from(val, encoding);
+          val = Buffer4.from(val, encoding);
         }
-        if (Buffer3.isBuffer(val)) {
+        if (Buffer4.isBuffer(val)) {
           if (val.length === 0) {
             return -1;
           }
@@ -805,13 +811,13 @@
         }
         return -1;
       }
-      Buffer3.prototype.includes = function includes(val, byteOffset, encoding) {
+      Buffer4.prototype.includes = function includes(val, byteOffset, encoding) {
         return this.indexOf(val, byteOffset, encoding) !== -1;
       };
-      Buffer3.prototype.indexOf = function indexOf(val, byteOffset, encoding) {
+      Buffer4.prototype.indexOf = function indexOf(val, byteOffset, encoding) {
         return bidirectionalIndexOf(this, val, byteOffset, encoding, true);
       };
-      Buffer3.prototype.lastIndexOf = function lastIndexOf(val, byteOffset, encoding) {
+      Buffer4.prototype.lastIndexOf = function lastIndexOf(val, byteOffset, encoding) {
         return bidirectionalIndexOf(this, val, byteOffset, encoding, false);
       };
       function hexWrite(buf, string, offset, length) {
@@ -849,7 +855,7 @@
       function ucs2Write(buf, string, offset, length) {
         return blitBuffer(utf16leToBytes(string, buf.length - offset), buf, offset, length);
       }
-      Buffer3.prototype.write = function write(string, offset, length, encoding) {
+      Buffer4.prototype.write = function write(string, offset, length, encoding) {
         if (offset === void 0) {
           encoding = "utf8";
           length = this.length;
@@ -904,7 +910,7 @@
           }
         }
       };
-      Buffer3.prototype.toJSON = function toJSON() {
+      Buffer4.prototype.toJSON = function toJSON() {
         return {
           type: "Buffer",
           data: Array.prototype.slice.call(this._arr || this, 0)
@@ -1027,7 +1033,7 @@
         }
         return res;
       }
-      Buffer3.prototype.slice = function slice(start, end) {
+      Buffer4.prototype.slice = function slice(start, end) {
         const len = this.length;
         start = ~~start;
         end = end === void 0 ? len : ~~end;
@@ -1045,14 +1051,14 @@
         }
         if (end < start) end = start;
         const newBuf = this.subarray(start, end);
-        Object.setPrototypeOf(newBuf, Buffer3.prototype);
+        Object.setPrototypeOf(newBuf, Buffer4.prototype);
         return newBuf;
       };
       function checkOffset(offset, ext, length) {
         if (offset % 1 !== 0 || offset < 0) throw new RangeError("offset is not uint");
         if (offset + ext > length) throw new RangeError("Trying to access beyond buffer length");
       }
-      Buffer3.prototype.readUintLE = Buffer3.prototype.readUIntLE = function readUIntLE(offset, byteLength2, noAssert) {
+      Buffer4.prototype.readUintLE = Buffer4.prototype.readUIntLE = function readUIntLE(offset, byteLength2, noAssert) {
         offset = offset >>> 0;
         byteLength2 = byteLength2 >>> 0;
         if (!noAssert) checkOffset(offset, byteLength2, this.length);
@@ -1064,7 +1070,7 @@
         }
         return val;
       };
-      Buffer3.prototype.readUintBE = Buffer3.prototype.readUIntBE = function readUIntBE(offset, byteLength2, noAssert) {
+      Buffer4.prototype.readUintBE = Buffer4.prototype.readUIntBE = function readUIntBE(offset, byteLength2, noAssert) {
         offset = offset >>> 0;
         byteLength2 = byteLength2 >>> 0;
         if (!noAssert) {
@@ -1077,32 +1083,32 @@
         }
         return val;
       };
-      Buffer3.prototype.readUint8 = Buffer3.prototype.readUInt8 = function readUInt8(offset, noAssert) {
+      Buffer4.prototype.readUint8 = Buffer4.prototype.readUInt8 = function readUInt8(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 1, this.length);
         return this[offset];
       };
-      Buffer3.prototype.readUint16LE = Buffer3.prototype.readUInt16LE = function readUInt16LE(offset, noAssert) {
+      Buffer4.prototype.readUint16LE = Buffer4.prototype.readUInt16LE = function readUInt16LE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 2, this.length);
         return this[offset] | this[offset + 1] << 8;
       };
-      Buffer3.prototype.readUint16BE = Buffer3.prototype.readUInt16BE = function readUInt16BE(offset, noAssert) {
+      Buffer4.prototype.readUint16BE = Buffer4.prototype.readUInt16BE = function readUInt16BE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 2, this.length);
         return this[offset] << 8 | this[offset + 1];
       };
-      Buffer3.prototype.readUint32LE = Buffer3.prototype.readUInt32LE = function readUInt32LE(offset, noAssert) {
+      Buffer4.prototype.readUint32LE = Buffer4.prototype.readUInt32LE = function readUInt32LE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 4, this.length);
         return (this[offset] | this[offset + 1] << 8 | this[offset + 2] << 16) + this[offset + 3] * 16777216;
       };
-      Buffer3.prototype.readUint32BE = Buffer3.prototype.readUInt32BE = function readUInt32BE(offset, noAssert) {
+      Buffer4.prototype.readUint32BE = Buffer4.prototype.readUInt32BE = function readUInt32BE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 4, this.length);
         return this[offset] * 16777216 + (this[offset + 1] << 16 | this[offset + 2] << 8 | this[offset + 3]);
       };
-      Buffer3.prototype.readBigUInt64LE = defineBigIntMethod(function readBigUInt64LE(offset) {
+      Buffer4.prototype.readBigUInt64LE = defineBigIntMethod(function readBigUInt64LE(offset) {
         offset = offset >>> 0;
         validateNumber(offset, "offset");
         const first = this[offset];
@@ -1114,7 +1120,7 @@
         const hi = this[++offset] + this[++offset] * 2 ** 8 + this[++offset] * 2 ** 16 + last * 2 ** 24;
         return BigInt(lo) + (BigInt(hi) << BigInt(32));
       });
-      Buffer3.prototype.readBigUInt64BE = defineBigIntMethod(function readBigUInt64BE(offset) {
+      Buffer4.prototype.readBigUInt64BE = defineBigIntMethod(function readBigUInt64BE(offset) {
         offset = offset >>> 0;
         validateNumber(offset, "offset");
         const first = this[offset];
@@ -1126,7 +1132,7 @@
         const lo = this[++offset] * 2 ** 24 + this[++offset] * 2 ** 16 + this[++offset] * 2 ** 8 + last;
         return (BigInt(hi) << BigInt(32)) + BigInt(lo);
       });
-      Buffer3.prototype.readIntLE = function readIntLE(offset, byteLength2, noAssert) {
+      Buffer4.prototype.readIntLE = function readIntLE(offset, byteLength2, noAssert) {
         offset = offset >>> 0;
         byteLength2 = byteLength2 >>> 0;
         if (!noAssert) checkOffset(offset, byteLength2, this.length);
@@ -1140,7 +1146,7 @@
         if (val >= mul) val -= Math.pow(2, 8 * byteLength2);
         return val;
       };
-      Buffer3.prototype.readIntBE = function readIntBE(offset, byteLength2, noAssert) {
+      Buffer4.prototype.readIntBE = function readIntBE(offset, byteLength2, noAssert) {
         offset = offset >>> 0;
         byteLength2 = byteLength2 >>> 0;
         if (!noAssert) checkOffset(offset, byteLength2, this.length);
@@ -1154,35 +1160,35 @@
         if (val >= mul) val -= Math.pow(2, 8 * byteLength2);
         return val;
       };
-      Buffer3.prototype.readInt8 = function readInt8(offset, noAssert) {
+      Buffer4.prototype.readInt8 = function readInt8(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 1, this.length);
         if (!(this[offset] & 128)) return this[offset];
         return (255 - this[offset] + 1) * -1;
       };
-      Buffer3.prototype.readInt16LE = function readInt16LE(offset, noAssert) {
+      Buffer4.prototype.readInt16LE = function readInt16LE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 2, this.length);
         const val = this[offset] | this[offset + 1] << 8;
         return val & 32768 ? val | 4294901760 : val;
       };
-      Buffer3.prototype.readInt16BE = function readInt16BE(offset, noAssert) {
+      Buffer4.prototype.readInt16BE = function readInt16BE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 2, this.length);
         const val = this[offset + 1] | this[offset] << 8;
         return val & 32768 ? val | 4294901760 : val;
       };
-      Buffer3.prototype.readInt32LE = function readInt32LE(offset, noAssert) {
+      Buffer4.prototype.readInt32LE = function readInt32LE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 4, this.length);
         return this[offset] | this[offset + 1] << 8 | this[offset + 2] << 16 | this[offset + 3] << 24;
       };
-      Buffer3.prototype.readInt32BE = function readInt32BE(offset, noAssert) {
+      Buffer4.prototype.readInt32BE = function readInt32BE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 4, this.length);
         return this[offset] << 24 | this[offset + 1] << 16 | this[offset + 2] << 8 | this[offset + 3];
       };
-      Buffer3.prototype.readBigInt64LE = defineBigIntMethod(function readBigInt64LE(offset) {
+      Buffer4.prototype.readBigInt64LE = defineBigIntMethod(function readBigInt64LE(offset) {
         offset = offset >>> 0;
         validateNumber(offset, "offset");
         const first = this[offset];
@@ -1193,7 +1199,7 @@
         const val = this[offset + 4] + this[offset + 5] * 2 ** 8 + this[offset + 6] * 2 ** 16 + (last << 24);
         return (BigInt(val) << BigInt(32)) + BigInt(first + this[++offset] * 2 ** 8 + this[++offset] * 2 ** 16 + this[++offset] * 2 ** 24);
       });
-      Buffer3.prototype.readBigInt64BE = defineBigIntMethod(function readBigInt64BE(offset) {
+      Buffer4.prototype.readBigInt64BE = defineBigIntMethod(function readBigInt64BE(offset) {
         offset = offset >>> 0;
         validateNumber(offset, "offset");
         const first = this[offset];
@@ -1205,32 +1211,32 @@
         this[++offset] * 2 ** 16 + this[++offset] * 2 ** 8 + this[++offset];
         return (BigInt(val) << BigInt(32)) + BigInt(this[++offset] * 2 ** 24 + this[++offset] * 2 ** 16 + this[++offset] * 2 ** 8 + last);
       });
-      Buffer3.prototype.readFloatLE = function readFloatLE(offset, noAssert) {
+      Buffer4.prototype.readFloatLE = function readFloatLE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 4, this.length);
         return ieee754.read(this, offset, true, 23, 4);
       };
-      Buffer3.prototype.readFloatBE = function readFloatBE(offset, noAssert) {
+      Buffer4.prototype.readFloatBE = function readFloatBE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 4, this.length);
         return ieee754.read(this, offset, false, 23, 4);
       };
-      Buffer3.prototype.readDoubleLE = function readDoubleLE(offset, noAssert) {
+      Buffer4.prototype.readDoubleLE = function readDoubleLE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 8, this.length);
         return ieee754.read(this, offset, true, 52, 8);
       };
-      Buffer3.prototype.readDoubleBE = function readDoubleBE(offset, noAssert) {
+      Buffer4.prototype.readDoubleBE = function readDoubleBE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 8, this.length);
         return ieee754.read(this, offset, false, 52, 8);
       };
       function checkInt(buf, value, offset, ext, max, min) {
-        if (!Buffer3.isBuffer(buf)) throw new TypeError('"buffer" argument must be a Buffer instance');
+        if (!Buffer4.isBuffer(buf)) throw new TypeError('"buffer" argument must be a Buffer instance');
         if (value > max || value < min) throw new RangeError('"value" argument is out of bounds');
         if (offset + ext > buf.length) throw new RangeError("Index out of range");
       }
-      Buffer3.prototype.writeUintLE = Buffer3.prototype.writeUIntLE = function writeUIntLE(value, offset, byteLength2, noAssert) {
+      Buffer4.prototype.writeUintLE = Buffer4.prototype.writeUIntLE = function writeUIntLE(value, offset, byteLength2, noAssert) {
         value = +value;
         offset = offset >>> 0;
         byteLength2 = byteLength2 >>> 0;
@@ -1246,7 +1252,7 @@
         }
         return offset + byteLength2;
       };
-      Buffer3.prototype.writeUintBE = Buffer3.prototype.writeUIntBE = function writeUIntBE(value, offset, byteLength2, noAssert) {
+      Buffer4.prototype.writeUintBE = Buffer4.prototype.writeUIntBE = function writeUIntBE(value, offset, byteLength2, noAssert) {
         value = +value;
         offset = offset >>> 0;
         byteLength2 = byteLength2 >>> 0;
@@ -1262,14 +1268,14 @@
         }
         return offset + byteLength2;
       };
-      Buffer3.prototype.writeUint8 = Buffer3.prototype.writeUInt8 = function writeUInt8(value, offset, noAssert) {
+      Buffer4.prototype.writeUint8 = Buffer4.prototype.writeUInt8 = function writeUInt8(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) checkInt(this, value, offset, 1, 255, 0);
         this[offset] = value & 255;
         return offset + 1;
       };
-      Buffer3.prototype.writeUint16LE = Buffer3.prototype.writeUInt16LE = function writeUInt16LE(value, offset, noAssert) {
+      Buffer4.prototype.writeUint16LE = Buffer4.prototype.writeUInt16LE = function writeUInt16LE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) checkInt(this, value, offset, 2, 65535, 0);
@@ -1277,7 +1283,7 @@
         this[offset + 1] = value >>> 8;
         return offset + 2;
       };
-      Buffer3.prototype.writeUint16BE = Buffer3.prototype.writeUInt16BE = function writeUInt16BE(value, offset, noAssert) {
+      Buffer4.prototype.writeUint16BE = Buffer4.prototype.writeUInt16BE = function writeUInt16BE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) checkInt(this, value, offset, 2, 65535, 0);
@@ -1285,7 +1291,7 @@
         this[offset + 1] = value & 255;
         return offset + 2;
       };
-      Buffer3.prototype.writeUint32LE = Buffer3.prototype.writeUInt32LE = function writeUInt32LE(value, offset, noAssert) {
+      Buffer4.prototype.writeUint32LE = Buffer4.prototype.writeUInt32LE = function writeUInt32LE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) checkInt(this, value, offset, 4, 4294967295, 0);
@@ -1295,7 +1301,7 @@
         this[offset] = value & 255;
         return offset + 4;
       };
-      Buffer3.prototype.writeUint32BE = Buffer3.prototype.writeUInt32BE = function writeUInt32BE(value, offset, noAssert) {
+      Buffer4.prototype.writeUint32BE = Buffer4.prototype.writeUInt32BE = function writeUInt32BE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) checkInt(this, value, offset, 4, 4294967295, 0);
@@ -1345,13 +1351,13 @@
         buf[offset] = hi;
         return offset + 8;
       }
-      Buffer3.prototype.writeBigUInt64LE = defineBigIntMethod(function writeBigUInt64LE(value, offset = 0) {
+      Buffer4.prototype.writeBigUInt64LE = defineBigIntMethod(function writeBigUInt64LE(value, offset = 0) {
         return wrtBigUInt64LE(this, value, offset, BigInt(0), BigInt("0xffffffffffffffff"));
       });
-      Buffer3.prototype.writeBigUInt64BE = defineBigIntMethod(function writeBigUInt64BE(value, offset = 0) {
+      Buffer4.prototype.writeBigUInt64BE = defineBigIntMethod(function writeBigUInt64BE(value, offset = 0) {
         return wrtBigUInt64BE(this, value, offset, BigInt(0), BigInt("0xffffffffffffffff"));
       });
-      Buffer3.prototype.writeIntLE = function writeIntLE(value, offset, byteLength2, noAssert) {
+      Buffer4.prototype.writeIntLE = function writeIntLE(value, offset, byteLength2, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) {
@@ -1370,7 +1376,7 @@
         }
         return offset + byteLength2;
       };
-      Buffer3.prototype.writeIntBE = function writeIntBE(value, offset, byteLength2, noAssert) {
+      Buffer4.prototype.writeIntBE = function writeIntBE(value, offset, byteLength2, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) {
@@ -1389,7 +1395,7 @@
         }
         return offset + byteLength2;
       };
-      Buffer3.prototype.writeInt8 = function writeInt8(value, offset, noAssert) {
+      Buffer4.prototype.writeInt8 = function writeInt8(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) checkInt(this, value, offset, 1, 127, -128);
@@ -1397,7 +1403,7 @@
         this[offset] = value & 255;
         return offset + 1;
       };
-      Buffer3.prototype.writeInt16LE = function writeInt16LE(value, offset, noAssert) {
+      Buffer4.prototype.writeInt16LE = function writeInt16LE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) checkInt(this, value, offset, 2, 32767, -32768);
@@ -1405,7 +1411,7 @@
         this[offset + 1] = value >>> 8;
         return offset + 2;
       };
-      Buffer3.prototype.writeInt16BE = function writeInt16BE(value, offset, noAssert) {
+      Buffer4.prototype.writeInt16BE = function writeInt16BE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) checkInt(this, value, offset, 2, 32767, -32768);
@@ -1413,7 +1419,7 @@
         this[offset + 1] = value & 255;
         return offset + 2;
       };
-      Buffer3.prototype.writeInt32LE = function writeInt32LE(value, offset, noAssert) {
+      Buffer4.prototype.writeInt32LE = function writeInt32LE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) checkInt(this, value, offset, 4, 2147483647, -2147483648);
@@ -1423,7 +1429,7 @@
         this[offset + 3] = value >>> 24;
         return offset + 4;
       };
-      Buffer3.prototype.writeInt32BE = function writeInt32BE(value, offset, noAssert) {
+      Buffer4.prototype.writeInt32BE = function writeInt32BE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
         if (!noAssert) checkInt(this, value, offset, 4, 2147483647, -2147483648);
@@ -1434,10 +1440,10 @@
         this[offset + 3] = value & 255;
         return offset + 4;
       };
-      Buffer3.prototype.writeBigInt64LE = defineBigIntMethod(function writeBigInt64LE(value, offset = 0) {
+      Buffer4.prototype.writeBigInt64LE = defineBigIntMethod(function writeBigInt64LE(value, offset = 0) {
         return wrtBigUInt64LE(this, value, offset, -BigInt("0x8000000000000000"), BigInt("0x7fffffffffffffff"));
       });
-      Buffer3.prototype.writeBigInt64BE = defineBigIntMethod(function writeBigInt64BE(value, offset = 0) {
+      Buffer4.prototype.writeBigInt64BE = defineBigIntMethod(function writeBigInt64BE(value, offset = 0) {
         return wrtBigUInt64BE(this, value, offset, -BigInt("0x8000000000000000"), BigInt("0x7fffffffffffffff"));
       });
       function checkIEEE754(buf, value, offset, ext, max, min) {
@@ -1453,10 +1459,10 @@
         ieee754.write(buf, value, offset, littleEndian, 23, 4);
         return offset + 4;
       }
-      Buffer3.prototype.writeFloatLE = function writeFloatLE(value, offset, noAssert) {
+      Buffer4.prototype.writeFloatLE = function writeFloatLE(value, offset, noAssert) {
         return writeFloat(this, value, offset, true, noAssert);
       };
-      Buffer3.prototype.writeFloatBE = function writeFloatBE(value, offset, noAssert) {
+      Buffer4.prototype.writeFloatBE = function writeFloatBE(value, offset, noAssert) {
         return writeFloat(this, value, offset, false, noAssert);
       };
       function writeDouble(buf, value, offset, littleEndian, noAssert) {
@@ -1468,14 +1474,14 @@
         ieee754.write(buf, value, offset, littleEndian, 52, 8);
         return offset + 8;
       }
-      Buffer3.prototype.writeDoubleLE = function writeDoubleLE(value, offset, noAssert) {
+      Buffer4.prototype.writeDoubleLE = function writeDoubleLE(value, offset, noAssert) {
         return writeDouble(this, value, offset, true, noAssert);
       };
-      Buffer3.prototype.writeDoubleBE = function writeDoubleBE(value, offset, noAssert) {
+      Buffer4.prototype.writeDoubleBE = function writeDoubleBE(value, offset, noAssert) {
         return writeDouble(this, value, offset, false, noAssert);
       };
-      Buffer3.prototype.copy = function copy(target, targetStart, start, end) {
-        if (!Buffer3.isBuffer(target)) throw new TypeError("argument should be a Buffer");
+      Buffer4.prototype.copy = function copy(target, targetStart, start, end) {
+        if (!Buffer4.isBuffer(target)) throw new TypeError("argument should be a Buffer");
         if (!start) start = 0;
         if (!end && end !== 0) end = this.length;
         if (targetStart >= target.length) targetStart = target.length;
@@ -1504,7 +1510,7 @@
         }
         return len;
       };
-      Buffer3.prototype.fill = function fill(val, start, end, encoding) {
+      Buffer4.prototype.fill = function fill(val, start, end, encoding) {
         if (typeof val === "string") {
           if (typeof start === "string") {
             encoding = start;
@@ -1517,7 +1523,7 @@
           if (encoding !== void 0 && typeof encoding !== "string") {
             throw new TypeError("encoding must be a string");
           }
-          if (typeof encoding === "string" && !Buffer3.isEncoding(encoding)) {
+          if (typeof encoding === "string" && !Buffer4.isEncoding(encoding)) {
             throw new TypeError("Unknown encoding: " + encoding);
           }
           if (val.length === 1) {
@@ -1546,7 +1552,7 @@
             this[i] = val;
           }
         } else {
-          const bytes = Buffer3.isBuffer(val) ? val : Buffer3.from(val, encoding);
+          const bytes = Buffer4.isBuffer(val) ? val : Buffer4.from(val, encoding);
           const len = bytes.length;
           if (len === 0) {
             throw new TypeError('The value "' + val + '" is invalid for argument "value"');
@@ -1801,552 +1807,165 @@
     }
   });
 
-  // engine/color.js
-  var require_color = __commonJS({
-    "engine/color.js"(exports, module) {
-      function srgbToLinearExact(c) {
-        const v = c / 255;
-        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  // node_modules/process/browser.js
+  var require_browser = __commonJS({
+    "node_modules/process/browser.js"(exports, module) {
+      init_inject();
+      var process3 = module.exports = {};
+      var cachedSetTimeout;
+      var cachedClearTimeout;
+      function defaultSetTimout() {
+        throw new Error("setTimeout has not been defined");
       }
-      var LIN_STEPS = 4095;
-      var LIN_SCALE = LIN_STEPS / 255;
-      var LIN_LUT = new Float64Array(LIN_STEPS + 2);
-      for (let i = 0; i <= LIN_STEPS; i++) LIN_LUT[i] = srgbToLinearExact(i / LIN_SCALE);
-      LIN_LUT[LIN_STEPS + 1] = LIN_LUT[LIN_STEPS];
-      function srgbToLinear(c) {
-        if (!(c >= 0 && c <= 255)) return srgbToLinearExact(c);
-        const t = c * LIN_SCALE;
-        const i = t | 0;
-        const f = t - i;
-        return LIN_LUT[i] + (LIN_LUT[i + 1] - LIN_LUT[i]) * f;
+      function defaultClearTimeout() {
+        throw new Error("clearTimeout has not been defined");
       }
-      function labF(t) {
-        return t > 8856e-6 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
-      }
-      function linearToSrgb(c) {
-        const v = c <= 31308e-7 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
-        return Math.max(0, Math.min(255, Math.round(v * 255)));
-      }
-      function rgbToLab(r, g, b) {
-        const R = srgbToLinear(r);
-        const G = srgbToLinear(g);
-        const B = srgbToLinear(b);
-        let x = R * 0.4124564 + G * 0.3575761 + B * 0.1804375;
-        let y = R * 0.2126729 + G * 0.7151522 + B * 0.072175;
-        let z = R * 0.0193339 + G * 0.119192 + B * 0.9503041;
-        x /= 0.95047;
-        y /= 1;
-        z /= 1.08883;
-        const fx = labF(x);
-        const fy = labF(y);
-        const fz = labF(z);
-        return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
-      }
-      function deltaE76(lab1, lab2) {
-        const dL = lab1.L - lab2.L;
-        const da = lab1.a - lab2.a;
-        const db = lab1.b - lab2.b;
-        return Math.sqrt(dL * dL + da * da + db * db);
-      }
-      function deltaE2000(lab1, lab2) {
-        const L1 = lab1.L;
-        const a1 = lab1.a;
-        const b1 = lab1.b;
-        const L2 = lab2.L;
-        const a2 = lab2.a;
-        const b2 = lab2.b;
-        const C1 = Math.sqrt(a1 * a1 + b1 * b1);
-        const C2 = Math.sqrt(a2 * a2 + b2 * b2);
-        const Cab = (C1 + C2) / 2;
-        const G = 0.5 * (1 - Math.sqrt(Math.pow(Cab, 7) / (Math.pow(Cab, 7) + Math.pow(25, 7))));
-        const a1p = (1 + G) * a1;
-        const a2p = (1 + G) * a2;
-        const C1p = Math.sqrt(a1p * a1p + b1 * b1);
-        const C2p = Math.sqrt(a2p * a2p + b2 * b2);
-        const h1p = Math.atan2(b1, a1p) * (180 / Math.PI);
-        const h2p = Math.atan2(b2, a2p) * (180 / Math.PI);
-        const dLp = L2 - L1;
-        const dCp = C2p - C1p;
-        let dhp = h2p - h1p;
-        if (dhp > 180) dhp -= 360;
-        if (dhp < -180) dhp += 360;
-        const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin(dhp * Math.PI / 360);
-        const Lp = (L1 + L2) / 2;
-        const Cp = (C1p + C2p) / 2;
-        let hp = h1p + h2p;
-        if (Math.abs(h1p - h2p) > 180) hp += 360;
-        hp /= 2;
-        const T = 1 - 0.17 * Math.cos((hp - 30) * (Math.PI / 180)) + 0.24 * Math.cos(2 * hp * (Math.PI / 180)) + 0.32 * Math.cos((3 * hp + 6) * (Math.PI / 180)) - 0.2 * Math.cos((4 * hp - 63) * (Math.PI / 180));
-        const SL = 1 + 0.015 * Math.pow(Lp - 50, 2) / Math.sqrt(20 + Math.pow(Lp - 50, 2));
-        const SC = 1 + 0.045 * Cp;
-        const SH = 1 + 0.015 * Cp * T;
-        const dRo = 30 * Math.exp(-Math.pow((hp - 275) / 25, 2));
-        const RC = 2 * Math.sqrt(Math.pow(Cp, 7) / (Math.pow(Cp, 7) + Math.pow(25, 7)));
-        const RT = -RC * Math.sin(2 * dRo * (Math.PI / 180));
-        const dE = Math.sqrt(
-          Math.pow(dLp / SL, 2) + Math.pow(dCp / SC, 2) + Math.pow(dHp / SH, 2) + RT * (dCp / SC) * (dHp / SH)
-        );
-        return dE;
-      }
-      function weightedRgb(lab1, lab2) {
-        const dL = lab1.L - lab2.L;
-        const da = lab1.a - lab2.a;
-        const db = lab1.b - lab2.b;
-        return Math.sqrt(2 * dL * dL + da * da + db * db);
-      }
-      function deltaE(lab1, lab2, metric) {
-        if (metric === "lab76") return deltaE76(lab1, lab2);
-        if (metric === "weighted_rgb") return weightedRgb(lab1, lab2);
-        return deltaE2000(lab1, lab2);
-      }
-      function linearToSrgbFloat(c) {
-        const v = c <= 31308e-7 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
-        return Math.max(0, Math.min(255, v * 255));
-      }
-      function labToSrgb(lab) {
-        const fy = (lab.L + 16) / 116;
-        const fx = fy + lab.a / 500;
-        const fz = fy - lab.b / 200;
-        const finv = (t) => t > 0.206897 ? t * t * t : (t - 16 / 116) / 7.787;
-        const x = finv(fx) * 0.95047;
-        const y = finv(fy);
-        const z = finv(fz) * 1.08883;
-        const rl = x * 3.2404542 + y * -1.5371385 + z * -0.4985314;
-        const gl = x * -0.969266 + y * 1.8760108 + z * 0.041556;
-        const bl = x * 0.0556434 + y * -0.2040259 + z * 1.0572252;
-        return {
-          r: linearToSrgb(Math.max(0, rl)),
-          g: linearToSrgb(Math.max(0, gl)),
-          b: linearToSrgb(Math.max(0, bl))
-        };
-      }
-      module.exports = {
-        rgbToLab,
-        labToSrgb,
-        deltaE,
-        deltaE2000,
-        linearToSrgb,
-        linearToSrgbFloat,
-        srgbToLinear
-      };
-    }
-  });
-
-  // engine/paletteCatalog.js
-  var require_paletteCatalog = __commonJS({
-    "engine/paletteCatalog.js"(exports, module) {
-      var { rgbToLab } = require_color();
-      var CATALOG_FILES = {
-        "mard-221": ["mard_221.json", "MARD 221 \u8272", "\u56FD\u5185\u6700\u4E3B\u6D41\u53C2\u8003\u8272\u5361"],
-        "mard-291": ["mard-291-github.json", "MARD \u6269\u5C55\u8272\u5361", "MARD 291 \u8272\u7248\u672C"],
-        "artkal-m221": ["artkal-m-221-official.json", "Artkal M \u7CFB\u5217", "Artkal Midi 5mm"],
-        "artkal-c197": ["artkal-c-197-official.json", "Artkal C \u7CFB\u5217", "Artkal Mini 2.6mm"],
-        "coco-291": ["coco-291.json", "COCO \u8272\u5361", "COCO / \u53EF\u53EF\u5E73\u4EF7\u8272\u5361"]
-      };
-      var catalogJsonResolver = null;
-      function setCatalogJsonResolver(fn) {
-        catalogJsonResolver = typeof fn === "function" ? fn : null;
-      }
-      function describeColorZh(rgb) {
-        const [r, g, b] = rgb;
-        if (r > 200 && g > 200 && b > 200) return "\u6D45\u8272";
-        if (r < 60 && g < 60 && b < 60) return "\u6DF1\u8272";
-        return "";
-      }
-      function parseHex(hex) {
-        const s = String(hex || "").trim().replace(/^#/, "");
-        if (!/^[0-9a-fA-F]{6}$/.test(s)) return null;
-        return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
-      }
-      function parseLab(lab) {
-        if (!Array.isArray(lab) || lab.length < 3) return null;
-        const L = Number(lab[0]);
-        const a = Number(lab[1]);
-        const b = Number(lab[2]);
-        if (![L, a, b].every((n) => Number.isFinite(n))) return null;
-        return { L, a, b };
-      }
-      function loadFileColorsFromRaw(raw) {
-        const colors = [];
-        const seen = /* @__PURE__ */ new Set();
-        for (const item of raw.colors || []) {
-          const code = String(item.code || item.id || "").trim().toUpperCase();
-          const fromHex = parseHex(item.hex);
-          const rgb = item.rgb && item.rgb.length === 3 ? item.rgb : fromHex;
-          if (!code || seen.has(code) || !rgb || rgb.length !== 3) continue;
-          const r = Math.max(0, Math.min(255, parseInt(rgb[0], 10)));
-          const g = Math.max(0, Math.min(255, parseInt(rgb[1], 10)));
-          const b = Math.max(0, Math.min(255, parseInt(rgb[2], 10)));
-          if ([r, g, b].some((n) => Number.isNaN(n))) continue;
-          seen.add(code);
-          const name = String(item.name || "").trim() || describeColorZh([r, g, b]);
-          const lab = parseLab(item.lab) || rgbToLab(r, g, b);
-          colors.push({
-            code,
-            name,
-            group: String(item.group || "").trim().toUpperCase(),
-            rgb: { r, g, b },
-            lab
-          });
-        }
-        return colors;
-      }
-      var catalogCache = {};
-      function loadCatalog(catalogId) {
-        const cid = String(catalogId || "mard-221").trim().toLowerCase();
-        const key = cid in CATALOG_FILES ? cid : "mard-221";
-        if (!catalogCache[key]) catalogCache[key] = readCatalog(key);
-        return catalogCache[key];
-      }
-      function readCatalog(cid) {
-        const entry = CATALOG_FILES[cid] || CATALOG_FILES["mard-221"];
-        const [filename, title, description] = entry;
-        if (!catalogJsonResolver) throw new Error("\u8BF7\u5148 setCatalogJsonResolver");
-        const raw = catalogJsonResolver(filename);
-        if (!raw) throw new Error("\u8272\u5361\u6570\u636E\u7F3A\u5931: " + filename);
-        const colors = loadFileColorsFromRaw(raw);
-        if (colors.length < 80) {
-          throw new Error("\u8272\u5361 " + cid + " \u52A0\u8F7D\u5F02\u5E38\uFF0C\u4EC5 " + colors.length + " \u6761\u8272\u53F7");
-        }
-        return {
-          catalog_id: cid in CATALOG_FILES ? cid : "mard-221",
-          title,
-          description,
-          colors,
-          get lab() {
-            return colors.map((c) => c.lab);
+      (function() {
+        try {
+          if (typeof setTimeout === "function") {
+            cachedSetTimeout = setTimeout;
+          } else {
+            cachedSetTimeout = defaultSetTimout;
           }
-        };
-      }
-      function catalogOptions() {
-        return Object.keys(CATALOG_FILES).map((id) => {
+        } catch (e) {
+          cachedSetTimeout = defaultSetTimout;
+        }
+        try {
+          if (typeof clearTimeout === "function") {
+            cachedClearTimeout = clearTimeout;
+          } else {
+            cachedClearTimeout = defaultClearTimeout;
+          }
+        } catch (e) {
+          cachedClearTimeout = defaultClearTimeout;
+        }
+      })();
+      function runTimeout(fun) {
+        if (cachedSetTimeout === setTimeout) {
+          return setTimeout(fun, 0);
+        }
+        if ((cachedSetTimeout === defaultSetTimout || !cachedSetTimeout) && setTimeout) {
+          cachedSetTimeout = setTimeout;
+          return setTimeout(fun, 0);
+        }
+        try {
+          return cachedSetTimeout(fun, 0);
+        } catch (e) {
           try {
-            const c = loadCatalog(id);
-            return { id, label: c.title + "\uFF08" + c.colors.length + " \u8272\uFF09", description: c.description };
-          } catch (e) {
-            return null;
+            return cachedSetTimeout.call(null, fun, 0);
+          } catch (e2) {
+            return cachedSetTimeout.call(this, fun, 0);
           }
-        }).filter(Boolean);
-      }
-      function restrictCatalog(catalog, allowedCodes) {
-        const codes = [];
-        const seen = /* @__PURE__ */ new Set();
-        for (const raw of allowedCodes || []) {
-          const code = String(raw || "").trim().toUpperCase();
-          if (!code || seen.has(code)) continue;
-          seen.add(code);
-          codes.push(code);
         }
-        if (!codes.length || !catalog) return { catalog, reference: null };
-        const allow = new Set(codes);
-        const colors = catalog.colors.filter((c) => allow.has(c.code));
-        if (colors.length < 2) throw new Error("\u53EF\u7528\u989C\u8272\u81F3\u5C11\u9700\u8981 2 \u79CD");
-        if (colors.length >= catalog.colors.length) return { catalog, reference: null };
-        return {
-          catalog: {
-            catalog_id: catalog.catalog_id,
-            title: catalog.title,
-            description: catalog.description,
-            colors
-          },
-          reference: catalog
-        };
       }
-      module.exports = {
-        loadCatalog,
-        catalogOptions,
-        restrictCatalog,
-        setCatalogJsonResolver,
-        CATALOG_FILES
+      function runClearTimeout(marker) {
+        if (cachedClearTimeout === clearTimeout) {
+          return clearTimeout(marker);
+        }
+        if ((cachedClearTimeout === defaultClearTimeout || !cachedClearTimeout) && clearTimeout) {
+          cachedClearTimeout = clearTimeout;
+          return clearTimeout(marker);
+        }
+        try {
+          return cachedClearTimeout(marker);
+        } catch (e) {
+          try {
+            return cachedClearTimeout.call(null, marker);
+          } catch (e2) {
+            return cachedClearTimeout.call(this, marker);
+          }
+        }
+      }
+      var queue = [];
+      var draining = false;
+      var currentQueue;
+      var queueIndex = -1;
+      function cleanUpNextTick() {
+        if (!draining || !currentQueue) {
+          return;
+        }
+        draining = false;
+        if (currentQueue.length) {
+          queue = currentQueue.concat(queue);
+        } else {
+          queueIndex = -1;
+        }
+        if (queue.length) {
+          drainQueue();
+        }
+      }
+      function drainQueue() {
+        if (draining) {
+          return;
+        }
+        var timeout = runTimeout(cleanUpNextTick);
+        draining = true;
+        var len = queue.length;
+        while (len) {
+          currentQueue = queue;
+          queue = [];
+          while (++queueIndex < len) {
+            if (currentQueue) {
+              currentQueue[queueIndex].run();
+            }
+          }
+          queueIndex = -1;
+          len = queue.length;
+        }
+        currentQueue = null;
+        draining = false;
+        runClearTimeout(timeout);
+      }
+      process3.nextTick = function(fun) {
+        var args = new Array(arguments.length - 1);
+        if (arguments.length > 1) {
+          for (var i = 1; i < arguments.length; i++) {
+            args[i - 1] = arguments[i];
+          }
+        }
+        queue.push(new Item(fun, args));
+        if (queue.length === 1 && !draining) {
+          runTimeout(drainQueue);
+        }
       };
-    }
-  });
-
-  // engine/constants.js
-  var require_constants = __commonJS({
-    "engine/constants.js"(exports, module) {
-      var MIN_GRID = 16;
-      var MAX_GRID = 104;
-      var DEFAULT_GRID = 78;
-      var ALLOWED_GRID = [29, 52, 78, 104];
-      var MIN_COLORS = 2;
-      var MAX_COLORS = 96;
-      var ALLOWED_COLORS = [12, 16, 20, 24, 32, 40, 48, 64];
-      var MIN_MERGE_DELTA_E = 0;
-      var MAX_MERGE_DELTA_E = 12;
-      var DEFAULT_MERGE_DELTA_E = 3;
-      var PAPER_RGB = [255, 255, 255];
-      var EMPTY_CELL_RGB = [244, 244, 245];
-      var GRID_LINE_RGB = [214, 214, 218];
-      var BOLD_LINE_RGB = [110, 110, 118];
-      var AXIS_TEXT_RGB = [63, 63, 70];
-      var AXIS_NUMBER_PALETTE = [
-        [176, 52, 52],
-        [36, 102, 168],
-        [46, 128, 72],
-        [148, 72, 168],
-        [196, 108, 28],
-        [20, 128, 128],
-        [72, 64, 156],
-        [168, 68, 96],
-        [92, 112, 28],
-        [28, 92, 132],
-        [156, 84, 48],
-        [88, 88, 112]
-      ];
-      var BOARD_LINE_RGB = [220, 38, 38];
-      module.exports = {
-        MIN_GRID,
-        MAX_GRID,
-        DEFAULT_GRID,
-        ALLOWED_GRID,
-        MIN_COLORS,
-        MAX_COLORS,
-        ALLOWED_COLORS,
-        MIN_MERGE_DELTA_E,
-        MAX_MERGE_DELTA_E,
-        DEFAULT_MERGE_DELTA_E,
-        PAPER_RGB,
-        EMPTY_CELL_RGB,
-        GRID_LINE_RGB,
-        BOLD_LINE_RGB,
-        AXIS_TEXT_RGB,
-        AXIS_NUMBER_PALETTE,
-        BOARD_LINE_RGB
+      function Item(fun, array) {
+        this.fun = fun;
+        this.array = array;
+      }
+      Item.prototype.run = function() {
+        this.fun.apply(null, this.array);
       };
-    }
-  });
-
-  // engine/renderStyles.js
-  var require_renderStyles = __commonJS({
-    "engine/renderStyles.js"(exports, module) {
-      var RENDER_STYLES = [
-        {
-          id: "auto",
-          label: "\u81EA\u52A8",
-          description: "\u4FDD\u7559\u539F\u56FE\u989C\u8272\u4E0E\u8FB9\u754C\uFF0C\u51CF\u5C11\u76F8\u8FD1\u533A\u57DF\u7684\u6362\u8272\uFF1B\u73B0\u6210\u56FE\u7EB8\u4F18\u5148\u8BFB\u683C\u7EBF"
-        },
-        {
-          id: "cartoon",
-          label: "\u5361\u901A / \u8868\u60C5\u5305",
-          description: "\u8272\u5757\u5E73\u6D82\u3001\u63CF\u8FB9\u8FDE\u7EED\uFF0C\u9002\u5408\u7EBF\u6761\u6E05\u6670\u7684\u63D2\u753B\u4E0E\u8868\u60C5"
-        },
-        {
-          id: "realistic",
-          label: "\u5199\u5B9E / \u7167\u7247",
-          description: "\u8D34\u8FD1\u539F\u56FE\u8272\u8C03\u548C\u660E\u6697\uFF0C\u51CF\u5C11\u76F8\u8FD1\u533A\u57DF\u7684\u6362\u8272\uFF1B\u53EF\u5728\u7ED3\u679C\u9875\u8C03\u8282\u540C\u8272\u9608\u503C"
-        }
-      ];
-      var REALISTIC = {
-        region_flatten: false,
-        sample_mode: "area_mean",
-        smooth_passes: 0,
-        sharpen_amount: 0,
-        contrast_amount: 0,
-        boundary_refine_passes: 0,
-        boundary_smooth_weight: 0,
-        min_region_cells: 1,
-        detail_tolerance: 0,
-        dither: false,
-        prequant: false,
-        focus_weight: 0
+      process3.title = "browser";
+      process3.browser = true;
+      process3.env = {};
+      process3.argv = [];
+      process3.version = "";
+      process3.versions = {};
+      function noop() {
+      }
+      process3.on = noop;
+      process3.addListener = noop;
+      process3.once = noop;
+      process3.off = noop;
+      process3.removeListener = noop;
+      process3.removeAllListeners = noop;
+      process3.emit = noop;
+      process3.prependListener = noop;
+      process3.prependOnceListener = noop;
+      process3.listeners = function(name) {
+        return [];
       };
-      var PRESETS = {
-        cartoon: {
-          region_flatten: true,
-          sample_mode: "area_mean",
-          smooth_passes: 1,
-          sharpen_amount: 0.3,
-          contrast_amount: 0.12,
-          boundary_refine_passes: 3,
-          boundary_smooth_weight: 0.42,
-          min_region_cells: 2,
-          detail_tolerance: 3,
-          line_dark_l: 34,
-          ink_pixel_l: 33,
-          ink_cell_l: 38,
-          ink_cell_contrast: 12
-        },
-        realistic: REALISTIC
+      process3.binding = function(name) {
+        throw new Error("process.binding is not supported");
       };
-      var DEFAULT_STYLE = "auto";
-      function normalizeRenderStyle(id) {
-        const s = String(id || "").trim().toLowerCase();
-        if (s === "cartoon" || s === "illustration") return "cartoon";
-        if (s === "realistic" || s === "photo" || s === "real" || s === "outline" || s === "contour" || s === "line") {
-          return "realistic";
-        }
-        return "auto";
-      }
-      function applyRenderStyle(opts) {
-        if (!opts || typeof opts !== "object") return opts;
-        const style = normalizeRenderStyle(opts.render_style);
-        opts.render_style = style;
-        if (style === "auto") return opts;
-        const preset = PRESETS[style];
-        if (preset) Object.assign(opts, preset);
-        if (style === "realistic") {
-          opts.dither = false;
-          opts.prequant = false;
-        }
-        return opts;
-      }
-      function renderStyleOptions() {
-        return RENDER_STYLES.map((s) => ({
-          id: s.id,
-          label: s.label,
-          description: s.description
-        }));
-      }
-      function renderStyleLabel(id) {
-        const style = normalizeRenderStyle(id);
-        const row = RENDER_STYLES.find((s) => s.id === style);
-        return row ? row.label : style;
-      }
-      function remoteStyleOverrides(renderStyle) {
-        const style = normalizeRenderStyle(renderStyle);
-        if (style === "realistic") {
-          return { sharpen_amount: 0, smooth_passes: 1 };
-        }
-        return { sharpen_amount: 0, smooth_passes: 2 };
-      }
-      module.exports = {
-        DEFAULT_STYLE,
-        RENDER_STYLES,
-        normalizeRenderStyle,
-        applyRenderStyle,
-        renderStyleOptions,
-        renderStyleLabel,
-        remoteStyleOverrides
+      process3.cwd = function() {
+        return "/";
       };
-    }
-  });
-
-  // engine/processOptions.js
-  var require_processOptions = __commonJS({
-    "engine/processOptions.js"(exports, module) {
-      var C = require_constants();
-      var { loadCatalog } = require_paletteCatalog();
-      var { DEFAULT_STYLE, normalizeRenderStyle, applyRenderStyle } = require_renderStyles();
-      function defaultProcessOptions(overrides) {
-        const o = {
-          grid_width: C.DEFAULT_GRID,
-          grid_height: C.DEFAULT_GRID,
-          bead_spec: "midi_5mm",
-          palette_catalog: "mard-221",
-          max_colors: 36,
-          remove_background: false,
-          draw_codes: true,
-          merge_delta_e: C.DEFAULT_MERGE_DELTA_E,
-          margin_cells: 0,
-          min_usage_cells: 2,
-          smooth_passes: 1,
-          detail_tolerance: 3,
-          keep_largest_subject: false,
-          min_region_cells: 2,
-          sample_mode: "area_mean",
-          region_flatten: true,
-          boundary_refine_passes: 2,
-          boundary_edge_de: 10,
-          boundary_smooth_weight: 0.35,
-          color_metric: "ciede2000",
-          map_full_image: true,
-          background_tolerance: 12,
-          coverage_threshold: 0.45,
-          sharpen_amount: 0,
-          contrast_amount: 0,
-          prequant: false,
-          linear_average: true,
-          allowed_codes: [],
-          draw_axes: true,
-          draw_board_lines: true,
-          bold_every: 10,
-          sheet_cell_px: 0,
-          pattern_cell_px: 16,
-          spare_ratio: 0.08,
-          dither: false,
-          dither_strength: 0.55,
-          render_style: DEFAULT_STYLE
-        };
-        for (const [k, v] of Object.entries(overrides || {})) {
-          if (v !== void 0) o[k] = v;
-        }
-        return applyRenderStyle(o);
-      }
-      function clamp(v, lo, hi) {
-        return Math.max(lo, Math.min(hi, v));
-      }
-      function validateProcessOptions(opts) {
-        opts.grid_width = clamp(Math.round(opts.grid_width), C.MIN_GRID, C.MAX_GRID);
-        opts.grid_height = clamp(Math.round(opts.grid_height), C.MIN_GRID, C.MAX_GRID);
-        const catalog = loadCatalog(opts.palette_catalog);
-        const upper = Math.min(C.MAX_COLORS, catalog.colors.length);
-        opts.max_colors = clamp(Math.round(opts.max_colors), C.MIN_COLORS, upper);
-        opts.margin_cells = clamp(Math.round(opts.margin_cells), 0, 8);
-        if (opts.margin_cells * 2 >= Math.min(opts.grid_width, opts.grid_height)) {
-          opts.margin_cells = Math.max(0, Math.floor(Math.min(opts.grid_width, opts.grid_height) / 4));
-        }
-        if (opts.color_metric !== "ciede2000" && opts.color_metric !== "lab76" && opts.color_metric !== "weighted_rgb") {
-          opts.color_metric = "ciede2000";
-        }
-        if (opts.sample_mode !== "dominant" && opts.sample_mode !== "area_mean" && opts.sample_mode !== "center" && opts.sample_mode !== "precise") {
-          opts.sample_mode = "area_mean";
-        }
-        opts.background_tolerance = clamp(opts.background_tolerance, 2, 40);
-        opts.coverage_threshold = clamp(opts.coverage_threshold, 0.1, 0.9);
-        opts.sharpen_amount = clamp(opts.sharpen_amount, 0, 1.5);
-        opts.contrast_amount = clamp(Number(opts.contrast_amount) || 0, 0, 0.45);
-        opts.prequant = !!opts.prequant;
-        opts.linear_average = opts.linear_average !== false;
-        opts.allowed_codes = Array.isArray(opts.allowed_codes) ? opts.allowed_codes.map((c) => String(c || "").trim().toUpperCase()).filter(Boolean).slice(0, 400) : [];
-        opts.merge_delta_e = clamp(opts.merge_delta_e, 0, 12);
-        opts.min_usage_cells = clamp(Math.round(opts.min_usage_cells), 0, 200);
-        opts.smooth_passes = clamp(Math.round(opts.smooth_passes), 0, 4);
-        opts.detail_tolerance = clamp(opts.detail_tolerance, 0, 12);
-        opts.min_region_cells = clamp(Math.round(opts.min_region_cells), 1, 12);
-        opts.bold_every = clamp(Math.round(opts.bold_every), 2, 20);
-        opts.sheet_cell_px = opts.sheet_cell_px > 0 ? clamp(Math.round(opts.sheet_cell_px), 10, 48) : 0;
-        opts.pattern_cell_px = clamp(Math.round(opts.pattern_cell_px), 4, 40);
-        opts.spare_ratio = clamp(opts.spare_ratio, 0, 0.3);
-        opts.boundary_refine_passes = clamp(Math.round(opts.boundary_refine_passes != null ? opts.boundary_refine_passes : 2), 0, 6);
-        opts.render_style = normalizeRenderStyle(opts.render_style);
-        opts.dither = !!opts.dither && opts.render_style === "realistic";
-        opts.mirror = !!opts.mirror;
-        if (opts.render_style === "realistic") {
-          opts.dither = false;
-          opts.prequant = false;
-          opts.smooth_passes = 0;
-          opts.boundary_refine_passes = 0;
-          opts.focus_weight = 0;
-        }
-        opts.draw_codes = true;
-        opts.dither_strength = clamp(Number(opts.dither_strength) || 0, 0, 1);
-        return opts;
-      }
-      function fromApiParams(api) {
-        const apiObj = api || {};
-        return validateProcessOptions(
-          defaultProcessOptions({
-            grid_width: apiObj.grid_width,
-            grid_height: apiObj.grid_height,
-            max_colors: apiObj.max_colors,
-            merge_delta_e: apiObj.merge_delta_e,
-            palette_catalog: apiObj.palette_catalog,
-            bead_spec: apiObj.bead_spec,
-            remove_background: apiObj.remove_background,
-            draw_codes: apiObj.draw_codes,
-            dither: apiObj.dither,
-            mirror: apiObj.mirror,
-            render_style: apiObj.render_style,
-            allowed_codes: apiObj.allowed_codes,
-            prequant: apiObj.prequant
-          })
-        );
-      }
-      module.exports = {
-        defaultProcessOptions,
-        validateProcessOptions,
-        fromApiParams
+      process3.chdir = function(dir) {
+        throw new Error("process.chdir is not supported");
+      };
+      process3.umask = function() {
+        return 0;
       };
     }
   });
@@ -2355,6 +1974,7 @@
   var require_shams = __commonJS({
     "node_modules/has-symbols/shams.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = function hasSymbols() {
         if (typeof Symbol !== "function" || typeof Object.getOwnPropertySymbols !== "function") {
           return false;
@@ -2410,6 +2030,7 @@
   var require_shams2 = __commonJS({
     "node_modules/has-tostringtag/shams.js"(exports, module) {
       "use strict";
+      init_inject();
       var hasSymbols = require_shams();
       module.exports = function hasToStringTagShams() {
         return hasSymbols() && !!Symbol.toStringTag;
@@ -2421,6 +2042,7 @@
   var require_es_object_atoms = __commonJS({
     "node_modules/es-object-atoms/index.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Object;
     }
   });
@@ -2429,6 +2051,7 @@
   var require_es_errors = __commonJS({
     "node_modules/es-errors/index.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Error;
     }
   });
@@ -2437,6 +2060,7 @@
   var require_eval = __commonJS({
     "node_modules/es-errors/eval.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = EvalError;
     }
   });
@@ -2445,6 +2069,7 @@
   var require_range = __commonJS({
     "node_modules/es-errors/range.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = RangeError;
     }
   });
@@ -2453,6 +2078,7 @@
   var require_ref = __commonJS({
     "node_modules/es-errors/ref.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = ReferenceError;
     }
   });
@@ -2461,6 +2087,7 @@
   var require_syntax = __commonJS({
     "node_modules/es-errors/syntax.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = SyntaxError;
     }
   });
@@ -2469,6 +2096,7 @@
   var require_type = __commonJS({
     "node_modules/es-errors/type.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = TypeError;
     }
   });
@@ -2477,6 +2105,7 @@
   var require_uri = __commonJS({
     "node_modules/es-errors/uri.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = URIError;
     }
   });
@@ -2485,6 +2114,7 @@
   var require_abs = __commonJS({
     "node_modules/math-intrinsics/abs.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Math.abs;
     }
   });
@@ -2493,6 +2123,7 @@
   var require_floor = __commonJS({
     "node_modules/math-intrinsics/floor.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Math.floor;
     }
   });
@@ -2501,6 +2132,7 @@
   var require_max = __commonJS({
     "node_modules/math-intrinsics/max.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Math.max;
     }
   });
@@ -2509,6 +2141,7 @@
   var require_min = __commonJS({
     "node_modules/math-intrinsics/min.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Math.min;
     }
   });
@@ -2517,6 +2150,7 @@
   var require_pow = __commonJS({
     "node_modules/math-intrinsics/pow.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Math.pow;
     }
   });
@@ -2525,6 +2159,7 @@
   var require_round = __commonJS({
     "node_modules/math-intrinsics/round.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Math.round;
     }
   });
@@ -2533,6 +2168,7 @@
   var require_isNaN = __commonJS({
     "node_modules/math-intrinsics/isNaN.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Number.isNaN || function isNaN2(a) {
         return a !== a;
       };
@@ -2543,6 +2179,7 @@
   var require_sign = __commonJS({
     "node_modules/math-intrinsics/sign.js"(exports, module) {
       "use strict";
+      init_inject();
       var $isNaN = require_isNaN();
       module.exports = function sign(number) {
         if ($isNaN(number) || number === 0) {
@@ -2557,6 +2194,7 @@
   var require_gOPD = __commonJS({
     "node_modules/gopd/gOPD.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Object.getOwnPropertyDescriptor;
     }
   });
@@ -2565,6 +2203,7 @@
   var require_gopd = __commonJS({
     "node_modules/gopd/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var $gOPD = require_gOPD();
       if ($gOPD) {
         try {
@@ -2581,6 +2220,7 @@
   var require_es_define_property = __commonJS({
     "node_modules/es-define-property/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var $defineProperty = Object.defineProperty || false;
       if ($defineProperty) {
         try {
@@ -2597,6 +2237,7 @@
   var require_has_symbols = __commonJS({
     "node_modules/has-symbols/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var origSymbol = typeof Symbol !== "undefined" && Symbol;
       var hasSymbolSham = require_shams();
       module.exports = function hasNativeSymbols() {
@@ -2621,6 +2262,7 @@
   var require_Reflect_getPrototypeOf = __commonJS({
     "node_modules/get-proto/Reflect.getPrototypeOf.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = typeof Reflect !== "undefined" && Reflect.getPrototypeOf || null;
     }
   });
@@ -2629,6 +2271,7 @@
   var require_Object_getPrototypeOf = __commonJS({
     "node_modules/get-proto/Object.getPrototypeOf.js"(exports, module) {
       "use strict";
+      init_inject();
       var $Object = require_es_object_atoms();
       module.exports = $Object.getPrototypeOf || null;
     }
@@ -2638,6 +2281,7 @@
   var require_implementation = __commonJS({
     "node_modules/function-bind/implementation.js"(exports, module) {
       "use strict";
+      init_inject();
       var ERROR_MESSAGE = "Function.prototype.bind called on incompatible ";
       var toStr = Object.prototype.toString;
       var max = Math.max;
@@ -2714,6 +2358,7 @@
   var require_function_bind = __commonJS({
     "node_modules/function-bind/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var implementation = require_implementation();
       module.exports = Function.prototype.bind || implementation;
     }
@@ -2723,6 +2368,7 @@
   var require_functionCall = __commonJS({
     "node_modules/call-bind-apply-helpers/functionCall.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Function.prototype.call;
     }
   });
@@ -2731,6 +2377,7 @@
   var require_functionApply = __commonJS({
     "node_modules/call-bind-apply-helpers/functionApply.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Function.prototype.apply;
     }
   });
@@ -2739,6 +2386,7 @@
   var require_reflectApply = __commonJS({
     "node_modules/call-bind-apply-helpers/reflectApply.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = typeof Reflect !== "undefined" && Reflect && Reflect.apply;
     }
   });
@@ -2747,6 +2395,7 @@
   var require_actualApply = __commonJS({
     "node_modules/call-bind-apply-helpers/actualApply.js"(exports, module) {
       "use strict";
+      init_inject();
       var bind = require_function_bind();
       var $apply = require_functionApply();
       var $call = require_functionCall();
@@ -2759,6 +2408,7 @@
   var require_call_bind_apply_helpers = __commonJS({
     "node_modules/call-bind-apply-helpers/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var bind = require_function_bind();
       var $TypeError = require_type();
       var $call = require_functionCall();
@@ -2776,6 +2426,7 @@
   var require_get = __commonJS({
     "node_modules/dunder-proto/get.js"(exports, module) {
       "use strict";
+      init_inject();
       var callBind = require_call_bind_apply_helpers();
       var gOPD = require_gopd();
       var hasProtoAccessor;
@@ -2807,6 +2458,7 @@
   var require_get_proto = __commonJS({
     "node_modules/get-proto/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var reflectGetProto = require_Reflect_getPrototypeOf();
       var originalGetProto = require_Object_getPrototypeOf();
       var getDunderProto = require_get();
@@ -2827,6 +2479,7 @@
   var require_hasown = __commonJS({
     "node_modules/hasown/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var call = Function.prototype.call;
       var $hasOwn = Object.prototype.hasOwnProperty;
       var bind = require_function_bind();
@@ -2838,6 +2491,7 @@
   var require_get_intrinsic = __commonJS({
     "node_modules/get-intrinsic/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var undefined2;
       var $Object = require_es_object_atoms();
       var $Error = require_es_errors();
@@ -3169,6 +2823,7 @@
   var require_call_bound = __commonJS({
     "node_modules/call-bound/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var GetIntrinsic = require_get_intrinsic();
       var callBindBasic = require_call_bind_apply_helpers();
       var $indexOf = callBindBasic([GetIntrinsic("%String.prototype.indexOf%")]);
@@ -3192,6 +2847,7 @@
   var require_is_arguments = __commonJS({
     "node_modules/is-arguments/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var hasToStringTag = require_shams2()();
       var callBound = require_call_bound();
       var $toString = callBound("Object.prototype.toString");
@@ -3219,6 +2875,7 @@
   var require_is_regex = __commonJS({
     "node_modules/is-regex/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var callBound = require_call_bound();
       var hasToStringTag = require_shams2()();
       var hasOwn = require_hasown();
@@ -3288,6 +2945,7 @@
   var require_safe_regex_test = __commonJS({
     "node_modules/safe-regex-test/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var callBound = require_call_bound();
       var isRegex = require_is_regex();
       var $exec = callBound("RegExp.prototype.exec");
@@ -3307,6 +2965,7 @@
   var require_generator_function = __commonJS({
     "node_modules/generator-function/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var cached = (
         /** @type {GeneratorFunctionConstructor} */
         function* () {
@@ -3320,6 +2979,7 @@
   var require_is_generator_function = __commonJS({
     "node_modules/is-generator-function/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var callBound = require_call_bound();
       var safeRegexTest = require_safe_regex_test();
       var isFnRegex = safeRegexTest(/^\s*(?:function)?\*/);
@@ -3352,6 +3012,7 @@
   var require_is_callable = __commonJS({
     "node_modules/is-callable/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var fnToStr = Function.prototype.toString;
       var reflectApply = typeof Reflect === "object" && Reflect !== null && Reflect.apply;
       var badArrayLike;
@@ -3470,6 +3131,7 @@
   var require_for_each = __commonJS({
     "node_modules/for-each/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var isCallable = require_is_callable();
       var toStr = Object.prototype.toString;
       var hasOwnProperty = Object.prototype.hasOwnProperty;
@@ -3530,6 +3192,7 @@
   var require_possible_typed_array_names = __commonJS({
     "node_modules/possible-typed-array-names/index.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = [
         "Float16Array",
         "Float32Array",
@@ -3551,6 +3214,7 @@
   var require_available_typed_arrays = __commonJS({
     "node_modules/available-typed-arrays/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var possibleNames = require_possible_typed_array_names();
       var g = typeof globalThis === "undefined" ? globalThis : globalThis;
       module.exports = function availableTypedArrays() {
@@ -3569,6 +3233,7 @@
   var require_define_data_property = __commonJS({
     "node_modules/define-data-property/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var $defineProperty = require_es_define_property();
       var $SyntaxError = require_syntax();
       var $TypeError = require_type();
@@ -3617,6 +3282,7 @@
   var require_has_property_descriptors = __commonJS({
     "node_modules/has-property-descriptors/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var $defineProperty = require_es_define_property();
       var hasPropertyDescriptors = function hasPropertyDescriptors2() {
         return !!$defineProperty;
@@ -3639,6 +3305,7 @@
   var require_set_function_length = __commonJS({
     "node_modules/set-function-length/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var GetIntrinsic = require_get_intrinsic();
       var define = require_define_data_property();
       var hasDescriptors = require_has_property_descriptors()();
@@ -3692,6 +3359,7 @@
   var require_applyBind = __commonJS({
     "node_modules/call-bind-apply-helpers/applyBind.js"(exports, module) {
       "use strict";
+      init_inject();
       var bind = require_function_bind();
       var $apply = require_functionApply();
       var actualApply = require_actualApply();
@@ -3705,6 +3373,7 @@
   var require_call_bind = __commonJS({
     "node_modules/call-bind/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var setFunctionLength = require_set_function_length();
       var $defineProperty = require_es_define_property();
       var callBindBasic = require_call_bind_apply_helpers();
@@ -3730,6 +3399,7 @@
   var require_which_typed_array = __commonJS({
     "node_modules/which-typed-array/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var forEach = require_for_each();
       var availableTypedArrays = require_available_typed_arrays();
       var callBind = require_call_bind();
@@ -3855,6 +3525,7 @@
   var require_is_typed_array = __commonJS({
     "node_modules/is-typed-array/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var whichTypedArray = require_which_typed_array();
       module.exports = function isTypedArray(value) {
         return !!whichTypedArray(value);
@@ -3866,6 +3537,7 @@
   var require_types = __commonJS({
     "node_modules/util/support/types.js"(exports) {
       "use strict";
+      init_inject();
       var isArgumentsObject = require_is_arguments();
       var isGeneratorFunction = require_is_generator_function();
       var whichTypedArray = require_which_typed_array();
@@ -4095,6 +3767,7 @@
   // node_modules/util/support/isBufferBrowser.js
   var require_isBufferBrowser = __commonJS({
     "node_modules/util/support/isBufferBrowser.js"(exports, module) {
+      init_inject();
       module.exports = function isBuffer(arg) {
         return arg && typeof arg === "object" && typeof arg.copy === "function" && typeof arg.fill === "function" && typeof arg.readUInt8 === "function";
       };
@@ -4104,6 +3777,7 @@
   // node_modules/inherits/inherits_browser.js
   var require_inherits_browser = __commonJS({
     "node_modules/inherits/inherits_browser.js"(exports, module) {
+      init_inject();
       if (typeof Object.create === "function") {
         module.exports = function inherits(ctor, superCtor) {
           if (superCtor) {
@@ -4136,6 +3810,7 @@
   // node_modules/util/util.js
   var require_util = __commonJS({
     "node_modules/util/util.js"(exports) {
+      init_inject();
       var getOwnPropertyDescriptors = Object.getOwnPropertyDescriptors || function getOwnPropertyDescriptors2(obj) {
         var keys = Object.keys(obj);
         var descriptors = {};
@@ -4696,6 +4371,7 @@
   var require_events = __commonJS({
     "node_modules/events/events.js"(exports, module) {
       "use strict";
+      init_inject();
       var R = typeof Reflect === "object" ? Reflect : null;
       var ReflectApply = R && typeof R.apply === "function" ? R.apply : function ReflectApply2(target, receiver, args) {
         return Function.prototype.apply.call(target, receiver, args);
@@ -4718,22 +4394,22 @@
       var NumberIsNaN = Number.isNaN || function NumberIsNaN2(value) {
         return value !== value;
       };
-      function EventEmitter() {
-        EventEmitter.init.call(this);
+      function EventEmitter2() {
+        EventEmitter2.init.call(this);
       }
-      module.exports = EventEmitter;
+      module.exports = EventEmitter2;
       module.exports.once = once;
-      EventEmitter.EventEmitter = EventEmitter;
-      EventEmitter.prototype._events = void 0;
-      EventEmitter.prototype._eventsCount = 0;
-      EventEmitter.prototype._maxListeners = void 0;
+      EventEmitter2.EventEmitter = EventEmitter2;
+      EventEmitter2.prototype._events = void 0;
+      EventEmitter2.prototype._eventsCount = 0;
+      EventEmitter2.prototype._maxListeners = void 0;
       var defaultMaxListeners = 10;
       function checkListener(listener) {
         if (typeof listener !== "function") {
           throw new TypeError('The "listener" argument must be of type Function. Received type ' + typeof listener);
         }
       }
-      Object.defineProperty(EventEmitter, "defaultMaxListeners", {
+      Object.defineProperty(EventEmitter2, "defaultMaxListeners", {
         enumerable: true,
         get: function() {
           return defaultMaxListeners;
@@ -4745,14 +4421,14 @@
           defaultMaxListeners = arg;
         }
       });
-      EventEmitter.init = function() {
+      EventEmitter2.init = function() {
         if (this._events === void 0 || this._events === Object.getPrototypeOf(this)._events) {
           this._events = /* @__PURE__ */ Object.create(null);
           this._eventsCount = 0;
         }
         this._maxListeners = this._maxListeners || void 0;
       };
-      EventEmitter.prototype.setMaxListeners = function setMaxListeners(n) {
+      EventEmitter2.prototype.setMaxListeners = function setMaxListeners(n) {
         if (typeof n !== "number" || n < 0 || NumberIsNaN(n)) {
           throw new RangeError('The value of "n" is out of range. It must be a non-negative number. Received ' + n + ".");
         }
@@ -4761,13 +4437,13 @@
       };
       function _getMaxListeners(that) {
         if (that._maxListeners === void 0)
-          return EventEmitter.defaultMaxListeners;
+          return EventEmitter2.defaultMaxListeners;
         return that._maxListeners;
       }
-      EventEmitter.prototype.getMaxListeners = function getMaxListeners() {
+      EventEmitter2.prototype.getMaxListeners = function getMaxListeners() {
         return _getMaxListeners(this);
       };
-      EventEmitter.prototype.emit = function emit(type) {
+      EventEmitter2.prototype.emit = function emit(type) {
         var args = [];
         for (var i = 1; i < arguments.length; i++) args.push(arguments[i]);
         var doError = type === "error";
@@ -4844,11 +4520,11 @@
         }
         return target;
       }
-      EventEmitter.prototype.addListener = function addListener(type, listener) {
+      EventEmitter2.prototype.addListener = function addListener(type, listener) {
         return _addListener(this, type, listener, false);
       };
-      EventEmitter.prototype.on = EventEmitter.prototype.addListener;
-      EventEmitter.prototype.prependListener = function prependListener(type, listener) {
+      EventEmitter2.prototype.on = EventEmitter2.prototype.addListener;
+      EventEmitter2.prototype.prependListener = function prependListener(type, listener) {
         return _addListener(this, type, listener, true);
       };
       function onceWrapper() {
@@ -4867,17 +4543,17 @@
         state.wrapFn = wrapped;
         return wrapped;
       }
-      EventEmitter.prototype.once = function once2(type, listener) {
+      EventEmitter2.prototype.once = function once2(type, listener) {
         checkListener(listener);
         this.on(type, _onceWrap(this, type, listener));
         return this;
       };
-      EventEmitter.prototype.prependOnceListener = function prependOnceListener(type, listener) {
+      EventEmitter2.prototype.prependOnceListener = function prependOnceListener(type, listener) {
         checkListener(listener);
         this.prependListener(type, _onceWrap(this, type, listener));
         return this;
       };
-      EventEmitter.prototype.removeListener = function removeListener(type, listener) {
+      EventEmitter2.prototype.removeListener = function removeListener(type, listener) {
         var list, events, position, i, originalListener;
         checkListener(listener);
         events = this._events;
@@ -4917,8 +4593,8 @@
         }
         return this;
       };
-      EventEmitter.prototype.off = EventEmitter.prototype.removeListener;
-      EventEmitter.prototype.removeAllListeners = function removeAllListeners(type) {
+      EventEmitter2.prototype.off = EventEmitter2.prototype.removeListener;
+      EventEmitter2.prototype.removeAllListeners = function removeAllListeners(type) {
         var listeners, events, i;
         events = this._events;
         if (events === void 0)
@@ -4969,20 +4645,20 @@
           return unwrap ? [evlistener.listener || evlistener] : [evlistener];
         return unwrap ? unwrapListeners(evlistener) : arrayClone(evlistener, evlistener.length);
       }
-      EventEmitter.prototype.listeners = function listeners(type) {
+      EventEmitter2.prototype.listeners = function listeners(type) {
         return _listeners(this, type, true);
       };
-      EventEmitter.prototype.rawListeners = function rawListeners(type) {
+      EventEmitter2.prototype.rawListeners = function rawListeners(type) {
         return _listeners(this, type, false);
       };
-      EventEmitter.listenerCount = function(emitter, type) {
+      EventEmitter2.listenerCount = function(emitter, type) {
         if (typeof emitter.listenerCount === "function") {
           return emitter.listenerCount(type);
         } else {
           return listenerCount.call(emitter, type);
         }
       };
-      EventEmitter.prototype.listenerCount = listenerCount;
+      EventEmitter2.prototype.listenerCount = listenerCount;
       function listenerCount(type) {
         var events = this._events;
         if (events !== void 0) {
@@ -4995,7 +4671,7 @@
         }
         return 0;
       }
-      EventEmitter.prototype.eventNames = function eventNames() {
+      EventEmitter2.prototype.eventNames = function eventNames() {
         return this._eventsCount > 0 ? ReflectOwnKeys(this._events) : [];
       };
       function arrayClone(arr, n) {
@@ -5061,9 +4737,580 @@
     }
   });
 
+  // scripts/inject.js
+  var import_buffer, import_browser, util, import_events;
+  var init_inject = __esm({
+    "scripts/inject.js"() {
+      import_buffer = __toESM(require_buffer());
+      import_browser = __toESM(require_browser());
+      util = __toESM(require_util());
+      import_events = __toESM(require_events());
+      globalThis.Buffer = import_buffer.Buffer;
+      globalThis.process = import_browser.default;
+      globalThis.util = util;
+      globalThis.EventEmitter = import_events.default;
+    }
+  });
+
+  // engine/color.js
+  var require_color = __commonJS({
+    "engine/color.js"(exports, module) {
+      init_inject();
+      function srgbToLinearExact(c) {
+        const v = c / 255;
+        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      }
+      var LIN_STEPS = 4095;
+      var LIN_SCALE = LIN_STEPS / 255;
+      var LIN_LUT = new Float64Array(LIN_STEPS + 2);
+      for (let i = 0; i <= LIN_STEPS; i++) LIN_LUT[i] = srgbToLinearExact(i / LIN_SCALE);
+      LIN_LUT[LIN_STEPS + 1] = LIN_LUT[LIN_STEPS];
+      function srgbToLinear(c) {
+        if (!(c >= 0 && c <= 255)) return srgbToLinearExact(c);
+        const t = c * LIN_SCALE;
+        const i = t | 0;
+        const f = t - i;
+        return LIN_LUT[i] + (LIN_LUT[i + 1] - LIN_LUT[i]) * f;
+      }
+      function labF(t) {
+        return t > 8856e-6 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+      }
+      function linearToSrgb(c) {
+        const v = c <= 31308e-7 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+        return Math.max(0, Math.min(255, Math.round(v * 255)));
+      }
+      function rgbToLab(r, g, b) {
+        const R = srgbToLinear(r);
+        const G = srgbToLinear(g);
+        const B = srgbToLinear(b);
+        let x = R * 0.4124564 + G * 0.3575761 + B * 0.1804375;
+        let y = R * 0.2126729 + G * 0.7151522 + B * 0.072175;
+        let z = R * 0.0193339 + G * 0.119192 + B * 0.9503041;
+        x /= 0.95047;
+        y /= 1;
+        z /= 1.08883;
+        const fx = labF(x);
+        const fy = labF(y);
+        const fz = labF(z);
+        return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
+      }
+      function deltaE76(lab1, lab2) {
+        const dL = lab1.L - lab2.L;
+        const da = lab1.a - lab2.a;
+        const db = lab1.b - lab2.b;
+        return Math.sqrt(dL * dL + da * da + db * db);
+      }
+      function deltaE2000(lab1, lab2) {
+        const L1 = lab1.L;
+        const a1 = lab1.a;
+        const b1 = lab1.b;
+        const L2 = lab2.L;
+        const a2 = lab2.a;
+        const b2 = lab2.b;
+        const C1 = Math.sqrt(a1 * a1 + b1 * b1);
+        const C2 = Math.sqrt(a2 * a2 + b2 * b2);
+        const Cab = (C1 + C2) / 2;
+        const G = 0.5 * (1 - Math.sqrt(Math.pow(Cab, 7) / (Math.pow(Cab, 7) + Math.pow(25, 7))));
+        const a1p = (1 + G) * a1;
+        const a2p = (1 + G) * a2;
+        const C1p = Math.sqrt(a1p * a1p + b1 * b1);
+        const C2p = Math.sqrt(a2p * a2p + b2 * b2);
+        const h1p = Math.atan2(b1, a1p) * (180 / Math.PI);
+        const h2p = Math.atan2(b2, a2p) * (180 / Math.PI);
+        const dLp = L2 - L1;
+        const dCp = C2p - C1p;
+        let dhp = h2p - h1p;
+        if (dhp > 180) dhp -= 360;
+        if (dhp < -180) dhp += 360;
+        const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin(dhp * Math.PI / 360);
+        const Lp = (L1 + L2) / 2;
+        const Cp = (C1p + C2p) / 2;
+        let hp = h1p + h2p;
+        if (Math.abs(h1p - h2p) > 180) hp += 360;
+        hp /= 2;
+        const T = 1 - 0.17 * Math.cos((hp - 30) * (Math.PI / 180)) + 0.24 * Math.cos(2 * hp * (Math.PI / 180)) + 0.32 * Math.cos((3 * hp + 6) * (Math.PI / 180)) - 0.2 * Math.cos((4 * hp - 63) * (Math.PI / 180));
+        const SL = 1 + 0.015 * Math.pow(Lp - 50, 2) / Math.sqrt(20 + Math.pow(Lp - 50, 2));
+        const SC = 1 + 0.045 * Cp;
+        const SH = 1 + 0.015 * Cp * T;
+        const dRo = 30 * Math.exp(-Math.pow((hp - 275) / 25, 2));
+        const RC = 2 * Math.sqrt(Math.pow(Cp, 7) / (Math.pow(Cp, 7) + Math.pow(25, 7)));
+        const RT = -RC * Math.sin(2 * dRo * (Math.PI / 180));
+        const dE = Math.sqrt(
+          Math.pow(dLp / SL, 2) + Math.pow(dCp / SC, 2) + Math.pow(dHp / SH, 2) + RT * (dCp / SC) * (dHp / SH)
+        );
+        return dE;
+      }
+      function weightedRgb(lab1, lab2) {
+        const dL = lab1.L - lab2.L;
+        const da = lab1.a - lab2.a;
+        const db = lab1.b - lab2.b;
+        return Math.sqrt(2 * dL * dL + da * da + db * db);
+      }
+      function deltaE(lab1, lab2, metric) {
+        if (metric === "lab76") return deltaE76(lab1, lab2);
+        if (metric === "weighted_rgb") return weightedRgb(lab1, lab2);
+        return deltaE2000(lab1, lab2);
+      }
+      function linearToSrgbFloat(c) {
+        const v = c <= 31308e-7 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+        return Math.max(0, Math.min(255, v * 255));
+      }
+      function labToSrgb(lab) {
+        const fy = (lab.L + 16) / 116;
+        const fx = fy + lab.a / 500;
+        const fz = fy - lab.b / 200;
+        const finv = (t) => t > 0.206897 ? t * t * t : (t - 16 / 116) / 7.787;
+        const x = finv(fx) * 0.95047;
+        const y = finv(fy);
+        const z = finv(fz) * 1.08883;
+        const rl = x * 3.2404542 + y * -1.5371385 + z * -0.4985314;
+        const gl = x * -0.969266 + y * 1.8760108 + z * 0.041556;
+        const bl = x * 0.0556434 + y * -0.2040259 + z * 1.0572252;
+        return {
+          r: linearToSrgb(Math.max(0, rl)),
+          g: linearToSrgb(Math.max(0, gl)),
+          b: linearToSrgb(Math.max(0, bl))
+        };
+      }
+      module.exports = {
+        rgbToLab,
+        labToSrgb,
+        deltaE,
+        deltaE2000,
+        linearToSrgb,
+        linearToSrgbFloat,
+        srgbToLinear
+      };
+    }
+  });
+
+  // engine/paletteCatalog.js
+  var require_paletteCatalog = __commonJS({
+    "engine/paletteCatalog.js"(exports, module) {
+      init_inject();
+      var { rgbToLab } = require_color();
+      var CATALOG_FILES = {
+        "mard-221": ["mard_221.json", "MARD 221 \u8272", "\u56FD\u5185\u6700\u4E3B\u6D41\u53C2\u8003\u8272\u5361"],
+        "mard-291": ["mard-291-github.json", "MARD \u6269\u5C55\u8272\u5361", "MARD 291 \u8272\u7248\u672C"],
+        "artkal-m221": ["artkal-m-221-official.json", "Artkal M \u7CFB\u5217", "Artkal Midi 5mm"],
+        "artkal-c197": ["artkal-c-197-official.json", "Artkal C \u7CFB\u5217", "Artkal Mini 2.6mm"],
+        "coco-291": ["coco-291.json", "COCO \u8272\u5361", "COCO / \u53EF\u53EF\u5E73\u4EF7\u8272\u5361"]
+      };
+      var catalogJsonResolver = null;
+      function setCatalogJsonResolver(fn) {
+        catalogJsonResolver = typeof fn === "function" ? fn : null;
+      }
+      function describeColorZh(rgb) {
+        const [r, g, b] = rgb;
+        if (r > 200 && g > 200 && b > 200) return "\u6D45\u8272";
+        if (r < 60 && g < 60 && b < 60) return "\u6DF1\u8272";
+        return "";
+      }
+      function parseHex(hex) {
+        const s = String(hex || "").trim().replace(/^#/, "");
+        if (!/^[0-9a-fA-F]{6}$/.test(s)) return null;
+        return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+      }
+      function parseLab(lab) {
+        if (!Array.isArray(lab) || lab.length < 3) return null;
+        const L = Number(lab[0]);
+        const a = Number(lab[1]);
+        const b = Number(lab[2]);
+        if (![L, a, b].every((n) => Number.isFinite(n))) return null;
+        return { L, a, b };
+      }
+      function loadFileColorsFromRaw(raw) {
+        const colors = [];
+        const seen = /* @__PURE__ */ new Set();
+        for (const item of raw.colors || []) {
+          const code = String(item.code || item.id || "").trim().toUpperCase();
+          const fromHex = parseHex(item.hex);
+          const rgb = item.rgb && item.rgb.length === 3 ? item.rgb : fromHex;
+          if (!code || seen.has(code) || !rgb || rgb.length !== 3) continue;
+          const r = Math.max(0, Math.min(255, parseInt(rgb[0], 10)));
+          const g = Math.max(0, Math.min(255, parseInt(rgb[1], 10)));
+          const b = Math.max(0, Math.min(255, parseInt(rgb[2], 10)));
+          if ([r, g, b].some((n) => Number.isNaN(n))) continue;
+          seen.add(code);
+          const name = String(item.name || "").trim() || describeColorZh([r, g, b]);
+          const lab = parseLab(item.lab) || rgbToLab(r, g, b);
+          colors.push({
+            code,
+            name,
+            group: String(item.group || "").trim().toUpperCase(),
+            rgb: { r, g, b },
+            lab
+          });
+        }
+        return colors;
+      }
+      var catalogCache = {};
+      function loadCatalog(catalogId) {
+        const cid = String(catalogId || "mard-221").trim().toLowerCase();
+        const key = cid in CATALOG_FILES ? cid : "mard-221";
+        if (!catalogCache[key]) catalogCache[key] = readCatalog(key);
+        return catalogCache[key];
+      }
+      function readCatalog(cid) {
+        const entry = CATALOG_FILES[cid] || CATALOG_FILES["mard-221"];
+        const [filename, title, description] = entry;
+        if (!catalogJsonResolver) throw new Error("\u8BF7\u5148 setCatalogJsonResolver");
+        const raw = catalogJsonResolver(filename);
+        if (!raw) throw new Error("\u8272\u5361\u6570\u636E\u7F3A\u5931: " + filename);
+        const colors = loadFileColorsFromRaw(raw);
+        if (colors.length < 80) {
+          throw new Error("\u8272\u5361 " + cid + " \u52A0\u8F7D\u5F02\u5E38\uFF0C\u4EC5 " + colors.length + " \u6761\u8272\u53F7");
+        }
+        return {
+          catalog_id: cid in CATALOG_FILES ? cid : "mard-221",
+          title,
+          description,
+          colors,
+          get lab() {
+            return colors.map((c) => c.lab);
+          }
+        };
+      }
+      function catalogOptions() {
+        return Object.keys(CATALOG_FILES).map((id) => {
+          try {
+            const c = loadCatalog(id);
+            return { id, label: c.title + "\uFF08" + c.colors.length + " \u8272\uFF09", description: c.description };
+          } catch (e) {
+            return null;
+          }
+        }).filter(Boolean);
+      }
+      function restrictCatalog(catalog, allowedCodes) {
+        const codes = [];
+        const seen = /* @__PURE__ */ new Set();
+        for (const raw of allowedCodes || []) {
+          const code = String(raw || "").trim().toUpperCase();
+          if (!code || seen.has(code)) continue;
+          seen.add(code);
+          codes.push(code);
+        }
+        if (!codes.length || !catalog) return { catalog, reference: null };
+        const allow = new Set(codes);
+        const colors = catalog.colors.filter((c) => allow.has(c.code));
+        if (colors.length < 2) throw new Error("\u53EF\u7528\u989C\u8272\u81F3\u5C11\u9700\u8981 2 \u79CD");
+        if (colors.length >= catalog.colors.length) return { catalog, reference: null };
+        return {
+          catalog: {
+            catalog_id: catalog.catalog_id,
+            title: catalog.title,
+            description: catalog.description,
+            colors
+          },
+          reference: catalog
+        };
+      }
+      module.exports = {
+        loadCatalog,
+        catalogOptions,
+        restrictCatalog,
+        setCatalogJsonResolver,
+        CATALOG_FILES
+      };
+    }
+  });
+
+  // engine/constants.js
+  var require_constants = __commonJS({
+    "engine/constants.js"(exports, module) {
+      init_inject();
+      var MIN_GRID = 16;
+      var MAX_GRID = 104;
+      var DEFAULT_GRID = 78;
+      var ALLOWED_GRID = [29, 52, 78, 104];
+      var MIN_COLORS = 2;
+      var MAX_COLORS = 96;
+      var ALLOWED_COLORS = [12, 16, 20, 24, 32, 40, 48, 64];
+      var MIN_MERGE_DELTA_E = 0;
+      var MAX_MERGE_DELTA_E = 12;
+      var DEFAULT_MERGE_DELTA_E = 3;
+      var PAPER_RGB = [255, 255, 255];
+      var EMPTY_CELL_RGB = [244, 244, 245];
+      var GRID_LINE_RGB = [214, 214, 218];
+      var BOLD_LINE_RGB = [110, 110, 118];
+      var AXIS_TEXT_RGB = [63, 63, 70];
+      var AXIS_NUMBER_PALETTE = [
+        [176, 52, 52],
+        [36, 102, 168],
+        [46, 128, 72],
+        [148, 72, 168],
+        [196, 108, 28],
+        [20, 128, 128],
+        [72, 64, 156],
+        [168, 68, 96],
+        [92, 112, 28],
+        [28, 92, 132],
+        [156, 84, 48],
+        [88, 88, 112]
+      ];
+      var BOARD_LINE_RGB = [220, 38, 38];
+      module.exports = {
+        MIN_GRID,
+        MAX_GRID,
+        DEFAULT_GRID,
+        ALLOWED_GRID,
+        MIN_COLORS,
+        MAX_COLORS,
+        ALLOWED_COLORS,
+        MIN_MERGE_DELTA_E,
+        MAX_MERGE_DELTA_E,
+        DEFAULT_MERGE_DELTA_E,
+        PAPER_RGB,
+        EMPTY_CELL_RGB,
+        GRID_LINE_RGB,
+        BOLD_LINE_RGB,
+        AXIS_TEXT_RGB,
+        AXIS_NUMBER_PALETTE,
+        BOARD_LINE_RGB
+      };
+    }
+  });
+
+  // engine/renderStyles.js
+  var require_renderStyles = __commonJS({
+    "engine/renderStyles.js"(exports, module) {
+      init_inject();
+      var RENDER_STYLES = [
+        {
+          id: "auto",
+          label: "\u81EA\u52A8",
+          description: "\u4FDD\u7559\u539F\u56FE\u989C\u8272\u4E0E\u8FB9\u754C\uFF0C\u51CF\u5C11\u76F8\u8FD1\u533A\u57DF\u7684\u6362\u8272\uFF1B\u73B0\u6210\u56FE\u7EB8\u4F18\u5148\u8BFB\u683C\u7EBF"
+        },
+        {
+          id: "cartoon",
+          label: "\u5361\u901A / \u8868\u60C5\u5305",
+          description: "\u8272\u5757\u5E73\u6D82\u3001\u63CF\u8FB9\u8FDE\u7EED\uFF0C\u9002\u5408\u7EBF\u6761\u6E05\u6670\u7684\u63D2\u753B\u4E0E\u8868\u60C5"
+        },
+        {
+          id: "realistic",
+          label: "\u5199\u5B9E / \u7167\u7247",
+          description: "\u8D34\u8FD1\u539F\u56FE\u8272\u8C03\u548C\u660E\u6697\uFF0C\u51CF\u5C11\u76F8\u8FD1\u533A\u57DF\u7684\u6362\u8272\uFF1B\u53EF\u5728\u7ED3\u679C\u9875\u8C03\u8282\u540C\u8272\u9608\u503C"
+        }
+      ];
+      var REALISTIC = {
+        region_flatten: false,
+        sample_mode: "area_mean",
+        smooth_passes: 0,
+        sharpen_amount: 0,
+        contrast_amount: 0,
+        boundary_refine_passes: 0,
+        boundary_smooth_weight: 0,
+        min_region_cells: 1,
+        detail_tolerance: 0,
+        dither: false,
+        prequant: false,
+        focus_weight: 0
+      };
+      var PRESETS = {
+        cartoon: {
+          region_flatten: true,
+          sample_mode: "area_mean",
+          smooth_passes: 1,
+          sharpen_amount: 0.3,
+          contrast_amount: 0.12,
+          boundary_refine_passes: 3,
+          boundary_smooth_weight: 0.42,
+          min_region_cells: 2,
+          detail_tolerance: 3,
+          line_dark_l: 34,
+          ink_pixel_l: 33,
+          ink_cell_l: 38,
+          ink_cell_contrast: 12
+        },
+        realistic: REALISTIC
+      };
+      var DEFAULT_STYLE = "auto";
+      function normalizeRenderStyle(id) {
+        const s = String(id || "").trim().toLowerCase();
+        if (s === "cartoon" || s === "illustration") return "cartoon";
+        if (s === "realistic" || s === "photo" || s === "real" || s === "outline" || s === "contour" || s === "line") {
+          return "realistic";
+        }
+        return "auto";
+      }
+      function applyRenderStyle(opts) {
+        if (!opts || typeof opts !== "object") return opts;
+        const style = normalizeRenderStyle(opts.render_style);
+        opts.render_style = style;
+        if (style === "auto") return opts;
+        const preset = PRESETS[style];
+        if (preset) Object.assign(opts, preset);
+        if (style === "realistic") {
+          opts.dither = false;
+          opts.prequant = false;
+        }
+        return opts;
+      }
+      function renderStyleOptions() {
+        return RENDER_STYLES.map((s) => ({
+          id: s.id,
+          label: s.label,
+          description: s.description
+        }));
+      }
+      function renderStyleLabel(id) {
+        const style = normalizeRenderStyle(id);
+        const row = RENDER_STYLES.find((s) => s.id === style);
+        return row ? row.label : style;
+      }
+      function remoteStyleOverrides(renderStyle) {
+        const style = normalizeRenderStyle(renderStyle);
+        if (style === "realistic") {
+          return { sharpen_amount: 0, smooth_passes: 1 };
+        }
+        return { sharpen_amount: 0, smooth_passes: 2 };
+      }
+      module.exports = {
+        DEFAULT_STYLE,
+        RENDER_STYLES,
+        normalizeRenderStyle,
+        applyRenderStyle,
+        renderStyleOptions,
+        renderStyleLabel,
+        remoteStyleOverrides
+      };
+    }
+  });
+
+  // engine/processOptions.js
+  var require_processOptions = __commonJS({
+    "engine/processOptions.js"(exports, module) {
+      init_inject();
+      var C = require_constants();
+      var { loadCatalog } = require_paletteCatalog();
+      var { DEFAULT_STYLE, normalizeRenderStyle, applyRenderStyle } = require_renderStyles();
+      function defaultProcessOptions(overrides) {
+        const o = {
+          grid_width: C.DEFAULT_GRID,
+          grid_height: C.DEFAULT_GRID,
+          bead_spec: "midi_5mm",
+          palette_catalog: "mard-221",
+          max_colors: 36,
+          remove_background: false,
+          draw_codes: true,
+          merge_delta_e: C.DEFAULT_MERGE_DELTA_E,
+          margin_cells: 0,
+          min_usage_cells: 2,
+          smooth_passes: 1,
+          detail_tolerance: 3,
+          keep_largest_subject: false,
+          min_region_cells: 2,
+          sample_mode: "area_mean",
+          region_flatten: true,
+          boundary_refine_passes: 2,
+          boundary_edge_de: 10,
+          boundary_smooth_weight: 0.35,
+          color_metric: "ciede2000",
+          map_full_image: true,
+          background_tolerance: 12,
+          coverage_threshold: 0.45,
+          sharpen_amount: 0,
+          contrast_amount: 0,
+          prequant: false,
+          linear_average: true,
+          allowed_codes: [],
+          draw_axes: true,
+          draw_board_lines: true,
+          bold_every: 10,
+          sheet_cell_px: 0,
+          pattern_cell_px: 16,
+          spare_ratio: 0.08,
+          dither: false,
+          dither_strength: 0.55,
+          render_style: DEFAULT_STYLE
+        };
+        for (const [k, v] of Object.entries(overrides || {})) {
+          if (v !== void 0) o[k] = v;
+        }
+        return applyRenderStyle(o);
+      }
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+      function validateProcessOptions(opts) {
+        opts.grid_width = clamp(Math.round(opts.grid_width), C.MIN_GRID, C.MAX_GRID);
+        opts.grid_height = clamp(Math.round(opts.grid_height), C.MIN_GRID, C.MAX_GRID);
+        const catalog = loadCatalog(opts.palette_catalog);
+        const upper = Math.min(C.MAX_COLORS, catalog.colors.length);
+        opts.max_colors = clamp(Math.round(opts.max_colors), C.MIN_COLORS, upper);
+        opts.margin_cells = clamp(Math.round(opts.margin_cells), 0, 8);
+        if (opts.margin_cells * 2 >= Math.min(opts.grid_width, opts.grid_height)) {
+          opts.margin_cells = Math.max(0, Math.floor(Math.min(opts.grid_width, opts.grid_height) / 4));
+        }
+        if (opts.color_metric !== "ciede2000" && opts.color_metric !== "lab76" && opts.color_metric !== "weighted_rgb") {
+          opts.color_metric = "ciede2000";
+        }
+        if (opts.sample_mode !== "dominant" && opts.sample_mode !== "area_mean" && opts.sample_mode !== "center" && opts.sample_mode !== "precise") {
+          opts.sample_mode = "area_mean";
+        }
+        opts.background_tolerance = clamp(opts.background_tolerance, 2, 40);
+        opts.coverage_threshold = clamp(opts.coverage_threshold, 0.1, 0.9);
+        opts.sharpen_amount = clamp(opts.sharpen_amount, 0, 1.5);
+        opts.contrast_amount = clamp(Number(opts.contrast_amount) || 0, 0, 0.45);
+        opts.prequant = !!opts.prequant;
+        opts.linear_average = opts.linear_average !== false;
+        opts.allowed_codes = Array.isArray(opts.allowed_codes) ? opts.allowed_codes.map((c) => String(c || "").trim().toUpperCase()).filter(Boolean).slice(0, 400) : [];
+        opts.merge_delta_e = clamp(opts.merge_delta_e, 0, 12);
+        opts.min_usage_cells = clamp(Math.round(opts.min_usage_cells), 0, 200);
+        opts.smooth_passes = clamp(Math.round(opts.smooth_passes), 0, 4);
+        opts.detail_tolerance = clamp(opts.detail_tolerance, 0, 12);
+        opts.min_region_cells = clamp(Math.round(opts.min_region_cells), 1, 12);
+        opts.bold_every = clamp(Math.round(opts.bold_every), 2, 20);
+        opts.sheet_cell_px = opts.sheet_cell_px > 0 ? clamp(Math.round(opts.sheet_cell_px), 10, 48) : 0;
+        opts.pattern_cell_px = clamp(Math.round(opts.pattern_cell_px), 4, 40);
+        opts.spare_ratio = clamp(opts.spare_ratio, 0, 0.3);
+        opts.boundary_refine_passes = clamp(Math.round(opts.boundary_refine_passes != null ? opts.boundary_refine_passes : 2), 0, 6);
+        opts.render_style = normalizeRenderStyle(opts.render_style);
+        opts.dither = !!opts.dither && opts.render_style === "realistic";
+        opts.mirror = !!opts.mirror;
+        if (opts.render_style === "realistic") {
+          opts.dither = false;
+          opts.prequant = false;
+          opts.smooth_passes = 0;
+          opts.boundary_refine_passes = 0;
+          opts.focus_weight = 0;
+        }
+        opts.draw_codes = true;
+        opts.dither_strength = clamp(Number(opts.dither_strength) || 0, 0, 1);
+        return opts;
+      }
+      function fromApiParams(api) {
+        const apiObj = api || {};
+        return validateProcessOptions(
+          defaultProcessOptions({
+            grid_width: apiObj.grid_width,
+            grid_height: apiObj.grid_height,
+            max_colors: apiObj.max_colors,
+            merge_delta_e: apiObj.merge_delta_e,
+            palette_catalog: apiObj.palette_catalog,
+            bead_spec: apiObj.bead_spec,
+            remove_background: apiObj.remove_background,
+            draw_codes: apiObj.draw_codes,
+            dither: apiObj.dither,
+            mirror: apiObj.mirror,
+            render_style: apiObj.render_style,
+            allowed_codes: apiObj.allowed_codes,
+            prequant: apiObj.prequant
+          })
+        );
+      }
+      module.exports = {
+        defaultProcessOptions,
+        validateProcessOptions,
+        fromApiParams
+      };
+    }
+  });
+
   // node_modules/readable-stream/lib/internal/streams/stream-browser.js
   var require_stream_browser = __commonJS({
     "node_modules/readable-stream/lib/internal/streams/stream-browser.js"(exports, module) {
+      init_inject();
       module.exports = require_events().EventEmitter;
     }
   });
@@ -5072,6 +5319,7 @@
   var require_buffer_list = __commonJS({
     "node_modules/readable-stream/lib/internal/streams/buffer_list.js"(exports, module) {
       "use strict";
+      init_inject();
       function ownKeys(object, enumerableOnly) {
         var keys = Object.keys(object);
         if (Object.getOwnPropertySymbols) {
@@ -5137,12 +5385,12 @@
         return (hint === "string" ? String : Number)(input);
       }
       var _require = require_buffer();
-      var Buffer3 = _require.Buffer;
+      var Buffer4 = _require.Buffer;
       var _require2 = require_util();
       var inspect = _require2.inspect;
       var custom = inspect && inspect.custom || "inspect";
       function copyBuffer(src, target, offset) {
-        Buffer3.prototype.copy.call(src, target, offset);
+        Buffer4.prototype.copy.call(src, target, offset);
       }
       module.exports = /* @__PURE__ */ (function() {
         function BufferList() {
@@ -5202,8 +5450,8 @@
         }, {
           key: "concat",
           value: function concat(n) {
-            if (this.length === 0) return Buffer3.alloc(0);
-            var ret = Buffer3.allocUnsafe(n >>> 0);
+            if (this.length === 0) return Buffer4.alloc(0);
+            var ret = Buffer4.allocUnsafe(n >>> 0);
             var p = this.head;
             var i = 0;
             while (p) {
@@ -5267,7 +5515,7 @@
         }, {
           key: "_getBuffer",
           value: function _getBuffer(n) {
-            var ret = Buffer3.allocUnsafe(n);
+            var ret = Buffer4.allocUnsafe(n);
             var p = this.head;
             var c = 1;
             p.data.copy(ret);
@@ -5314,6 +5562,7 @@
   var require_destroy = __commonJS({
     "node_modules/readable-stream/lib/internal/streams/destroy.js"(exports, module) {
       "use strict";
+      init_inject();
       function destroy(err, cb) {
         var _this = this;
         var readableDestroyed = this._readableState && this._readableState.destroyed;
@@ -5403,6 +5652,7 @@
   var require_errors_browser = __commonJS({
     "node_modules/readable-stream/errors-browser.js"(exports, module) {
       "use strict";
+      init_inject();
       function _inheritsLoose(subClass, superClass) {
         subClass.prototype = Object.create(superClass.prototype);
         subClass.prototype.constructor = subClass;
@@ -5512,6 +5762,7 @@
   var require_state = __commonJS({
     "node_modules/readable-stream/lib/internal/streams/state.js"(exports, module) {
       "use strict";
+      init_inject();
       var ERR_INVALID_OPT_VALUE = require_errors_browser().codes.ERR_INVALID_OPT_VALUE;
       function highWaterMarkFrom(options, isDuplex, duplexKey) {
         return options.highWaterMark != null ? options.highWaterMark : isDuplex ? options[duplexKey] : null;
@@ -5534,8 +5785,9 @@
   });
 
   // node_modules/util-deprecate/browser.js
-  var require_browser = __commonJS({
+  var require_browser2 = __commonJS({
     "node_modules/util-deprecate/browser.js"(exports, module) {
+      init_inject();
       module.exports = deprecate;
       function deprecate(fn, msg) {
         if (config("noDeprecation")) {
@@ -5574,6 +5826,7 @@
   var require_stream_writable = __commonJS({
     "node_modules/readable-stream/lib/_stream_writable.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Writable;
       function CorkedRequest(state) {
         var _this = this;
@@ -5586,17 +5839,17 @@
       var Duplex;
       Writable.WritableState = WritableState;
       var internalUtil = {
-        deprecate: require_browser()
+        deprecate: require_browser2()
       };
       var Stream = require_stream_browser();
-      var Buffer3 = require_buffer().Buffer;
+      var Buffer4 = require_buffer().Buffer;
       var OurUint8Array = (typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof self !== "undefined" ? self : {}).Uint8Array || function() {
       };
       function _uint8ArrayToBuffer(chunk) {
-        return Buffer3.from(chunk);
+        return Buffer4.from(chunk);
       }
       function _isUint8Array(obj) {
-        return Buffer3.isBuffer(obj) || obj instanceof OurUint8Array;
+        return Buffer4.isBuffer(obj) || obj instanceof OurUint8Array;
       }
       var destroyImpl = require_destroy();
       var _require = require_state();
@@ -5724,7 +5977,7 @@
         var state = this._writableState;
         var ret = false;
         var isBuf = !state.objectMode && _isUint8Array(chunk);
-        if (isBuf && !Buffer3.isBuffer(chunk)) {
+        if (isBuf && !Buffer4.isBuffer(chunk)) {
           chunk = _uint8ArrayToBuffer(chunk);
         }
         if (typeof encoding === "function") {
@@ -5768,7 +6021,7 @@
       });
       function decodeChunk(state, chunk, encoding) {
         if (!state.objectMode && state.decodeStrings !== false && typeof chunk === "string") {
-          chunk = Buffer3.from(chunk, encoding);
+          chunk = Buffer4.from(chunk, encoding);
         }
         return chunk;
       }
@@ -6045,6 +6298,7 @@
   var require_stream_duplex = __commonJS({
     "node_modules/readable-stream/lib/_stream_duplex.js"(exports, module) {
       "use strict";
+      init_inject();
       var objectKeys = Object.keys || function(obj) {
         var keys2 = [];
         for (var key in obj) keys2.push(key);
@@ -6137,35 +6391,36 @@
   // node_modules/safe-buffer/index.js
   var require_safe_buffer = __commonJS({
     "node_modules/safe-buffer/index.js"(exports, module) {
+      init_inject();
       var buffer = require_buffer();
-      var Buffer3 = buffer.Buffer;
+      var Buffer4 = buffer.Buffer;
       function copyProps(src, dst) {
         for (var key in src) {
           dst[key] = src[key];
         }
       }
-      if (Buffer3.from && Buffer3.alloc && Buffer3.allocUnsafe && Buffer3.allocUnsafeSlow) {
+      if (Buffer4.from && Buffer4.alloc && Buffer4.allocUnsafe && Buffer4.allocUnsafeSlow) {
         module.exports = buffer;
       } else {
         copyProps(buffer, exports);
         exports.Buffer = SafeBuffer;
       }
       function SafeBuffer(arg, encodingOrOffset, length) {
-        return Buffer3(arg, encodingOrOffset, length);
+        return Buffer4(arg, encodingOrOffset, length);
       }
-      SafeBuffer.prototype = Object.create(Buffer3.prototype);
-      copyProps(Buffer3, SafeBuffer);
+      SafeBuffer.prototype = Object.create(Buffer4.prototype);
+      copyProps(Buffer4, SafeBuffer);
       SafeBuffer.from = function(arg, encodingOrOffset, length) {
         if (typeof arg === "number") {
           throw new TypeError("Argument must not be a number");
         }
-        return Buffer3(arg, encodingOrOffset, length);
+        return Buffer4(arg, encodingOrOffset, length);
       };
       SafeBuffer.alloc = function(size, fill, encoding) {
         if (typeof size !== "number") {
           throw new TypeError("Argument must be a number");
         }
-        var buf = Buffer3(size);
+        var buf = Buffer4(size);
         if (fill !== void 0) {
           if (typeof encoding === "string") {
             buf.fill(fill, encoding);
@@ -6181,7 +6436,7 @@
         if (typeof size !== "number") {
           throw new TypeError("Argument must be a number");
         }
-        return Buffer3(size);
+        return Buffer4(size);
       };
       SafeBuffer.allocUnsafeSlow = function(size) {
         if (typeof size !== "number") {
@@ -6196,8 +6451,9 @@
   var require_string_decoder = __commonJS({
     "node_modules/string_decoder/lib/string_decoder.js"(exports) {
       "use strict";
-      var Buffer3 = require_safe_buffer().Buffer;
-      var isEncoding = Buffer3.isEncoding || function(encoding) {
+      init_inject();
+      var Buffer4 = require_safe_buffer().Buffer;
+      var isEncoding = Buffer4.isEncoding || function(encoding) {
         encoding = "" + encoding;
         switch (encoding && encoding.toLowerCase()) {
           case "hex":
@@ -6245,7 +6501,7 @@
       }
       function normalizeEncoding(enc) {
         var nenc = _normalizeEncoding(enc);
-        if (typeof nenc !== "string" && (Buffer3.isEncoding === isEncoding || !isEncoding(enc))) throw new Error("Unknown encoding: " + enc);
+        if (typeof nenc !== "string" && (Buffer4.isEncoding === isEncoding || !isEncoding(enc))) throw new Error("Unknown encoding: " + enc);
         return nenc || enc;
       }
       exports.StringDecoder = StringDecoder;
@@ -6274,7 +6530,7 @@
         }
         this.lastNeed = 0;
         this.lastTotal = 0;
-        this.lastChar = Buffer3.allocUnsafe(nb);
+        this.lastChar = Buffer4.allocUnsafe(nb);
       }
       StringDecoder.prototype.write = function(buf) {
         if (buf.length === 0) return "";
@@ -6434,6 +6690,7 @@
   var require_end_of_stream = __commonJS({
     "node_modules/readable-stream/lib/internal/streams/end-of-stream.js"(exports, module) {
       "use strict";
+      init_inject();
       var ERR_STREAM_PREMATURE_CLOSE = require_errors_browser().codes.ERR_STREAM_PREMATURE_CLOSE;
       function once(callback) {
         var called = false;
@@ -6523,6 +6780,7 @@
   var require_async_iterator = __commonJS({
     "node_modules/readable-stream/lib/internal/streams/async_iterator.js"(exports, module) {
       "use strict";
+      init_inject();
       var _Object$setPrototypeO;
       function _defineProperty(obj, key, value) {
         key = _toPropertyKey(key);
@@ -6705,6 +6963,7 @@
   // node_modules/readable-stream/lib/internal/streams/from-browser.js
   var require_from_browser = __commonJS({
     "node_modules/readable-stream/lib/internal/streams/from-browser.js"(exports, module) {
+      init_inject();
       module.exports = function() {
         throw new Error("Readable.from is not available in the browser");
       };
@@ -6715,6 +6974,7 @@
   var require_stream_readable = __commonJS({
     "node_modules/readable-stream/lib/_stream_readable.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Readable;
       var Duplex;
       Readable.ReadableState = ReadableState;
@@ -6723,14 +6983,14 @@
         return emitter.listeners(type).length;
       };
       var Stream = require_stream_browser();
-      var Buffer3 = require_buffer().Buffer;
+      var Buffer4 = require_buffer().Buffer;
       var OurUint8Array = (typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof self !== "undefined" ? self : {}).Uint8Array || function() {
       };
       function _uint8ArrayToBuffer(chunk) {
-        return Buffer3.from(chunk);
+        return Buffer4.from(chunk);
       }
       function _isUint8Array(obj) {
-        return Buffer3.isBuffer(obj) || obj instanceof OurUint8Array;
+        return Buffer4.isBuffer(obj) || obj instanceof OurUint8Array;
       }
       var debugUtil = require_util();
       var debug;
@@ -6838,7 +7098,7 @@
           if (typeof chunk === "string") {
             encoding = encoding || state.defaultEncoding;
             if (encoding !== state.encoding) {
-              chunk = Buffer3.from(chunk, encoding);
+              chunk = Buffer4.from(chunk, encoding);
               encoding = "";
             }
             skipChunkCheck = true;
@@ -6863,7 +7123,7 @@
           if (er) {
             errorOrDestroy(stream, er);
           } else if (state.objectMode || chunk && chunk.length > 0) {
-            if (typeof chunk !== "string" && !state.objectMode && Object.getPrototypeOf(chunk) !== Buffer3.prototype) {
+            if (typeof chunk !== "string" && !state.objectMode && Object.getPrototypeOf(chunk) !== Buffer4.prototype) {
               chunk = _uint8ArrayToBuffer(chunk);
             }
             if (addToFront) {
@@ -7448,6 +7708,7 @@
   var require_stream_transform = __commonJS({
     "node_modules/readable-stream/lib/_stream_transform.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = Transform;
       var _require$codes = require_errors_browser().codes;
       var ERR_METHOD_NOT_IMPLEMENTED = _require$codes.ERR_METHOD_NOT_IMPLEMENTED;
@@ -7549,6 +7810,7 @@
   var require_stream_passthrough = __commonJS({
     "node_modules/readable-stream/lib/_stream_passthrough.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = PassThrough;
       var Transform = require_stream_transform();
       require_inherits_browser()(PassThrough, Transform);
@@ -7566,6 +7828,7 @@
   var require_pipeline = __commonJS({
     "node_modules/readable-stream/lib/internal/streams/pipeline.js"(exports, module) {
       "use strict";
+      init_inject();
       var eos;
       function once(callback) {
         var called = false;
@@ -7650,6 +7913,7 @@
   // node_modules/stream-browserify/index.js
   var require_stream_browserify = __commonJS({
     "node_modules/stream-browserify/index.js"(exports, module) {
+      init_inject();
       module.exports = Stream;
       var EE = require_events().EventEmitter;
       var inherits = require_inherits_browser();
@@ -7728,6 +7992,7 @@
   var require_errors = __commonJS({
     "node_modules/assert/build/internal/errors.js"(exports, module) {
       "use strict";
+      init_inject();
       function _typeof(o) {
         "@babel/helpers - typeof";
         return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
@@ -7832,7 +8097,7 @@
       }
       var codes = {};
       var assert;
-      var util;
+      var util2;
       function createErrorType(code, message, Base) {
         if (!Base) {
           Base = Error;
@@ -7917,8 +8182,8 @@
       }, TypeError);
       createErrorType("ERR_INVALID_ARG_VALUE", function(name, value) {
         var reason = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : "is invalid";
-        if (util === void 0) util = require_util();
-        var inspected = util.inspect(value);
+        if (util2 === void 0) util2 = require_util();
+        var inspected = util2.inspect(value);
         if (inspected.length > 128) {
           inspected = "".concat(inspected.slice(0, 128), "...");
         }
@@ -7966,6 +8231,7 @@
   var require_assertion_error = __commonJS({
     "node_modules/assert/build/internal/assert/assertion_error.js"(exports, module) {
       "use strict";
+      init_inject();
       function ownKeys(e, r) {
         var t = Object.keys(e);
         if (Object.getOwnPropertySymbols) {
@@ -8468,6 +8734,7 @@
   var require_isArguments = __commonJS({
     "node_modules/object-keys/isArguments.js"(exports, module) {
       "use strict";
+      init_inject();
       var toStr = Object.prototype.toString;
       module.exports = function isArguments(value) {
         var str = toStr.call(value);
@@ -8484,6 +8751,7 @@
   var require_implementation2 = __commonJS({
     "node_modules/object-keys/implementation.js"(exports, module) {
       "use strict";
+      init_inject();
       var keysShim;
       if (!Object.keys) {
         has = Object.prototype.hasOwnProperty;
@@ -8616,6 +8884,7 @@
   var require_object_keys = __commonJS({
     "node_modules/object-keys/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var slice = Array.prototype.slice;
       var isArgs = require_isArguments();
       var origKeys = Object.keys;
@@ -8650,6 +8919,7 @@
   var require_implementation3 = __commonJS({
     "node_modules/object.assign/implementation.js"(exports, module) {
       "use strict";
+      init_inject();
       var objectKeys = require_object_keys();
       var hasSymbols = require_shams()();
       var callBound = require_call_bound();
@@ -8695,6 +8965,7 @@
   var require_polyfill = __commonJS({
     "node_modules/object.assign/polyfill.js"(exports, module) {
       "use strict";
+      init_inject();
       var implementation = require_implementation3();
       var lacksProperEnumerationOrder = function() {
         if (!Object.assign) {
@@ -8744,6 +9015,7 @@
   var require_implementation4 = __commonJS({
     "node_modules/object-is/implementation.js"(exports, module) {
       "use strict";
+      init_inject();
       var numberIsNaN = function(value) {
         return value !== value;
       };
@@ -8766,6 +9038,7 @@
   var require_polyfill2 = __commonJS({
     "node_modules/object-is/polyfill.js"(exports, module) {
       "use strict";
+      init_inject();
       var implementation = require_implementation4();
       module.exports = function getPolyfill() {
         return typeof Object.is === "function" ? Object.is : implementation;
@@ -8777,6 +9050,7 @@
   var require_callBound = __commonJS({
     "node_modules/call-bind/callBound.js"(exports, module) {
       "use strict";
+      init_inject();
       var GetIntrinsic = require_get_intrinsic();
       var callBind = require_call_bind();
       var $indexOf = callBind(GetIntrinsic("String.prototype.indexOf"));
@@ -8794,6 +9068,7 @@
   var require_define_properties = __commonJS({
     "node_modules/define-properties/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var keys = require_object_keys();
       var hasSymbols = typeof Symbol === "function" && typeof Symbol("foo") === "symbol";
       var toStr = Object.prototype.toString;
@@ -8838,6 +9113,7 @@
   var require_shim = __commonJS({
     "node_modules/object-is/shim.js"(exports, module) {
       "use strict";
+      init_inject();
       var getPolyfill = require_polyfill2();
       var define = require_define_properties();
       module.exports = function shimObjectIs() {
@@ -8856,6 +9132,7 @@
   var require_object_is = __commonJS({
     "node_modules/object-is/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var define = require_define_properties();
       var callBind = require_call_bind();
       var implementation = require_implementation4();
@@ -8875,6 +9152,7 @@
   var require_implementation5 = __commonJS({
     "node_modules/is-nan/implementation.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = function isNaN2(value) {
         return value !== value;
       };
@@ -8885,6 +9163,7 @@
   var require_polyfill3 = __commonJS({
     "node_modules/is-nan/polyfill.js"(exports, module) {
       "use strict";
+      init_inject();
       var implementation = require_implementation5();
       module.exports = function getPolyfill() {
         if (Number.isNaN && Number.isNaN(NaN) && !Number.isNaN("a")) {
@@ -8899,6 +9178,7 @@
   var require_shim2 = __commonJS({
     "node_modules/is-nan/shim.js"(exports, module) {
       "use strict";
+      init_inject();
       var define = require_define_properties();
       var getPolyfill = require_polyfill3();
       module.exports = function shimNumberIsNaN() {
@@ -8917,6 +9197,7 @@
   var require_is_nan = __commonJS({
     "node_modules/is-nan/index.js"(exports, module) {
       "use strict";
+      init_inject();
       var callBind = require_call_bind();
       var define = require_define_properties();
       var implementation = require_implementation5();
@@ -8936,6 +9217,7 @@
   var require_comparisons = __commonJS({
     "node_modules/assert/build/internal/util/comparisons.js"(exports, module) {
       "use strict";
+      init_inject();
       function _slicedToArray(arr, i) {
         return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
       }
@@ -9457,6 +9739,7 @@
   var require_assert = __commonJS({
     "node_modules/assert/build/assert.js"(exports, module) {
       "use strict";
+      init_inject();
       function _typeof(o) {
         "@babel/helpers - typeof";
         return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
@@ -9989,6 +10272,7 @@
   var require_zstream = __commonJS({
     "node_modules/pako/lib/zlib/zstream.js"(exports, module) {
       "use strict";
+      init_inject();
       function ZStream() {
         this.input = null;
         this.next_in = 0;
@@ -10011,6 +10295,7 @@
   var require_common = __commonJS({
     "node_modules/pako/lib/utils/common.js"(exports) {
       "use strict";
+      init_inject();
       var TYPED_OK = typeof Uint8Array !== "undefined" && typeof Uint16Array !== "undefined" && typeof Int32Array !== "undefined";
       function _has(obj, key) {
         return Object.prototype.hasOwnProperty.call(obj, key);
@@ -10102,6 +10387,7 @@
   var require_trees = __commonJS({
     "node_modules/pako/lib/zlib/trees.js"(exports) {
       "use strict";
+      init_inject();
       var utils = require_common();
       var Z_FIXED = 4;
       var Z_BINARY = 0;
@@ -10744,6 +11030,7 @@
   var require_adler32 = __commonJS({
     "node_modules/pako/lib/zlib/adler32.js"(exports, module) {
       "use strict";
+      init_inject();
       function adler32(adler, buf, len, pos) {
         var s1 = adler & 65535 | 0, s2 = adler >>> 16 & 65535 | 0, n = 0;
         while (len !== 0) {
@@ -10766,6 +11053,7 @@
   var require_crc32 = __commonJS({
     "node_modules/pako/lib/zlib/crc32.js"(exports, module) {
       "use strict";
+      init_inject();
       function makeTable() {
         var c, table = [];
         for (var n = 0; n < 256; n++) {
@@ -10794,6 +11082,7 @@
   var require_messages = __commonJS({
     "node_modules/pako/lib/zlib/messages.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = {
         2: "need dictionary",
         /* Z_NEED_DICT       2  */
@@ -10821,6 +11110,7 @@
   var require_deflate = __commonJS({
     "node_modules/pako/lib/zlib/deflate.js"(exports) {
       "use strict";
+      init_inject();
       var utils = require_common();
       var trees = require_trees();
       var adler32 = require_adler32();
@@ -11870,6 +12160,7 @@
   var require_inffast = __commonJS({
     "node_modules/pako/lib/zlib/inffast.js"(exports, module) {
       "use strict";
+      init_inject();
       var BAD = 30;
       var TYPE = 12;
       module.exports = function inflate_fast(strm, start) {
@@ -12099,6 +12390,7 @@
   var require_inftrees = __commonJS({
     "node_modules/pako/lib/zlib/inftrees.js"(exports, module) {
       "use strict";
+      init_inject();
       var utils = require_common();
       var MAXBITS = 15;
       var ENOUGH_LENS = 852;
@@ -12415,6 +12707,7 @@
   var require_inflate = __commonJS({
     "node_modules/pako/lib/zlib/inflate.js"(exports) {
       "use strict";
+      init_inject();
       var utils = require_common();
       var adler32 = require_adler32();
       var crc32 = require_crc32();
@@ -13654,6 +13947,7 @@
   var require_constants2 = __commonJS({
     "node_modules/pako/lib/zlib/constants.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = {
         /* Allowed flush values; see deflate() and inflate() below for details */
         Z_NO_FLUSH: 0,
@@ -13701,6 +13995,7 @@
   var require_binding = __commonJS({
     "node_modules/browserify-zlib/lib/binding.js"(exports) {
       "use strict";
+      init_inject();
       var assert = require_assert();
       var Zstream = require_zstream();
       var zlib_deflate = require_deflate();
@@ -14021,10 +14316,11 @@
   var require_lib = __commonJS({
     "node_modules/browserify-zlib/lib/index.js"(exports) {
       "use strict";
-      var Buffer3 = require_buffer().Buffer;
+      init_inject();
+      var Buffer4 = require_buffer().Buffer;
       var Transform = require_stream_browserify().Transform;
       var binding = require_binding();
-      var util = require_util();
+      var util2 = require_util();
       var assert = require_assert().ok;
       var kMaxLength = require_buffer().kMaxLength;
       var kRangeErrorMessage = "Cannot create final Buffer. It would be larger than 0x" + kMaxLength.toString(16) + " bytes";
@@ -14200,7 +14496,7 @@
           if (nread >= kMaxLength) {
             err = new RangeError(kRangeErrorMessage);
           } else {
-            buf = Buffer3.concat(buffers, nread);
+            buf = Buffer4.concat(buffers, nread);
           }
           buffers = [];
           engine.close();
@@ -14208,8 +14504,8 @@
         }
       }
       function zlibBufferSync(engine, buffer) {
-        if (typeof buffer === "string") buffer = Buffer3.from(buffer);
-        if (!Buffer3.isBuffer(buffer)) throw new TypeError("Not a string or buffer");
+        if (typeof buffer === "string") buffer = Buffer4.from(buffer);
+        if (!Buffer4.isBuffer(buffer)) throw new TypeError("Not a string or buffer");
         var flushFlag = engine._finishFlushFlag;
         return engine._processChunk(buffer, flushFlag);
       }
@@ -14283,7 +14579,7 @@
           }
         }
         if (opts.dictionary) {
-          if (!Buffer3.isBuffer(opts.dictionary)) {
+          if (!Buffer4.isBuffer(opts.dictionary)) {
             throw new Error("Invalid dictionary: it should be a Buffer instance");
           }
         }
@@ -14303,7 +14599,7 @@
         var strategy = exports.Z_DEFAULT_STRATEGY;
         if (typeof opts.strategy === "number") strategy = opts.strategy;
         this._handle.init(opts.windowBits || exports.Z_DEFAULT_WINDOWBITS, level, opts.memLevel || exports.Z_DEFAULT_MEMLEVEL, strategy, opts.dictionary);
-        this._buffer = Buffer3.allocUnsafe(this._chunkSize);
+        this._buffer = Buffer4.allocUnsafe(this._chunkSize);
         this._offset = 0;
         this._level = level;
         this._strategy = strategy;
@@ -14316,7 +14612,7 @@
           enumerable: true
         });
       }
-      util.inherits(Zlib, Transform);
+      util2.inherits(Zlib, Transform);
       Zlib.prototype.params = function(level, strategy, callback) {
         if (level < exports.Z_MIN_LEVEL || level > exports.Z_MAX_LEVEL) {
           throw new RangeError("Invalid compression level: " + level);
@@ -14344,7 +14640,7 @@
         return this._handle.reset();
       };
       Zlib.prototype._flush = function(callback) {
-        this._transform(Buffer3.alloc(0), "", callback);
+        this._transform(Buffer4.alloc(0), "", callback);
       };
       Zlib.prototype.flush = function(kind, callback) {
         var _this2 = this;
@@ -14365,7 +14661,7 @@
           }
         } else {
           this._flushFlag = kind;
-          this.write(Buffer3.alloc(0), "", callback);
+          this.write(Buffer4.alloc(0), "", callback);
         }
       };
       Zlib.prototype.close = function(callback) {
@@ -14386,7 +14682,7 @@
         var ws = this._writableState;
         var ending = ws.ending || ws.ended;
         var last = ending && (!chunk || ws.length === chunk.length);
-        if (chunk !== null && !Buffer3.isBuffer(chunk)) return cb(new Error("invalid input"));
+        if (chunk !== null && !Buffer4.isBuffer(chunk)) return cb(new Error("invalid input"));
         if (!this._handle) return cb(new Error("zlib binding closed"));
         if (last) flushFlag = this._finishFlushFlag;
         else {
@@ -14434,7 +14730,7 @@
             _close(this);
             throw new RangeError(kRangeErrorMessage);
           }
-          var buf = Buffer3.concat(buffers, nread);
+          var buf = Buffer4.concat(buffers, nread);
           _close(this);
           return buf;
         }
@@ -14476,7 +14772,7 @@
           if (availOutAfter === 0 || self2._offset >= self2._chunkSize) {
             availOutBefore = self2._chunkSize;
             self2._offset = 0;
-            self2._buffer = Buffer3.allocUnsafe(self2._chunkSize);
+            self2._buffer = Buffer4.allocUnsafe(self2._chunkSize);
           }
           if (availOutAfter === 0) {
             inOff += availInBefore - availInAfter;
@@ -14491,13 +14787,13 @@
           cb();
         }
       };
-      util.inherits(Deflate, Zlib);
-      util.inherits(Inflate, Zlib);
-      util.inherits(Gzip, Zlib);
-      util.inherits(Gunzip, Zlib);
-      util.inherits(DeflateRaw, Zlib);
-      util.inherits(InflateRaw, Zlib);
-      util.inherits(Unzip, Zlib);
+      util2.inherits(Deflate, Zlib);
+      util2.inherits(Inflate, Zlib);
+      util2.inherits(Gzip, Zlib);
+      util2.inherits(Gunzip, Zlib);
+      util2.inherits(DeflateRaw, Zlib);
+      util2.inherits(InflateRaw, Zlib);
+      util2.inherits(Unzip, Zlib);
     }
   });
 
@@ -14505,7 +14801,8 @@
   var require_chunkstream = __commonJS({
     "node_modules/pngjs/lib/chunkstream.js"(exports, module) {
       "use strict";
-      var util = require_util();
+      init_inject();
+      var util2 = require_util();
       var Stream = require_stream_browserify();
       var ChunkStream = module.exports = function() {
         Stream.call(this);
@@ -14516,7 +14813,7 @@
         this._encoding = "utf8";
         this.writable = true;
       };
-      util.inherits(ChunkStream, Stream);
+      util2.inherits(ChunkStream, Stream);
       ChunkStream.prototype.read = function(length, callback) {
         this._reads.push({
           length: Math.abs(length),
@@ -14643,6 +14940,7 @@
   var require_interlace = __commonJS({
     "node_modules/pngjs/lib/interlace.js"(exports) {
       "use strict";
+      init_inject();
       var imagePasses = [
         {
           // pass 1 - 1px
@@ -14726,6 +15024,7 @@
   var require_paeth_predictor = __commonJS({
     "node_modules/pngjs/lib/paeth-predictor.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = function paethPredictor(left, above, upLeft) {
         let paeth = left + above - upLeft;
         let pLeft = Math.abs(paeth - left);
@@ -14746,6 +15045,7 @@
   var require_filter_parse = __commonJS({
     "node_modules/pngjs/lib/filter-parse.js"(exports, module) {
       "use strict";
+      init_inject();
       var interlaceUtils = require_interlace();
       var paethPredictor = require_paeth_predictor();
       function getByteWidth(width, bpp, depth) {
@@ -14887,7 +15187,8 @@
   var require_filter_parse_async = __commonJS({
     "node_modules/pngjs/lib/filter-parse-async.js"(exports, module) {
       "use strict";
-      var util = require_util();
+      init_inject();
+      var util2 = require_util();
       var ChunkStream = require_chunkstream();
       var Filter = require_filter_parse();
       var FilterAsync = module.exports = function(bitmapInfo) {
@@ -14905,7 +15206,7 @@
         });
         this._filter.start();
       };
-      util.inherits(FilterAsync, ChunkStream);
+      util2.inherits(FilterAsync, ChunkStream);
     }
   });
 
@@ -14913,6 +15214,7 @@
   var require_constants3 = __commonJS({
     "node_modules/pngjs/lib/constants.js"(exports, module) {
       "use strict";
+      init_inject();
       module.exports = {
         PNG_SIGNATURE: [137, 80, 78, 71, 13, 10, 26, 10],
         TYPE_IHDR: 1229472850,
@@ -14948,6 +15250,7 @@
   var require_crc = __commonJS({
     "node_modules/pngjs/lib/crc.js"(exports, module) {
       "use strict";
+      init_inject();
       var crcTable = [];
       (function() {
         for (let i = 0; i < 256; i++) {
@@ -14988,6 +15291,7 @@
   var require_parser = __commonJS({
     "node_modules/pngjs/lib/parser.js"(exports, module) {
       "use strict";
+      init_inject();
       var constants = require_constants3();
       var CrcCalculator = require_crc();
       var Parser = module.exports = function(options, dependencies) {
@@ -15209,6 +15513,7 @@
   var require_bitmapper = __commonJS({
     "node_modules/pngjs/lib/bitmapper.js"(exports) {
       "use strict";
+      init_inject();
       var interlaceUtils = require_interlace();
       var pixelBppMapper = [
         // 0 - dummy entry
@@ -15457,6 +15762,7 @@
   var require_format_normaliser = __commonJS({
     "node_modules/pngjs/lib/format-normaliser.js"(exports, module) {
       "use strict";
+      init_inject();
       function dePalette(indata, outdata, width, height, palette) {
         let pxPos = 0;
         for (let y = 0; y < height; y++) {
@@ -15538,7 +15844,8 @@
   var require_parser_async = __commonJS({
     "node_modules/pngjs/lib/parser-async.js"(exports, module) {
       "use strict";
-      var util = require_util();
+      init_inject();
+      var util2 = require_util();
       var zlib = require_lib();
       var ChunkStream = require_chunkstream();
       var FilterAsync = require_filter_parse_async();
@@ -15563,7 +15870,7 @@
         this.writable = true;
         this._parser.start();
       };
-      util.inherits(ParserAsync, ChunkStream);
+      util2.inherits(ParserAsync, ChunkStream);
       ParserAsync.prototype._handleError = function(err) {
         this.emit("error", err);
         this.writable = false;
@@ -15668,6 +15975,7 @@
   var require_bitpacker = __commonJS({
     "node_modules/pngjs/lib/bitpacker.js"(exports, module) {
       "use strict";
+      init_inject();
       var constants = require_constants3();
       module.exports = function(dataIn, width, height, options) {
         let outHasAlpha = [constants.COLORTYPE_COLOR_ALPHA, constants.COLORTYPE_ALPHA].indexOf(
@@ -15818,6 +16126,7 @@
   var require_filter_pack = __commonJS({
     "node_modules/pngjs/lib/filter-pack.js"(exports, module) {
       "use strict";
+      init_inject();
       var paethPredictor = require_paeth_predictor();
       function filterNone(pxData, pxPos, byteWidth, rawData, rawPos) {
         for (let x = 0; x < byteWidth; x++) {
@@ -15960,6 +16269,7 @@
   var require_packer = __commonJS({
     "node_modules/pngjs/lib/packer.js"(exports, module) {
       "use strict";
+      init_inject();
       var constants = require_constants3();
       var CrcStream = require_crc();
       var bitPacker = require_bitpacker();
@@ -16060,7 +16370,8 @@
   var require_packer_async = __commonJS({
     "node_modules/pngjs/lib/packer-async.js"(exports, module) {
       "use strict";
-      var util = require_util();
+      init_inject();
+      var util2 = require_util();
       var Stream = require_stream_browserify();
       var constants = require_constants3();
       var Packer = require_packer();
@@ -16071,7 +16382,7 @@
         this._deflate = this._packer.createDeflate();
         this.readable = true;
       };
-      util.inherits(PackerAsync, Stream);
+      util2.inherits(PackerAsync, Stream);
       PackerAsync.prototype.pack = function(data, width, height, gamma) {
         this.emit("data", Buffer.from(constants.PNG_SIGNATURE));
         this.emit("data", this._packer.packIHDR(width, height));
@@ -16102,9 +16413,10 @@
   var require_sync_inflate = __commonJS({
     "node_modules/pngjs/lib/sync-inflate.js"(exports, module) {
       "use strict";
+      init_inject();
       var assert = require_assert().ok;
       var zlib = require_lib();
-      var util = require_util();
+      var util2 = require_util();
       var kMaxLength = require_buffer().kMaxLength;
       function Inflate(opts) {
         if (!(this instanceof Inflate)) {
@@ -16211,7 +16523,7 @@
         _close(this);
         return buf;
       };
-      util.inherits(Inflate, zlib.Inflate);
+      util2.inherits(Inflate, zlib.Inflate);
       function zlibBufferSync(engine, buffer) {
         if (typeof buffer === "string") {
           buffer = Buffer.from(buffer);
@@ -16239,6 +16551,7 @@
   var require_sync_reader = __commonJS({
     "node_modules/pngjs/lib/sync-reader.js"(exports, module) {
       "use strict";
+      init_inject();
       var SyncReader = module.exports = function(buffer) {
         this._buffer = buffer;
         this._reads = [];
@@ -16277,6 +16590,7 @@
   var require_filter_parse_sync = __commonJS({
     "node_modules/pngjs/lib/filter-parse-sync.js"(exports) {
       "use strict";
+      init_inject();
       var SyncReader = require_sync_reader();
       var Filter = require_filter_parse();
       exports.process = function(inBuffer, bitmapInfo) {
@@ -16301,6 +16615,7 @@
   var require_parser_sync = __commonJS({
     "node_modules/pngjs/lib/parser-sync.js"(exports, module) {
       "use strict";
+      init_inject();
       var hasSyncZlib = true;
       var zlib = require_lib();
       var inflateSync = require_sync_inflate();
@@ -16396,6 +16711,7 @@
   var require_packer_sync = __commonJS({
     "node_modules/pngjs/lib/packer-sync.js"(exports, module) {
       "use strict";
+      init_inject();
       var hasSyncZlib = true;
       var zlib = require_lib();
       if (!zlib.deflateSync) {
@@ -16441,6 +16757,7 @@
   var require_png_sync = __commonJS({
     "node_modules/pngjs/lib/png-sync.js"(exports) {
       "use strict";
+      init_inject();
       var parse = require_parser_sync();
       var pack = require_packer_sync();
       exports.read = function(buffer, options) {
@@ -16456,7 +16773,8 @@
   var require_png = __commonJS({
     "node_modules/pngjs/lib/png.js"(exports) {
       "use strict";
-      var util = require_util();
+      init_inject();
+      var util2 = require_util();
       var Stream = require_stream_browserify();
       var Parser = require_parser_async();
       var Packer = require_packer_async();
@@ -16490,7 +16808,7 @@
         this._parser.on("close", this._handleClose.bind(this));
         this._packer.on("error", this.emit.bind(this, "error"));
       };
-      util.inherits(PNG, Stream);
+      util2.inherits(PNG, Stream);
       PNG.sync = PNGSync;
       PNG.prototype.pack = function() {
         if (!this.data || !this.data.length) {
@@ -16592,6 +16910,7 @@
   // node_modules/jpeg-js/lib/encoder.js
   var require_encoder = __commonJS({
     "node_modules/jpeg-js/lib/encoder.js"(exports, module) {
+      init_inject();
       var btoa = btoa || function(buf) {
         return Buffer.from(buf).toString("base64");
       };
@@ -17669,6 +17988,7 @@
   // node_modules/jpeg-js/lib/decoder.js
   var require_decoder = __commonJS({
     "node_modules/jpeg-js/lib/decoder.js"(exports, module) {
+      init_inject();
       var JpegImage = (function jpegImage() {
         "use strict";
         var dctZigZag = new Int32Array([
@@ -18731,6 +19051,7 @@
   // node_modules/jpeg-js/index.js
   var require_jpeg_js = __commonJS({
     "node_modules/jpeg-js/index.js"(exports, module) {
+      init_inject();
       var encode = require_encoder();
       var decode = require_decoder();
       module.exports = {
@@ -18743,6 +19064,7 @@
   // engine/decode.js
   var require_decode = __commonJS({
     "engine/decode.js"(exports, module) {
+      init_inject();
       var { PNG } = require_png();
       var jpeg;
       try {
@@ -18911,6 +19233,7 @@
   // engine/paletteMatrix.js
   var require_paletteMatrix = __commonJS({
     "engine/paletteMatrix.js"(exports, module) {
+      init_inject();
       var { deltaE, rgbToLab } = require_color();
       var CHUNK = 4096;
       function labChroma(lab) {
@@ -19560,6 +19883,7 @@
   // engine/connected.js
   var require_connected = __commonJS({
     "engine/connected.js"(exports, module) {
+      init_inject();
       function connectedRegions(values2d, valid2d) {
         const h = values2d.length;
         const w = values2d[0].length;
@@ -19619,6 +19943,7 @@
   // engine/resize.js
   var require_resize = __commonJS({
     "engine/resize.js"(exports, module) {
+      init_inject();
       function lanczosKernel(x, a) {
         if (x === 0) return 1;
         if (x <= -a || x >= a) return 0;
@@ -19794,6 +20119,7 @@
   // engine/saliency.js
   var require_saliency = __commonJS({
     "engine/saliency.js"(exports, module) {
+      init_inject();
       function labPlanes(labFlat) {
         const n = labFlat.length;
         const L = new Float32Array(n);
@@ -20053,6 +20379,7 @@
   // engine/segmentation.js
   var require_segmentation = __commonJS({
     "engine/segmentation.js"(exports, module) {
+      init_inject();
       var { decodeImage } = require_decode();
       var { rgbToLab, deltaE } = require_color();
       var { kmeansLab } = require_paletteMatrix();
@@ -20386,6 +20713,7 @@
   // engine/sharpen.js
   var require_sharpen = __commonJS({
     "engine/sharpen.js"(exports, module) {
+      init_inject();
       function clampByte(v) {
         return Math.max(0, Math.min(255, v));
       }
@@ -20446,6 +20774,7 @@
   // engine/regionFlatten.js
   var require_regionFlatten = __commonJS({
     "engine/regionFlatten.js"(exports, module) {
+      init_inject();
       var { rgbToLab } = require_color();
       function clamp(v, lo, hi) {
         return v < lo ? lo : v > hi ? hi : v;
@@ -20800,6 +21129,7 @@
   // engine/gridBuild.js
   var require_gridBuild = __commonJS({
     "engine/gridBuild.js"(exports, module) {
+      init_inject();
       var { rgbToLab, labToSrgb, srgbToLinear, linearToSrgbFloat } = require_color();
       function linearize(rgb) {
         const out = new Float32Array(rgb.length);
@@ -21259,6 +21589,7 @@
   // engine/harmonize.js
   var require_harmonize = __commonJS({
     "engine/harmonize.js"(exports, module) {
+      init_inject();
       var { deltaE } = require_color();
       var NEIGHBOR_DIRS = [
         [-1, -1],
@@ -21560,6 +21891,7 @@
   // engine/perceptualLabels.js
   var require_perceptualLabels = __commonJS({
     "engine/perceptualLabels.js"(exports, module) {
+      init_inject();
       var { deltaE } = require_color();
       function edgeWeight(d, sameDe, distinctDe) {
         if (d <= sameDe) return 1;
@@ -21651,6 +21983,7 @@
   // engine/removeRegions.js
   var require_removeRegions = __commonJS({
     "engine/removeRegions.js"(exports, module) {
+      init_inject();
       var { connectedRegions, regionSizes } = require_connected();
       function regionMembers(regions, w, h) {
         const members = /* @__PURE__ */ new Map();
@@ -21778,6 +22111,7 @@
   // engine/labelRefine.js
   var require_labelRefine = __commonJS({
     "engine/labelRefine.js"(exports, module) {
+      init_inject();
       var { deltaE } = require_color();
       var { minDeltaETo } = require_paletteMatrix();
       function lab76(a, b) {
@@ -21935,6 +22269,7 @@
   // engine/balancedColors.js
   var require_balancedColors = __commonJS({
     "engine/balancedColors.js"(exports, module) {
+      init_inject();
       var { deltaE2000 } = require_color();
       var { mbdSaliency } = require_saliency();
       function labToRgb(lab) {
@@ -22224,6 +22559,7 @@
   // engine/quantize.js
   var require_quantize = __commonJS({
     "engine/quantize.js"(exports, module) {
+      init_inject();
       var {
         rgbToLab,
         deltaEMatrix,
@@ -22766,6 +23102,7 @@
   // engine/specs.js
   var require_specs = __commonJS({
     "engine/specs.js"(exports, module) {
+      init_inject();
       var SPECS = {
         midi_5mm: {
           id: "midi_5mm",
@@ -22795,6 +23132,7 @@
   // engine/report.js
   var require_report = __commonJS({
     "engine/report.js"(exports, module) {
+      init_inject();
       function buildColorRows(palette, counts, spareRatio) {
         const total = Math.max(1, counts.reduce((a, b) => a + b, 0));
         const rows = palette.map((bead, i) => {
@@ -22861,6 +23199,7 @@
   // engine/render.js
   var require_render = __commonJS({
     "engine/render.js"(exports, module) {
+      init_inject();
       var { PNG } = require_png();
       var C = require_constants();
       var FONT_W = 5;
@@ -23181,6 +23520,7 @@
   // engine/chartRecognize.js
   var require_chartRecognize = __commonJS({
     "engine/chartRecognize.js"(exports, module) {
+      init_inject();
       var { rgbToLab, deltaE2000 } = require_color();
       var C = require_constants();
       function sat(r, g, b) {
@@ -23382,6 +23722,7 @@
   // engine/catalogAdvice.js
   var require_catalogAdvice = __commonJS({
     "engine/catalogAdvice.js"(exports, module) {
+      init_inject();
       var { deltaE } = require_color();
       var { loadCatalog, CATALOG_FILES } = require_paletteCatalog();
       var SAMPLE = 600;
@@ -23453,6 +23794,7 @@
   // engine/processor.js
   var require_processor = __commonJS({
     "engine/processor.js"(exports, module) {
+      init_inject();
       var { loadCatalog, restrictCatalog, catalogOptions } = require_paletteCatalog();
       var { fromApiParams, defaultProcessOptions } = require_processOptions();
       var { extractSubject } = require_segmentation();
@@ -23708,7 +24050,11 @@
   });
 
   // src/main.js
-  var import_buffer = __toESM(require_buffer());
+  init_inject();
+  var import_buffer2 = __toESM(require_buffer());
+
+  // src/catalogs.js
+  init_inject();
 
   // engine/data/mard_221.json
   var mard_221_default = {
@@ -37856,7 +38202,7 @@
     root.innerHTML = '<div class="wrap"><h1>\u52A0\u8F7D\u5931\u8D25</h1><p class="status err">' + String(err && err.message || err) + "</p><p>\u8BF7\u5C1D\u8BD5 Chrome / Edge \u6700\u65B0\u7248\uFF0C\u6216\u7A0D\u540E\u518D\u5237\u65B0\u3002</p></div>";
   }
   function boot() {
-    globalThis.Buffer = import_buffer.Buffer;
+    globalThis.Buffer = import_buffer2.Buffer;
     installCatalogResolver();
     const meta = getLocalMetaDefaults();
     const $ = (sel) => document.querySelector(sel);
@@ -37925,7 +38271,7 @@
       preview.innerHTML = "";
       dl.style.display = "none";
       try {
-        const buf = import_buffer.Buffer.from(await file.arrayBuffer());
+        const buf = import_buffer2.Buffer.from(await file.arrayBuffer());
         const gw = Math.max(16, Math.min(128, parseInt($("#gw").value, 10) || 52));
         const gh = Math.max(16, Math.min(128, parseInt($("#gh").value, 10) || 52));
         const { sheetPng, meta: out } = processFuseBeadImage(buf, {

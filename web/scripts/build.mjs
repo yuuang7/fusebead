@@ -14,6 +14,7 @@ fs.mkdirSync(outDir, { recursive: true })
 
 await esbuild.build({
   entryPoints: [path.join(root, 'src/main.js')],
+  inject: [path.join(root, 'scripts/inject.js')],
   bundle: true,
   outfile: path.join(outDir, 'assets/app.js'),
   platform: 'browser',
