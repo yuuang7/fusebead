@@ -175,11 +175,14 @@ function loadImageSize(src, revoke) {
 
 $('#file').addEventListener('change', () => {
   const file = $('#file').files && $('#file').files[0]
+  const nameEl = $('#fileName')
   if (!file) {
     lastSize = null
     $('#fitSize').value = '选图后按比例计算'
+    if (nameEl) nameEl.textContent = '选择一张图片'
     return
   }
+  if (nameEl) nameEl.textContent = file.name
   loadImageSize(URL.createObjectURL(file), true)
 })
 
