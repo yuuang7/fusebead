@@ -2,7 +2,7 @@
 
 把一张图片转成拼豆施工图：逐格色号、辅助线、用量和采购清单。
 
-网页版：[https://yuuang7.github.io/w-memes/](https://yuuang7.github.io/w-memes/)  
+网页版：[https://yuuang7.github.io/fusebead/](https://yuuang7.github.io/fusebead/)  
 打开后在浏览器里用 Python 引擎出图，图片不会上传到服务器。
 
 ## 微信小程序
