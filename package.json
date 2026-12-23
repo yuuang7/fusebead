@@ -20,7 +20,6 @@
     "requirements.txt",
     "app",
     "protocol",
-    "docs",
     "README.md",
     "LICENSE"
   ],

@@ -6,6 +6,7 @@
 !/requirements.txt
 !/convert.py
 !/package.json
+!/.npmignore
 !/bin/
 !/bin/**
 !/app/
