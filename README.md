@@ -5,6 +5,15 @@
 网页版：[https://yuuang7.github.io/fusebead/](https://yuuang7.github.io/fusebead/)  
 打开后在浏览器里用 Python 引擎出图，图片不会上传到服务器。
 
+## 寻找硬件厂商合作
+
+希望找到智能拼豆板硬件厂商合作。我可以提供本仓库的蓝牙对接协议，供厂商按文档开发新板；也可以支持按厂商现成的蓝牙协议做软件对接。
+
+联系微信：`yy201000000000`  
+加好友请备注：`github`
+
+协议文档：[protocol/README.md](protocol/README.md)
+
 ## 微信小程序
 
 微信扫一扫，打开小程序「拼豆图纸吖」：
@@ -40,13 +49,7 @@ python3 convert.py path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard
 | `requirements.txt` | NumPy、Pillow |
 
 微信小程序和云函数代码留在开发者本机，不进入本仓库。
-智能拼豆板协议见 [protocol/README.md](protocol/README.md)。这套协议用于按文档新做的板子，不能直接连接目前市售的私有协议板子。
-
-## 寻找硬件厂商合作
-
-希望找到愿意按公开蓝牙协议开发智能拼豆板的硬件厂商合作。  
-联系微信：`yy201000000000`  
-协议文档：[protocol/README.md](protocol/README.md)
+智能拼豆板协议见 [protocol/README.md](protocol/README.md)。这套协议用于按文档新做的板子。现成板子如果使用其他蓝牙协议，可以通过合作另行对接。
 
 ## 请作者喝杯咖啡
 
