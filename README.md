@@ -27,11 +27,39 @@
 
 ## 安装
 
+需要 Python 3.9 或更高版本。
+
+从 GitHub 安装：
+
+```bash
+npm install -g github:yuuang7/fusebead
+```
+
+从 npm 安装：
+
+```bash
+npm install -g fusebead
+```
+
+也可以只安装 Python 依赖：
+
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
 ## 用法
+
+```bash
+fusebead path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard-221
+```
+
+未全局安装时：
+
+```bash
+npx fusebead path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard-221
+```
+
+也可以直接运行 Python：
 
 ```bash
 python3 convert.py path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard-221
@@ -46,6 +74,8 @@ python3 convert.py path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard
 | 路径 | 说明 |
 |------|------|
 | `convert.py` | 命令行入口 |
+| `package.json` | npm 包入口 |
+| `bin/` | npm 命令行封装 |
 | `app/instruments/fuse_bead/` | 算图、量化、渲染、色卡 |
 | `docs/` | 在线网页（浏览器内运行 Python） |
 | `protocol/` | 智能拼豆板蓝牙协议，供硬件厂商实现 |

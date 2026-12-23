@@ -5,6 +5,9 @@
 !/LICENSE
 !/requirements.txt
 !/convert.py
+!/package.json
+!/bin/
+!/bin/**
 !/app/
 !/app/**
 !/docs/

@@ -1,0 +1,40 @@
+{
+  "name": "fusebead",
+  "version": "0.1.0",
+  "description": "把一张图片转成拼豆施工图：逐格色号、辅助线、用量和采购清单。",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuuang7/fusebead.git"
+  },
+  "homepage": "https://yuuang7.github.io/fusebead/",
+  "bugs": {
+    "url": "https://github.com/yuuang7/fusebead/issues"
+  },
+  "bin": {
+    "fusebead": "bin/fusebead.js"
+  },
+  "files": [
+    "bin",
+    "convert.py",
+    "requirements.txt",
+    "app",
+    "protocol",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "postinstall": "node bin/postinstall.js",
+    "test": "node tests/test_npm_cli.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "fuse-bead",
+    "perler",
+    "pattern",
+    "pindou"
+  ]
+}
