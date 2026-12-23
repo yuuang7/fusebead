@@ -9,6 +9,8 @@
 
 希望找到智能拼豆板硬件厂商合作。我可以提供本仓库的蓝牙对接协议，供厂商按文档开发新板；也可以支持按厂商现成的蓝牙协议做软件对接。
 
+本协议文档个人使用免费，商用需要授权。
+
 联系微信：`yy201000000000`  
 加好友请备注：`github`
 
@@ -61,4 +63,5 @@ python3 convert.py path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard
 
 ## 协议
 
-[Apache-2.0](LICENSE)
+算图软件和网页使用 [Apache-2.0](LICENSE) 许可证。  
+蓝牙协议文档个人使用免费，商用需要授权，详见 [protocol/LICENSE](protocol/LICENSE)。
