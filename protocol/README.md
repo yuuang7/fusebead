@@ -73,13 +73,16 @@
 
 数据包格式、CRC、状态码和示例一律以 [SPEC.md](SPEC.md) 为准。
 
+对照实现见 [ref/README.md](ref/README.md)。其中有电脑端 Python 示例，以及 ESP32 最小固件。
+
 ## 文档
 
 | 文件 | 说明 |
 |------|------|
 | [SPEC.md](SPEC.md) | 完整字节定义、流程、状态码和示例 |
 | [CHECKLIST.md](CHECKLIST.md) | 基础能力和扩展能力自测清单 |
+| [ref/README.md](ref/README.md) | Python 示例和 ESP32 最小固件 |
 
 ## 许可证
 
-本协议文档个人使用免费，商用需要授权。详见 [LICENSE](LICENSE)。
+本协议文档和参考代码个人使用免费，商用需要授权。详见 [LICENSE](LICENSE)。

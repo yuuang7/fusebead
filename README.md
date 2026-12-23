@@ -14,7 +14,8 @@
 联系微信：`yy201000000000`  
 加好友请备注：`github`
 
-协议文档：[protocol/README.md](protocol/README.md)
+协议文档：[protocol/README.md](protocol/README.md)  
+参考代码：[protocol/ref/README.md](protocol/ref/README.md)
 
 ## 微信小程序
 
@@ -48,6 +49,7 @@ python3 convert.py path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard
 | `app/instruments/fuse_bead/` | 算图、量化、渲染、色卡 |
 | `docs/` | 在线网页（浏览器内运行 Python） |
 | `protocol/` | 智能拼豆板蓝牙协议，供硬件厂商实现 |
+| `protocol/ref/` | 协议参考代码：电脑 Python 示例和 ESP32 最小固件 |
 | `requirements.txt` | NumPy、Pillow |
 
 微信小程序和云函数代码留在开发者本机，不进入本仓库。
@@ -64,4 +66,4 @@ python3 convert.py path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard
 ## 协议
 
 算图软件和网页使用 [Apache-2.0](LICENSE) 许可证。  
-蓝牙协议文档个人使用免费，商用需要授权，详见 [protocol/LICENSE](protocol/LICENSE)。
+蓝牙协议文档和参考代码个人使用免费，商用需要授权，详见 [protocol/LICENSE](protocol/LICENSE)。
