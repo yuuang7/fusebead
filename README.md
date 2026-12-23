@@ -36,9 +36,17 @@ python3 convert.py path/to/photo.jpg -o out --grid 52 --colors 24 --catalog mard
 | `convert.py` | 命令行入口 |
 | `app/instruments/fuse_bead/` | 算图、量化、渲染、色卡 |
 | `docs/` | 在线网页（浏览器内运行 Python） |
+| `protocol/` | 智能拼豆板蓝牙协议，供硬件厂商实现 |
 | `requirements.txt` | NumPy、Pillow |
 
 微信小程序和云函数代码留在开发者本机，不进入本仓库。
+智能拼豆板协议见 [protocol/README.md](protocol/README.md)。这套协议用于按文档新做的板子，不能直接连接目前市售的私有协议板子。
+
+## 寻找硬件厂商合作
+
+希望找到愿意按公开蓝牙协议开发智能拼豆板的硬件厂商合作。  
+联系微信：`yy201000000000`  
+协议文档：[protocol/README.md](protocol/README.md)
 
 ## 请作者喝杯咖啡
 

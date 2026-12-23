@@ -9,6 +9,9 @@
 !/app/**
 !/docs/
 !/docs/**
+!/protocol/
+!/protocol/**
+!/scripts/check_protocol_docs.py
 !/scripts/
 !/scripts/build_pages.py
 !/.github/
